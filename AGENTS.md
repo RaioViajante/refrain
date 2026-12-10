@@ -4,37 +4,42 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 
 ## 1. State
 
-- **The root holds no application yet.** The next Refrain will be **frontend only**: no database, no server-side data, no authentication. **Its product is not defined.** Do not choose a framework, design screens, or add features until the owner defines it and authorizes the work.
-- **Two applications are archived**, each with its own `ARCHIVE.md`, final tag, and branch:
-  - the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md): tag `mixtapes-v4-final`, branch `archive/mixtapes-v4`;
-  - the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md): tag `music-diary-v3-final`, branch `archive/music-diary-v3`.
-  
-  Their own `AGENTS.md` files apply only to work on their branches.
+- **The root is Refrain, a digital garden**: a static website in English, built with Eleventy ([README](README.md)). It is frontend only: no database, no server-side code, no accounts, and **no JavaScript in the browser** (the build fails if a page contains `<script>`).
+- **The design is the owner's**, exported from Claude Design. Implement it faithfully; do not redesign it. Its rules are summarized in § 5.
+- **The texts are the owner's own words.** Never write, rewrite, or invent the owner's writing, dates, or biographical claims; change content only as asked.
+- **Two applications are archived**, each with its own `ARCHIVE.md`, final tag, and branch: the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) and the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Their own `AGENTS.md` files apply only to work on their branches.
 
 ## 2. The archive boundary
 
 - `archive/` is read-only. Do not edit, move, reformat, or delete it, and do not rewrite its history.
-- The next application never imports, loads, or links code from `archive/`. Reading the archive for background is fine; its decisions do not bind the next application.
+- The site never imports, loads, or links code from `archive/`. Eleventy reads only `src/`.
+- Where the archive's documents are out of date, the root documents say so: every hosted resource of both archived applications was deleted on 2026-12-10, and their database backups were deleted afterwards on the owner's instruction. Nothing of their content remains.
 
 ## 3. Hosting
 
-- **No hosting exists.** Every Vercel project and Neon database of the archived applications was deleted on 2026-12-10 ([`archive/mixtapes-v4/ARCHIVE.md`](archive/mixtapes-v4/ARCHIVE.md)). Choosing hosting for the next application is an owner decision, recorded before it is set up.
-- Database dumps of the archived applications are kept by the owner outside the repository. Never commit, upload, or deploy them.
+- **No hosting exists.** Choosing a host and a domain is an owner decision, recorded before it is set up. The built site (`_site/`) is plain files.
 
 ## 4. Privacy and security
 
 - The repository is public. Security never depends on the code being secret.
-- Never commit secrets, `.env` files, database dumps, or real personal writing.
-- Never fabricate the owner's words, memories, ratings, dates, or biographical claims. Use synthetic content labelled as tests (`[Test] …`).
-- Report vulnerabilities privately ([SECURITY.md](SECURITY.md)).
+- Never commit secrets or `.env` files. The site has no cookies, no analytics, no external fonts, and loads nothing from other origins: keep it that way.
 
-## 5. Engineering
+## 5. The design
 
+- Paper `#F5E7DC`, ink `#1E1E1E`, links `#7A2A12`, rules `#9E9A97`, ivy `#1F4513` → `#7DB451`. Verdana, no web fonts. Links are written `[ like this ]`.
+- One stylesheet, `src/assets/style.css`. Three widths: desktop, margin notes inline below 900 px, phones below 600 px (as drawn in the mobile mockups).
+- The ivy is grown by `lib/ivy.js` from each page's URL; the 404 page's ivy wilts. Each page has its own creature at the foot (`src/_includes/creatures/`).
+- Links to pages that are not planted yet lead to the 404 page (`lib/links.js`). Write links to where a page will live, never straight to `/404.html`.
+- Accessibility: keyboard focus visible, decorative ivy hidden from assistive technology, `lang="en"`.
+
+## 6. Engineering
+
+- Use pnpm with the committed lockfile. Add a dependency only when a task needs it, at a version you have verified.
+- `pnpm check` builds the site and runs every test; CI (`Verify`) runs the same, plus `pnpm audit`.
 - Repository text is in English. Conventional Commits, one concern per commit, a focused branch per change; never commit directly to `main`, and never merge your own work automatically.
-- Add a dependency only when a task needs it, at a version you have verified, with a committed lockfile.
 - Destructive operations (deleting files or branches, rewriting history, deleting hosted resources or data) need the owner's explicit approval.
 - Never report a check as passing unless you ran it and saw the output.
 
-## 6. Handoff
+## 7. Handoff
 
 End each session with: **State** (branch, last commit, PR, working tree), **Done**, **Verified** (commands and actual results), **Not verified / risks**, and **Next**.

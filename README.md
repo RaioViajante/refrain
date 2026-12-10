@@ -1,21 +1,67 @@
 # Refrain
 
-Refrain is starting over as a **frontend-only** application: no database and no server-side data. Its product is not defined yet, and the repository root holds no application code.
+A digital garden that never quite gets finished: curiosities, discographies, films, books, words, photographs and open questions, all linked to each other. Plain static HTML, one CSS file, no JavaScript in the browser, no database, no accounts.
 
-Two earlier applications are retired, not deleted. Each keeps its complete source in `archive/`, with its exact final state as a tag and a branch:
+It is built with [Eleventy](https://www.11ty.dev/). Pages are written in Markdown or Nunjucks; the build draws the ivy across the top of each page, picks the "random" links, and sends links to pages that are not planted yet to the 404 page.
 
-| Application | Directory | Final state | Hosting |
-| --- | --- | --- | --- |
-| Mixtape archive (v4) | [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) | tag `mixtapes-v4-final`, branch `archive/mixtapes-v4` | deleted on 2026-12-10, after a verified backup |
-| Music diary (v3) | [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md) | tag `music-diary-v3-final`, branch `archive/music-diary-v3` | deleted on 2026-12-10, after a verified backup |
+## Run it
 
-No Vercel project, database, or deployment of any Refrain application exists. Read [`archive/mixtapes-v4/ARCHIVE.md`](archive/mixtapes-v4/ARCHIVE.md) for what was taken offline and how each backup can be restored.
+Needs Node.js 24 (`.nvmrc`) and pnpm (version in `package.json`).
 
-## Boundaries
+```sh
+pnpm install
+pnpm dev      # http://localhost:8080, rebuilds on save
+pnpm build    # writes the site to _site/
+pnpm check    # build, then run every test
+```
 
-- `archive/` is read-only. The next application never imports, loads, or links code from it.
-- Each archived application is self-contained (its own lockfile and configuration) and can be run from its directory. Their CI workflows are kept there, inert: GitHub only runs workflows at the repository root.
+`_site/` is the whole website: it can be uploaded to any static host. No hosting is set up yet.
+
+## Where things live
+
+```
+src/                     the pages
+  index.njk              home
+  garden/                the garden, and one file per garden page
+  collections/           collections, and one file per collection
+  bookmarks.njk, archive.njk, about.njk, colophon.njk, 404.njk
+  _includes/layouts/     base (every page), garden-page, discography
+  _includes/creatures/   the small creature at the foot of each page
+  _data/site.js          "last watered", shown on every page
+  assets/style.css       the one stylesheet
+lib/ivy.js               grows the ivy, from a seed per page
+lib/links.js             links to unplanted pages lead to the 404
+lib/wander.js            "take me somewhere random"
+test/                    unit tests, and tests of the built site
+```
+
+## Plant a page
+
+A garden page is a Markdown file in `src/garden/`; its file name is its address (`src/garden/saudade.md` → `/garden/saudade/`). Copy `src/garden/slime-moulds.md` and change the front matter:
+
+```yaml
+---
+layout: layouts/garden-page.njk
+title: saudade                  # the page's heading
+here: saudade                   # its name in the trail at the top
+kind: word
+planted: 28 nov 2026
+tended: 28 nov 2026
+growth: evergreen               # seedling, budding or evergreen
+creature: ladybird              # one of src/_includes/creatures/
+history:
+  - { date: 28 nov 2026, what: planted }
+---
+```
+
+Every link already pointing at `/garden/saudade/` (the garden, the archive, home) starts working with the next build, and the page joins the ones "random" can pick. Then list it where it belongs, by hand (the garden, the archive, "recently tended" on the home page), and change "last watered" in `src/_data/site.js`.
+
+A margin note is `<p class="note">…</p>`, placed just before the paragraph it belongs to.
+
+## The earlier applications
+
+Two earlier Refrain applications are archived, read-only, in [`archive/`](archive/): the mixtape archive (v4) and the music diary (v3), each with its own `ARCHIVE.md`, final tag and branch. Their hosting and databases were deleted on 2026-12-10, and so, afterwards and on the owner's instruction, were the database backups: their content no longer exists. Only their code remains.
 
 ## Licence
 
-The source code and documentation are under the [MIT License](LICENSE). The archived applications' artwork is not covered by it: see [`archive/mixtapes-v4/LICENSE-ARTWORK.md`](archive/mixtapes-v4/LICENSE-ARTWORK.md) and [`archive/music-diary-v3/LICENSE-ARTWORK.md`](archive/music-diary-v3/LICENSE-ARTWORK.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+The source code is under the [MIT License](LICENSE). To report a security problem, see [SECURITY.md](SECURITY.md).
