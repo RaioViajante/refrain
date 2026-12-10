@@ -7,7 +7,7 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 - **The root is Refrain, a digital garden**: a static website in English and Brazilian Portuguese, built with Eleventy ([README](README.md)). It is frontend only: no database, no server-side code, no accounts, and **no JavaScript in the browser** (the build fails if a page contains `<script>`).
 - **The design is the owner's**, exported from Claude Design. Implement it faithfully; do not redesign it. Its rules are summarized in § 5.
 - **The texts are the owner's own words.** Never write, rewrite, or invent the owner's writing, dates, or biographical claims; change content only as asked.
-- **Two languages, one garden.** English pages live in `src/`; their Portuguese translations, which the owner reviews, live in `src/pt/` at the same paths (`/garden/` ↔ `/pt/garden/`). A content change in one language is made in the other in the same change. The layouts' words are in `src/_data/i18n.js`, and the creatures' Portuguese words are in `src/_data/creatures.js`.
+- **Two languages, one garden. Whatever is published in English is published in Portuguese in the same pull request.** English is the original, in `src/`; its Portuguese translation, which the owner reviews, lives in `src/pt/` at the same path (`/garden/` ↔ `/pt/garden/`). A change to a page's content is made in both languages in the same pull request. CI fails if a page exists in one language only, or if its two versions link to different pages. The layouts' words are in `src/_data/i18n.js`, and the creatures' Portuguese words are in `src/_data/creatures.js`.
 - **Two applications are archived**, each with its own `ARCHIVE.md`, final tag, and branch: the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) and the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Their own `AGENTS.md` files apply only to work on their branches.
 
 ## 2. The archive boundary
@@ -40,7 +40,8 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 
 - Use pnpm with the committed lockfile. Add a dependency only when a task needs it, at a version you have verified.
 - `pnpm check` builds the site and runs every test; CI (`Verify`) runs the same, plus `pnpm audit`.
-- Repository text is in English. Conventional Commits, one concern per commit, a focused branch per change; never commit directly to `main`, and never merge your own work automatically.
+- Repository text is in English (site content is in both languages). Conventional Commits, one concern per commit, a focused branch per change; never commit directly to `main`.
+- Claude may merge its own pull request once `Verify` is green and GitHub reports it mergeable without bypassing branch protection (the owner's permission, 2026-12-10). Never merge with `--admin` or any other bypass.
 - Destructive operations (deleting files or branches, rewriting history, deleting hosted resources or data) need the owner's explicit approval.
 - Never report a check as passing unless you ran it and saw the output.
 

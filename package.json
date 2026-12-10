@@ -9,8 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "eleventy --serve",
-    "build": "eleventy",
+    "dev": "eleventy --serve --output=_dev",
+    "build": "node -e \"fs.rmSync('_site', { recursive: true, force: true })\" && eleventy",
     "test": "node --test \"test/*.test.js\"",
     "check": "pnpm build && pnpm test"
   },
