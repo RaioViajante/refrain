@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,17 +8,22 @@
 <meta name="description" content="{{ description }}">
 {%- endif %}
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="{{ 'en' if lang == 'pt-BR' else 'pt-BR' }}" href="{{ otherUrl }}">
 </head>
 <body>
 <div class="paper{% if bodyClass %} {{ bodyClass }}{% endif %}">
 
-{% ivy page.url, wilted %}
+{% ivy seedUrl, wilted %}
 
 <div class="page{% if column %} w{{ column }}{% endif %}">
 
 <div class="top">
-<p><a href="/">home</a> / {% if parent %}<a href="{{ parent.url }}">{{ parent.label }}</a> / {% endif %}{{ here or title }}</p>
-<nav aria-label="Language" class="lang"><b aria-current="true" title="english">en</b> / <a href="/pt{{ page.url }}" hreflang="pt-BR" lang="pt-BR" title="ler em português">pt</a></nav>
+<p><a href="{{ t.homeUrl }}">{{ t.home }}</a> / {% if parent %}<a href="{{ t[parent + 'Url'] }}">{{ t[parent] }}</a> / {% endif %}{{ here or title }}</p>
+{%- if lang == "pt-BR" %}
+<nav aria-label="{{ t.languageNav }}" class="lang"><a href="{{ otherUrl }}" hreflang="en" lang="en" title="read in english">en</a> / <b aria-current="true" title="português">pt</b></nav>
+{%- else %}
+<nav aria-label="{{ t.languageNav }}" class="lang"><b aria-current="true" title="english">en</b> / <a href="{{ otherUrl }}" hreflang="pt-BR" lang="pt-BR" title="ler em português">pt</a></nav>
+{%- endif %}
 </div>
 
 {{ content | safe }}
@@ -26,8 +31,8 @@
 <hr>
 
 <footer class="foot">
-<p>last watered {{ site.lastWatered }}<br><a href="/rss.xml">[ rss ]</a> <a href="/colophon/">[ colophon ]</a> <a href="/archive/">[ index of pages ]</a><br><a href="/webring/previous/" aria-label="previous site in the web ring">←</a> small web ring <a href="/webring/next/" aria-label="next site in the web ring">→</a></p>
-{% include "creatures/" + (creature or "snail") + ".svg" %}
+<p>{{ t.lastWatered }} {{ site.lastWatered[lang] }}<br><a href="/rss.xml">[ rss ]</a> <a href="{{ t.colophonUrl }}">[ {{ t.colophon }} ]</a> <a href="{{ t.archiveUrl }}">[ {{ t.indexOfPages }} ]</a><br><a href="/webring/previous/" aria-label="{{ t.previousSite }}">←</a> {{ t.webRing }} <a href="/webring/next/" aria-label="{{ t.nextSite }}">→</a></p>
+{% creature creature or "snail", lang %}
 </footer>
 
 </div>

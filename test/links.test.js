@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { plantLinks } from "../lib/links.js";
+import { plantLinks, holdBrackets } from "../lib/links.js";
 import { wander } from "../lib/wander.js";
 
 const known = new Set(["/", "/garden/", "/garden/slime-moulds/", "/404.html"]);
@@ -31,6 +31,13 @@ test("paths without a trailing slash still find their page", () => {
   assert.equal(plantLinks('<a href="/garden">g</a>', known), '<a href="/garden">g</a>');
 });
 
+test("in Portuguese, missing pages lead to the Portuguese 404", () => {
+  assert.equal(
+    plantLinks('<a href="/pt/garden/saudade/">saudade</a>', known, "/pt/404.html"),
+    '<a href="/pt/404.html">saudade</a>',
+  );
+});
+
 test("wandering never stays on the same page", () => {
   const pages = [{ url: "/a/" }, { url: "/b/" }, { url: "/c/" }];
   for (let seed = 0; seed < 200; seed++) {
@@ -41,4 +48,12 @@ test("wandering never stays on the same page", () => {
 test("with nowhere else to go, wandering leads to the 404 page", () => {
   assert.equal(wander([{ url: "/a/" }], "/a/", 1), "/404.html");
   assert.equal(wander([], "/", 1), "/404.html");
+  assert.equal(wander([], "/pt/", 1, "/pt/404.html"), "/pt/404.html");
+});
+
+test("a link's brackets never wrap onto a line of their own", () => {
+  assert.equal(
+    holdBrackets('<a href="/garden/">[ the garden ]</a> [ not a link ]'),
+    '<a href="/garden/">[&nbsp;the garden&nbsp;]</a> [ not a link ]',
+  );
 });

@@ -1,0 +1,75 @@
+---
+title: arquivo
+column: 520
+creature: earthworm
+alphabet: abcdefghijklmnopqrstuvwxyz
+# The index, a to z, by the Portuguese titles. The letters along the top are drawn from these groups.
+letters:
+  - letter: a
+    pages:
+      - { title: algo sem cérebro pode decidir?, url: /pt/garden/can-something-without-a-brain-decide/, kind: pergunta }
+      - { title: "alice coltrane, uma discografia", url: /pt/collections/alice-coltrane/, kind: coleção }
+  - letter: b
+    pages:
+      - { title: bolores limosos resolvem labirintos, url: /pt/garden/slime-moulds/, kind: curiosidade }
+  - letter: c
+    pages:
+      - { title: capas de discos sem nenhuma palavra, url: /pt/collections/album-covers-with-no-words/, kind: coleção }
+  - letter: e
+    pages:
+      - { title: a estante, url: /pt/collections/the-shelf/, kind: coleção }
+  - letter: f
+    pages:
+      - { title: filmes que valem rever, url: /pt/collections/films-worth-revisiting/, kind: coleção }
+      - { title: "fotografia analógica, o básico", url: /pt/garden/film-photography/, kind: conhecimento }
+  - letter: h
+    pages:
+      - { title: "hiroshi yoshimura, uma discografia", url: /pt/collections/hiroshi-yoshimura/, kind: coleção }
+    note: "a primeiríssima página ainda está aqui: “olá, jardim”, de 2019."
+  - letter: j
+    pages:
+      - { title: janelas à noite, url: /pt/collections/windows-at-night/, kind: imagens }
+  - letter: l
+    pages:
+      - { title: letreiros de loja pintados à mão, url: /pt/collections/hand-painted-shop-signs/, kind: imagens }
+  - letter: m
+    pages:
+      - { title: mono no aware, url: /pt/garden/mono-no-aware/, kind: palavra }
+  - letter: o
+    pages:
+      - { title: oficina de tecelagem da bauhaus, url: /pt/garden/bauhaus-weaving-workshop/, kind: referência }
+  - letter: p
+    pages:
+      - { title: "pão, como ele cresce de verdade", url: /pt/garden/how-bread-rises/, kind: conhecimento }
+      - { title: pinheiros bristlecone das white mountains, url: /pt/garden/bristlecone-pines/, kind: curiosidade }
+      - { title: piscinas vazias, url: /pt/collections/empty-swimming-pools/, kind: imagens }
+      - { title: por que algumas músicas parecem lugares?, url: /pt/garden/why-do-some-songs-feel-like-places/, kind: pergunta }
+  - letter: s
+    pages:
+      - { title: saudade, url: /pt/garden/saudade/, kind: palavra }
+  - letter: u
+    pages:
+      - { title: um catálogo de guarda-chuvas esquecidos em trens, url: /pt/bookmarks/umbrellas-left-on-trains/, kind: favorito }
+  - letter: w
+    pages:
+      - { title: wabi-sabi, url: /pt/garden/wabi-sabi/, kind: palavra }
+---
+{%- set present = letters | pluck("letter") -%}
+<h1>arquivo</h1>
+<hr>
+<p>Um índice de tudo o que há no jardim, de a a z. 214 páginas. Não está ordenado por data de propósito — aqui as páginas não envelhecem, são cuidadas. Se você quer o que mudou ultimamente, veja <a href="/pt/garden/">cuidadas há pouco</a>.</p>
+<p class="options">mostrar: <b>tudo</b> · <a href="/pt/archive/curiosities/">[ curiosidades ]</a> <a href="/pt/archive/words/">[ palavras ]</a> <a href="/pt/archive/questions/">[ perguntas ]</a> <a href="/pt/archive/collections/">[ coleções ]</a> <a href="/pt/archive/bookmarks/">[ favoritos ]</a></p>
+<p class="alphabet">{% for l in alphabet | list %}{% if l in present %}<a href="#l-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+<hr>
+{%- for group in letters %}
+<h3 id="l-{{ group.letter }}" class="letter">{{ group.letter | upper }}</h3>
+<ul class="plain">
+{%- for p in group.pages %}
+<li><a href="{{ p.url }}">{{ p.title }}</a> <small>{{ p.kind }}</small></li>
+{%- endfor %}
+</ul>
+{%- if group.note %}
+<p class="note">{{ group.note }}</p>
+{%- endif %}
+{%- endfor %}
+<p class="fine" style="margin: 18px 0 22px"><a href="/pt/archive/all/">[ mostrar as 214, numa página comprida ]</a></p>

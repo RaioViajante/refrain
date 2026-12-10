@@ -366,6 +366,10 @@ details ul {
 .home .intro {
   margin: 10px 0 8px;
 }
+/* a page's mark ("budding · 09 dec") moves to the next line whole, never split */
+.home .recent small {
+  white-space: nowrap;
+}
 .home .lately {
   margin: 0 0 22px;
 }
