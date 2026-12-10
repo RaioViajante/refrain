@@ -15,7 +15,7 @@ pnpm build    # writes the site to _site/
 pnpm check    # build, then run every test
 ```
 
-`_site/` is the whole website: it can be uploaded to any static host. No hosting is set up yet.
+`_site/` is the whole website. It is hosted on Vercel at <https://refrain.raioviajante.com>: every push to `main` is deployed, and every pull request gets a preview. `vercel.json` holds the hosting rules (security headers, trailing slashes, the 404 page in each language).
 
 ## Where things live
 

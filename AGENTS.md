@@ -18,7 +18,9 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 
 ## 3. Hosting
 
-- **No hosting exists.** Choosing a host and a domain is an owner decision, recorded before it is set up. The built site (`_site/`) is plain files.
+- **The site is hosted on Vercel**, project `refrain`, at <https://refrain.raioviajante.com> (the owner's decision, 2026-12-10). The project is connected to this repository: every push to `main` is deployed to production, and every pull request gets a preview.
+- `vercel.json` holds the hosting rules: the build, security headers (a Content-Security-Policy that allows no scripts), a redirect from paths without a trailing slash, and a 404 page per language. Change it in a pull request, like the code.
+- The site needs no environment variables or secrets. Do not add any; `.env*` files are ignored.
 
 ## 4. Privacy and security
 

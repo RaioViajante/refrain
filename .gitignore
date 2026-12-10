@@ -49,3 +49,4 @@ npm-debug.log*
 
 # Eleventy output
 /_site/
+.env*

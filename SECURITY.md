@@ -4,7 +4,7 @@ Refrain's source code is public, so its security never depends on keeping the co
 
 ## Status
 
-- **Repository root:** Refrain, a static website with no JavaScript, no server-side code, no accounts, and no data collection. It is not deployed yet.
+- **Repository root:** Refrain, a static website with no JavaScript, no server-side code, no accounts, and no data collection. It is served at <https://refrain.raioviajante.com>, with a Content-Security-Policy that allows no scripts.
 - **Archived applications:** the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) and the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Both are retired and their hosting was deleted on 2026-12-10. A domain or URL that once served them is not a target: do not probe it.
 
 There are no releases, so no version is supported.
