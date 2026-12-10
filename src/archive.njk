@@ -1,0 +1,65 @@
+---
+title: archive
+column: 520
+creature: earthworm
+alphabet: abcdefghijklmnopqrstuvwxyz
+# The index, a to z. The letters along the top are drawn from these groups.
+letters:
+  - letter: a
+    pages:
+      - { title: a catalogue of umbrellas left on trains, url: /bookmarks/umbrellas-left-on-trains/, kind: bookmark }
+      - { title: "alice coltrane, a discography", url: /collections/alice-coltrane/, kind: collection }
+      - { title: album covers with no words on them, url: /collections/album-covers-with-no-words/, kind: collection }
+  - letter: b
+    pages:
+      - { title: "bread, how it actually rises", url: /garden/how-bread-rises/, kind: knowledge }
+      - { title: bristlecone pines of the white mountains, url: /garden/bristlecone-pines/, kind: curiosity }
+      - { title: bauhaus weaving workshop, url: /garden/bauhaus-weaving-workshop/, kind: reference }
+  - letter: c
+    pages:
+      - { title: can something without a brain be said to decide?, url: /garden/can-something-without-a-brain-decide/, kind: question }
+  - letter: e
+    pages:
+      - { title: empty swimming pools, url: /collections/empty-swimming-pools/, kind: images }
+  - letter: f
+    pages:
+      - { title: films worth revisiting, url: /collections/films-worth-revisiting/, kind: collection }
+      - { title: "film photography, the basics", url: /garden/film-photography/, kind: knowledge }
+  - letter: h
+    pages:
+      - { title: "hiroshi yoshimura, a discography", url: /collections/hiroshi-yoshimura/, kind: collection }
+      - { title: hand-painted shop signs, url: /collections/hand-painted-shop-signs/, kind: images }
+    note: "the very first page is still here: “hello, garden”, from 2019."
+  - letter: m
+    pages:
+      - { title: mono no aware, url: /garden/mono-no-aware/, kind: word }
+  - letter: s
+    pages:
+      - { title: saudade, url: /garden/saudade/, kind: word }
+      - { title: slime moulds can solve mazes, url: /garden/slime-moulds/, kind: curiosity }
+      - { title: the shelf, url: /collections/the-shelf/, kind: collection }
+  - letter: w
+    pages:
+      - { title: why do some songs feel like places?, url: /garden/why-do-some-songs-feel-like-places/, kind: question }
+      - { title: windows at night, url: /collections/windows-at-night/, kind: images }
+      - { title: wabi-sabi, url: /garden/wabi-sabi/, kind: word }
+---
+{%- set present = letters | pluck("letter") -%}
+<h1>archive</h1>
+<hr>
+<p>An index of everything in the garden, from a to z. 214 pages. Not sorted by date on purpose — pages here don’t get old, they get tended. If you want what changed lately, try <a href="/garden/">recently tended</a>.</p>
+<p class="options">show: <b>everything</b> · <a href="/archive/curiosities/">[ curiosities ]</a> <a href="/archive/words/">[ words ]</a> <a href="/archive/questions/">[ questions ]</a> <a href="/archive/collections/">[ collections ]</a> <a href="/archive/bookmarks/">[ bookmarks ]</a></p>
+<p class="alphabet">{% for l in alphabet | list %}{% if l in present %}<a href="#l-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+<hr>
+{%- for group in letters %}
+<h3 id="l-{{ group.letter }}" class="letter">{{ group.letter | upper }}</h3>
+<ul class="plain">
+{%- for p in group.pages %}
+<li><a href="{{ p.url }}">{{ p.title }}</a> <small>{{ p.kind }}</small></li>
+{%- endfor %}
+</ul>
+{%- if group.note %}
+<p class="note">{{ group.note }}</p>
+{%- endif %}
+{%- endfor %}
+<p class="fine" style="margin: 18px 0 22px"><a href="/archive/all/">[ show all 214, one long page ]</a></p>

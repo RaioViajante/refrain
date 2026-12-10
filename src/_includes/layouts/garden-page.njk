@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+column: 520
+parent: { label: the garden, url: /garden/ }
+---
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ kind }} · planted {{ planted }} · last tended {{ tended }} · <b>{{ growth }}</b></p>
+<hr>
+<div class="prose">
+{{ content | safe }}
+</div>
+<hr style="margin-top: 22px">
+{%- if references %}
+<h3>references</h3>
+<ol class="refs">
+{%- for ref in references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- if linksTo or linkedFrom %}
+<h3>connected pages</h3>
+{%- if linksTo %}
+<p class="meta fine" style="margin: 0 0 6px">this page links to:</p>
+<ul class="plain">
+{%- for p in linksTo %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if linkedFrom %}
+<p class="meta fine" style="margin: 14px 0 6px">linked from:</p>
+<ul class="plain">
+{%- for p in linkedFrom %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endif %}
+{%- if history %}
+<details>
+<summary>history — tended {{ timesTended or history.length }} times</summary>
+<ul>
+{%- for h in history %}
+<li>{{ h.date }} — {{ h.what | safe }}</li>
+{%- endfor %}
+</ul>
+</details>
+{%- endif %}
+<p class="onward split"><a href="/garden/">[ ← the garden ]</a> <a href="{{ collections.planted | wander(page.url) }}">[ another page, at random ]</a></p>

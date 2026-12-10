@@ -1,0 +1,22 @@
+---
+title: "404"
+here: nowhere
+permalink: /404.html
+wilted: true
+creature: shell
+eleventyExcludeFromCollections: true
+---
+<h1>404 — nothing grows here (yet)</h1>
+<hr>
+<p>This page doesn’t exist. It might have been composted, renamed, or it’s a seed I haven’t planted.</p>
+<figure class="branch">
+{% ivyBranch page.url %}
+</figure>
+<p class="note">the snail who lived here has moved. you’ll find their shell below.</p>
+<h3>perhaps try</h3>
+<div class="links">
+<a href="/">[ go back home ]</a>
+<a href="{{ collections.planted | wander(page.url) }}">[ take me somewhere random ]</a>
+<a href="/archive/">[ look through the archive ]</a>
+</div>
+<p class="meta fine" style="margin: 22px 0 22px">if something used to be here and you miss it, write to me — I may have it in a drawer.</p>

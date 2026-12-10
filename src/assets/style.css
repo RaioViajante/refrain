@@ -1,0 +1,456 @@
+/* Refrain — the one stylesheet.
+   paper #F5E7DC · ink #1E1E1E · links #7A2A12 · rules #9E9A97 · ivy #1F4513 → #7DB451 */
+
+body {
+  margin: 0;
+  background: #f5e7dc;
+}
+
+.paper {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 80px;
+  overflow-x: clip;
+  font-family: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #1e1e1e;
+  background-color: #f5e7dc;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.55) 0.7px, transparent 1px),
+    radial-gradient(rgba(110, 80, 60, 0.1) 0.6px, transparent 0.9px),
+    radial-gradient(rgba(255, 255, 255, 0.4) 0.6px, transparent 0.9px);
+  background-size: 11px 13px, 7px 9px, 17px 19px;
+  background-position: 0 0, 3px 5px, 9px 4px;
+}
+
+a {
+  color: #7a2a12;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #7a2a12;
+  outline-offset: 2px;
+}
+.home a:visited {
+  color: #5e2a4a;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #9e9a97;
+  margin: 0;
+}
+
+h1 {
+  margin: 34px 0 20px;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+h1.has-meta {
+  margin-bottom: 8px;
+}
+h2 {
+  margin: 28px 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+h3 {
+  margin: 26px 0 12px;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+p {
+  margin: 10px 0;
+}
+small,
+.meta {
+  color: #6f6259;
+}
+pre,
+code {
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+pre {
+  margin: 12px 0;
+  line-height: 1.35;
+  color: #3a332e;
+  white-space: pre;
+  overflow-x: auto;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  color: #7a2a12;
+}
+
+/* ivy and creatures */
+
+.ivy {
+  display: block;
+  overflow: visible;
+}
+.ivy-wide {
+  width: 100%;
+  height: 92px;
+}
+.ivy-narrow,
+.narrow-only {
+  display: none;
+}
+.ivy-branch {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.branch {
+  margin: 28px auto 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* the column */
+
+.page {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: content-box;
+}
+.page.w520 {
+  max-width: 520px;
+}
+.page.w600 {
+  max-width: 600px;
+}
+
+.top {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.top p {
+  margin: 0;
+}
+.lang {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 12px;
+  color: #4f4842;
+}
+.foot p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* margin notes: beside the column on wide screens, inline below 900px */
+
+.note {
+  float: right;
+  clear: right;
+  width: 200px;
+  margin: 3px -256px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #6f6259;
+}
+.note::before {
+  content: "\2190  ";
+}
+
+/* lists */
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0;
+}
+.links small {
+  margin: -2px 0 4px;
+}
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.plain.roomy {
+  gap: 10px;
+}
+.bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bullets.tight {
+  gap: 4px;
+}
+ol.bullets {
+  padding-left: 24px;
+}
+.prose ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.refs {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+details ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+/* small type */
+
+.fine {
+  font-size: 13px;
+}
+.meta-line {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+.meta-line b {
+  color: #1e1e1e;
+}
+.legend {
+  margin: 6px 0 12px;
+  font-size: 13px;
+}
+.options {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.closing {
+  margin-bottom: 22px;
+}
+.onward {
+  margin: 20px 0 22px;
+}
+.onward.split {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* archive */
+
+.alphabet {
+  font-size: 14px;
+  margin: 0 0 10px;
+  word-spacing: 4px;
+}
+.alphabet span {
+  color: #9e9a97;
+}
+.letter {
+  margin: 22px 0 8px;
+}
+.graveyard {
+  font-size: 13px;
+  color: #6f6259;
+  margin-bottom: 22px;
+}
+
+/* colophon */
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #1e1e1e;
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+.swatches {
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* a discography */
+
+.t {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+}
+.t th,
+.t td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid #c9bdb2;
+}
+.t thead th {
+  border-bottom: 1px solid #9e9a97;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6f6259;
+}
+.t td {
+  font-size: 13px;
+}
+.t td.quiet {
+  color: #6f6259;
+}
+.t td.title {
+  font-size: inherit;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.albums-list {
+  display: none;
+}
+
+/* the home page */
+
+.home h3 {
+  margin: 26px 0 14px;
+  /* the home page's headings take the page's line height, as drawn */
+  line-height: inherit;
+}
+.home h3.first {
+  margin-top: 22px;
+}
+/* on the home page the two notes are pinned beside the column, as drawn */
+.home .note {
+  position: absolute;
+  left: calc(100% + 56px);
+  float: none;
+  margin: 0;
+}
+.home .intro {
+  margin: 10px 0 8px;
+}
+.home .lately {
+  margin: 0 0 22px;
+}
+
+/* below 900px the margin notes move into the text */
+
+@media (max-width: 900px) {
+  .note {
+    float: none;
+    width: auto;
+    margin: 6px 0 10px 16px;
+    display: block;
+  }
+  .note::before {
+    content: "\21B3  ";
+  }
+  .home .note {
+    display: none;
+  }
+}
+
+/* phones */
+
+@media (max-width: 600px) {
+  .paper {
+    line-height: 1.3;
+    padding-bottom: 56px;
+  }
+  .ivy-wide {
+    display: none;
+  }
+  .ivy-narrow {
+    display: block;
+    width: 100%;
+    height: 72px;
+  }
+  .page,
+  .page.w520,
+  .page.w600 {
+    max-width: none;
+    padding: 0 18px;
+  }
+  .home .top {
+    margin-top: 8px;
+  }
+  h1 {
+    margin: 28px 0 16px;
+    font-size: 30px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  .links a {
+    padding: 4px 0;
+  }
+  .foot p {
+    line-height: 1.7;
+  }
+
+  .home h3 {
+    margin: 24px 0 12px;
+  }
+  .home h3.first {
+    margin-top: 22px;
+  }
+  .home .links {
+    gap: 0;
+  }
+  .home .links a {
+    padding: 5px 0;
+  }
+  .home .recent {
+    gap: 10px;
+  }
+  .wide-only {
+    display: none;
+  }
+  .narrow-only {
+    display: inline;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+  .albums-list {
+    display: flex;
+  }
+}
