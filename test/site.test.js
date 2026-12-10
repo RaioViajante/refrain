@@ -31,10 +31,41 @@ const DESIGN = [
 const isPt = (url) => url.startsWith("/pt/");
 const counterpart = (url) => (isPt(url) ? url.slice(3) : `/pt${url}`);
 
-test("every page of the design is built, in English and in Portuguese", () => {
-  const urls = pages.map(urlOf).sort();
-  assert.deepEqual(urls, [...DESIGN, ...DESIGN.map((u) => `/pt${u}`)].sort());
+test("every page of the design is built", () => {
+  const urls = new Set(pages.map(urlOf));
+  for (const url of DESIGN) assert.ok(urls.has(url), url);
 });
+
+// The rule: whatever is published in English is published in Portuguese
+// too, at the same path under /pt/, and the other way round.
+test("every page exists in both languages", () => {
+  const urls = new Set(pages.map(urlOf));
+  for (const url of urls) {
+    assert.ok(urls.has(counterpart(url)), `${url} has no ${isPt(url) ? "English" : "Portuguese"} page at ${counterpart(url)}`);
+  }
+});
+
+const RANDOM = /^\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]$/;
+
+/** Where a page's body links to, in its language-neutral form: the same in both translations. */
+function destinations(html) {
+  const body = html
+    .replace(/<head>[\s\S]*?<\/head>/, "")
+    .replace(/<nav aria-label="(?:Language|Idioma)"[\s\S]*?<\/nav>/, "");
+  return [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .filter(([, href, text]) => !href.startsWith("#") && !RANDOM.test(text))
+    .map(([, href]) => href.replace(/^\/pt(?=\/)/, ""))
+    .sort();
+}
+
+for (const file of pages.filter((f) => !isPt(urlOf(f)))) {
+  const url = urlOf(file);
+  test(`${url}: its translation links to the same pages`, () => {
+    const pt = join(SITE, counterpart(url).endsWith("/") ? `${counterpart(url)}index.html` : counterpart(url));
+    if (!existsSync(pt)) return; // reported by "every page exists in both languages"
+    assert.deepEqual(destinations(read(pt)), destinations(read(file)));
+  });
+}
 
 for (const file of pages) {
   const url = urlOf(file);
