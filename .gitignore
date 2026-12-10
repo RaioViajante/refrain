@@ -46,3 +46,6 @@ npm-debug.log*
 
 # Vercel CLI link (never committed)
 .vercel
+
+# Eleventy output
+/_site/

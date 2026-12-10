@@ -1,0 +1,20 @@
+{
+  "name": "refrain",
+  "private": true,
+  "description": "Refrain, a digital garden: plain static HTML, built with Eleventy.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

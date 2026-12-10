@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+column: 600
+parent: { label: collections, url: /collections/ }
+---
+{#- "heard" counts the album playing now, as the design does: 4 of 7 -#}
+{%- set heard = albums.length - (albums | where("status", "not yet") | length) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">collection · {{ albums.length }} albums · {{ heard }} heard · started {{ planted }} · last tended {{ tended }}</p>
+<hr>
+{{ content | safe }}
+<h3>the albums</h3>
+<div class="table-wrap">
+<table class="t">
+<thead><tr><th scope="col" style="width: 10%">year</th><th scope="col" style="width: 36%">album</th><th scope="col" style="width: 20%">status</th><th scope="col" style="width: 34%">a line</th></tr></thead>
+<tbody>
+{%- for a in albums %}
+<tr><td class="quiet">{{ a.year }}</td><td class="title"><a href="{{ a.url }}">{{ a.title }}</a></td><td>{% if a.status == "listening now" %}<b>{{ a.status }}</b>{% else %}{{ a.status }}{% endif %}</td><td class="quiet">{{ a.line or "—" }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+<ol class="plain roomy albums-list">
+{%- for a in albums %}
+<li><a href="{{ a.url }}">{{ a.title }}</a> <small>{{ a.year }}</small><br><small>{% if a.status == "listening now" %}<b>{{ a.status }}</b>{% else %}{{ a.status }}{% endif %} · {{ a.line or "—" }}</small></li>
+{%- endfor %}
+</ol>
+{{ after | safe }}
+{%- if connected %}
+<h3>connected pages</h3>
+<div class="links">
+{%- for p in connected %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if history %}
+<details>
+<summary>history — tended {{ timesTended or history.length }} times</summary>
+<ul>
+{%- for h in history %}
+<li>{{ h.date }} — {{ h.what | safe }}</li>
+{%- endfor %}
+</ul>
+</details>
+{%- endif %}
+<p class="onward"><a href="/collections/">[ ← all collections ]</a></p>

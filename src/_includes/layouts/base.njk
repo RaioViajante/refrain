@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrain — {{ title }}</title>
+{%- if description %}
+<meta name="description" content="{{ description }}">
+{%- endif %}
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="paper{% if bodyClass %} {{ bodyClass }}{% endif %}">
+
+{% ivy page.url, wilted %}
+
+<div class="page{% if column %} w{{ column }}{% endif %}">
+
+<div class="top">
+<p><a href="/">home</a> / {% if parent %}<a href="{{ parent.url }}">{{ parent.label }}</a> / {% endif %}{{ here or title }}</p>
+<nav aria-label="Language" class="lang"><b aria-current="true" title="english">en</b> / <a href="/pt{{ page.url }}" hreflang="pt-BR" lang="pt-BR" title="ler em português">pt</a></nav>
+</div>
+
+{{ content | safe }}
+
+<hr>
+
+<footer class="foot">
+<p>last watered {{ site.lastWatered }}<br><a href="/rss.xml">[ rss ]</a> <a href="/colophon/">[ colophon ]</a> <a href="/archive/">[ index of pages ]</a><br><a href="/webring/previous/" aria-label="previous site in the web ring">←</a> small web ring <a href="/webring/next/" aria-label="next site in the web ring">→</a></p>
+{% include "creatures/" + (creature or "snail") + ".svg" %}
+</footer>
+
+</div>
+</div>
+</body>
+</html>
