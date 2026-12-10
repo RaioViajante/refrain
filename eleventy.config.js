@@ -1,6 +1,13 @@
 import { ivyTop, ivyBranch, hashSeed } from "./lib/ivy.js";
 import { wander } from "./lib/wander.js";
-import { plantLinks } from "./lib/links.js";
+import { plantLinks, holdBrackets } from "./lib/links.js";
+import { readFileSync } from "node:fs";
+import i18n from "./src/_data/i18n.js";
+import creatureTitles from "./src/_data/creatures.js";
+
+// Pages under /pt/ are the Portuguese garden; everything else is English.
+const isPt = (url) => typeof url === "string" && url.startsWith("/pt/");
+const notFoundFor = (url) => (isPt(url) ? "/pt/404.html" : "/404.html");
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/style.css": "style.css" });
@@ -10,12 +17,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("ivy", (url, wilted = false) =>
     ivyTop(url, "wide", wilted) + ivyTop(url, "narrow", wilted),
   );
-  eleventyConfig.addShortcode("ivyBranch", (url) => ivyBranch(url));
+  eleventyConfig.addShortcode("ivyBranch", (url, label, title) => ivyBranch(url, label, title));
+
+  // The creature at the foot of a page. The drawings carry their English
+  // words; in Portuguese they say theirs from src/_data/creatures.js.
+  eleventyConfig.addShortcode("creature", (name, lang = "en") => {
+    const svg = readFileSync(`src/_includes/creatures/${name}.svg`, "utf8").trim();
+    if (lang === "en") return svg;
+    const t = i18n[lang];
+    return svg
+      .replace(/aria-label="[^"]*"/, `aria-label="${name === "snail" ? t.snail : t.creature}"`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${creatureTitles[name]}</title>`);
+  });
 
   // "take me somewhere random": picked when the site is built, never the
-  // page you are on.
+  // page you are on, and always in the page's language.
   eleventyConfig.addFilter("wander", (pages, currentUrl) =>
-    wander(pages, currentUrl, hashSeed(`${currentUrl}@${buildStamp}`)),
+    wander(
+      (pages || []).filter((p) => isPt(p.url) === isPt(currentUrl)),
+      currentUrl,
+      hashSeed(`${currentUrl}@${buildStamp}`),
+      notFoundFor(currentUrl),
+    ),
   );
 
   // Nunjucks has no map(); pluck(list, key) gives every item's key.
@@ -43,7 +66,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addTransform("plant-links", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return plantLinks(content, knownUrls);
+    return holdBrackets(plantLinks(content, knownUrls, notFoundFor(this.page.url)));
   });
 
   // Small on purpose: no JavaScript ever reaches the browser.

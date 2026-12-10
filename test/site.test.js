@@ -16,20 +16,24 @@ const pages = files(SITE).filter((f) => f.endsWith(".html"));
 const urlOf = (file) => "/" + relative(SITE, file).replace(/index\.html$/, "");
 const read = (file) => readFileSync(file, "utf8");
 
-test("every page of the design is built", () => {
+const DESIGN = [
+  "/",
+  "/404.html",
+  "/about/",
+  "/archive/",
+  "/bookmarks/",
+  "/collections/",
+  "/collections/hiroshi-yoshimura/",
+  "/colophon/",
+  "/garden/",
+  "/garden/slime-moulds/",
+];
+const isPt = (url) => url.startsWith("/pt/");
+const counterpart = (url) => (isPt(url) ? url.slice(3) : `/pt${url}`);
+
+test("every page of the design is built, in English and in Portuguese", () => {
   const urls = pages.map(urlOf).sort();
-  assert.deepEqual(urls, [
-    "/",
-    "/404.html",
-    "/about/",
-    "/archive/",
-    "/bookmarks/",
-    "/collections/",
-    "/collections/hiroshi-yoshimura/",
-    "/colophon/",
-    "/garden/",
-    "/garden/slime-moulds/",
-  ]);
+  assert.deepEqual(urls, [...DESIGN, ...DESIGN.map((u) => `/pt${u}`)].sort());
 });
 
 for (const file of pages) {
@@ -42,11 +46,26 @@ for (const file of pages) {
     assert.doesNotMatch(html, /(src|href)="(https?:)?\/\/(?!www\.w3\.org)/i, "external resource");
   });
 
-  test(`${url}: one title, English, one h1, a language switch`, () => {
-    assert.match(html, /<html lang="en">/);
+  test(`${url}: one title, its language, one h1`, () => {
+    assert.match(html, isPt(url) ? /<html lang="pt-BR">/ : /<html lang="en">/);
     assert.match(html, /<title>Refrain — [^<]+<\/title>/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    assert.match(html, /<nav aria-label="Language"/);
+  });
+
+  test(`${url}: the language switch leads to the same page in the other language`, () => {
+    const nav = html.match(/<nav aria-label="(?:Language|Idioma)" class="lang">(.*?)<\/nav>/);
+    assert.ok(nav, "language switch");
+    const links = [...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, [counterpart(url)]);
+    assert.match(nav[1], isPt(url) ? /<b aria-current="true"[^>]*>pt<\/b>/ : /<b aria-current="true"[^>]*>en<\/b>/);
+    assert.match(html, new RegExp(`<link rel="alternate" hreflang="[^"]+" href="${counterpart(url)}">`));
+  });
+
+  test(`${url}: links stay in the page's language`, () => {
+    const body = html.replace(/<nav aria-label="(?:Language|Idioma)"[\s\S]*?<\/nav>/, "").replace(/<head>[\s\S]*?<\/head>/, "");
+    for (const [, href] of body.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
+      assert.equal(isPt(href), isPt(url), `${url} links to ${href}`);
+    }
   });
 
   test(`${url}: every link inside the site leads somewhere that exists`, () => {
@@ -70,8 +89,16 @@ for (const file of pages) {
   });
 
   test(`${url}: random links never point back to the same page`, () => {
-    for (const [, href] of html.matchAll(/<a href="([^"]+)">\[ (?:take me somewhere random|pick a page for me|another page, at random) \]/g)) {
+    const randoms = [
+      ...html.matchAll(
+        /<a href="([^"]+)">\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]/g,
+      ),
+    ].map((m) => m[1]);
+    const expected = ["/", "/garden/", "/garden/slime-moulds/", "/404.html"].includes(url.replace(/^\/pt/, "")) ? 1 : 0;
+    assert.equal(randoms.length, expected, `${url}: random links found`);
+    for (const href of randoms) {
       assert.notEqual(href, url);
+      assert.equal(href.startsWith("/pt/"), url.startsWith("/pt/"), `${url}: random link ${href}`);
     }
   });
 
@@ -80,27 +107,48 @@ for (const file of pages) {
   });
 }
 
-test("no two pages share the same ivy", () => {
-  const tops = pages.map((f) => read(f).match(/<svg class="ivy ivy-wide"[\s\S]*?<\/svg>/)[0]);
+const ivyOf = (url) => read(join(SITE, url.endsWith("/") ? `${url}index.html` : url)).match(/<svg class="ivy ivy-wide"[\s\S]*?<\/svg>/)[0];
+
+test("no two pages share the same ivy, and both languages of a page share theirs", () => {
+  const tops = DESIGN.map(ivyOf);
   assert.equal(new Set(tops).size, tops.length);
+  for (const url of DESIGN) assert.equal(ivyOf(`/pt${url}`), ivyOf(url), url);
 });
 
-test("ten pages, ten different creatures", () => {
-  const titles = pages.map((f) => read(f).match(/<svg class="creature"[^>]*><title>([^<]+)</)[1]);
-  assert.equal(new Set(titles).size, 10);
-});
+for (const [lang, inLang] of [["English", (u) => !isPt(u)], ["Portuguese", isPt]]) {
+  test(`ten pages, ten different creatures, in ${lang}`, () => {
+    const titles = pages
+      .filter((f) => inLang(urlOf(f)))
+      .map((f) => read(f).match(/<svg class="creature"[^>]*><title>([^<]+)</)[1]);
+    assert.equal(new Set(titles).size, 10);
+  });
+}
 
-test("the 404 page wilts and sends a branch down", () => {
-  const html = read(join(SITE, "404.html"));
-  assert.match(html, /#A68F4A/);
-  assert.doesNotMatch(html, /#7DB451/);
-  assert.match(html, /<svg class="ivy-branch" role="img"/);
-});
+for (const file of ["404.html", "pt/404.html"]) {
+  test(`/${file} wilts and sends a branch down`, () => {
+    const html = read(join(SITE, file));
+    assert.match(html, /#A68F4A/);
+    assert.doesNotMatch(html, /#7DB451/);
+    assert.match(html, /<svg class="ivy-branch" role="img" [^>]*aria-label="[^"]+"><title>[^<]+<\/title>/);
+  });
+}
 
 test("a planted page links to its pages, and unplanted ones to the 404", () => {
   const garden = read(join(SITE, "garden/index.html"));
-  assert.match(garden, /<a href="\/garden\/slime-moulds\/">\[ slime moulds can solve mazes \]/);
-  assert.match(garden, /<a href="\/404.html">\[ saudade \]/);
+  assert.match(garden, /<a href="\/garden\/slime-moulds\/">\[&nbsp;slime moulds can solve mazes&nbsp;\]/);
+  assert.match(garden, /<a href="\/404.html">\[&nbsp;saudade&nbsp;\]/);
+  const jardim = read(join(SITE, "pt/garden/index.html"));
+  assert.match(jardim, /<a href="\/pt\/garden\/slime-moulds\/">\[&nbsp;bolores limosos resolvem labirintos&nbsp;\]/);
+  assert.match(jardim, /<a href="\/pt\/404.html">\[&nbsp;saudade&nbsp;\]/);
+});
+
+test("the Portuguese pages speak Portuguese around their content too", () => {
+  const html = read(join(SITE, "pt/collections/hiroshi-yoshimura/index.html"));
+  assert.match(html, /coleção · 7 álbuns · 4 ouvidos ·/);
+  assert.match(html, /<b>ouvindo agora<\/b>/);
+  assert.match(html, /regado pela última vez em 9 de dezembro de 2026/);
+  assert.match(html, /<summary>histórico — cuidada 5 vezes<\/summary>/);
+  assert.doesNotMatch(html, />(heard|not yet|listening now)</);
 });
 
 test("a discography counts what has been heard", () => {

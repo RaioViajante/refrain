@@ -1,6 +1,6 @@
 # Refrain
 
-A digital garden that never quite gets finished: curiosities, discographies, films, books, words, photographs and open questions, all linked to each other. Plain static HTML, one CSS file, no JavaScript in the browser, no database, no accounts.
+A digital garden that never quite gets finished: curiosities, discographies, films, books, words, photographs and open questions, all linked to each other. Plain static HTML in English and Brazilian Portuguese, one CSS file, no JavaScript in the browser, no database, no accounts.
 
 It is built with [Eleventy](https://www.11ty.dev/). Pages are written in Markdown or Nunjucks; the build draws the ivy across the top of each page, picks the "random" links, and sends links to pages that are not planted yet to the 404 page.
 
@@ -27,7 +27,9 @@ src/                     the pages
   bookmarks.njk, archive.njk, about.njk, colophon.njk, 404.njk
   _includes/layouts/     base (every page), garden-page, discography
   _includes/creatures/   the small creature at the foot of each page
+  pt/                    the same pages in Portuguese, at /pt/
   _data/site.js          "last watered", shown on every page
+  _data/i18n.js          the layouts' words, in both languages
   assets/style.css       the one stylesheet
 lib/ivy.js               grows the ivy, from a seed per page
 lib/links.js             links to unplanted pages lead to the 404
@@ -55,6 +57,8 @@ history:
 ```
 
 Every link already pointing at `/garden/saudade/` (the garden, the archive, home) starts working with the next build, and the page joins the ones "random" can pick. Then list it where it belongs, by hand (the garden, the archive, "recently tended" on the home page), and change "last watered" in `src/_data/site.js`.
+
+Plant its Portuguese page too, at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language; until it exists, to the 404 page.
 
 A margin note is `<p class="note">…</p>`, placed just before the paragraph it belongs to.
 

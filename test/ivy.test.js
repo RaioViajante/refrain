@@ -56,6 +56,12 @@ test("the 404 branch is an accessible image of wilted ivy", () => {
   assert.match(svg, /<title>[^<]+<\/title>/);
 });
 
+test("on wide screens the ivy continues in mirrored copies instead of growing larger", () => {
+  const svg = ivyTop("/");
+  assert.match(svg, /viewBox="-1280 0 3840 92" preserveAspectRatio="xMidYMin slice"/);
+  assert.equal((svg.match(/<use href="#ivy-wide-band" transform="[^"]*scale\(-1 1\)"\/>/g) || []).length, 2);
+});
+
 test("decorative ivy is hidden from assistive technology", () => {
   assert.match(ivyTop("/"), /^<svg [^>]*aria-hidden="true"/);
 });

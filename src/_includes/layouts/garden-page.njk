@@ -1,17 +1,17 @@
 ---
 layout: layouts/base.njk
 column: 520
-parent: { label: the garden, url: /garden/ }
+parent: garden
 ---
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ kind }} · planted {{ planted }} · last tended {{ tended }} · <b>{{ growth }}</b></p>
+<p class="meta meta-line">{{ kind }} · {{ t.planted }} {{ planted }} · {{ t.lastTended }} {{ tended }} · <b>{{ growth }}</b></p>
 <hr>
 <div class="prose">
 {{ content | safe }}
 </div>
 <hr style="margin-top: 22px">
 {%- if references %}
-<h3>references</h3>
+<h3>{{ t.references }}</h3>
 <ol class="refs">
 {%- for ref in references %}
 <li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
@@ -19,9 +19,9 @@ parent: { label: the garden, url: /garden/ }
 </ol>
 {%- endif %}
 {%- if linksTo or linkedFrom %}
-<h3>connected pages</h3>
+<h3>{{ t.connected }}</h3>
 {%- if linksTo %}
-<p class="meta fine" style="margin: 0 0 6px">this page links to:</p>
+<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
 <ul class="plain">
 {%- for p in linksTo %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
@@ -29,7 +29,7 @@ parent: { label: the garden, url: /garden/ }
 </ul>
 {%- endif %}
 {%- if linkedFrom %}
-<p class="meta fine" style="margin: 14px 0 6px">linked from:</p>
+<p class="meta fine" style="margin: 14px 0 6px">{{ t.linkedFrom }}</p>
 <ul class="plain">
 {%- for p in linkedFrom %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
@@ -39,7 +39,7 @@ parent: { label: the garden, url: /garden/ }
 {%- endif %}
 {%- if history %}
 <details>
-<summary>history — tended {{ timesTended or history.length }} times</summary>
+<summary>{{ t.history(timesTended or history.length) }}</summary>
 <ul>
 {%- for h in history %}
 <li>{{ h.date }} — {{ h.what | safe }}</li>
@@ -47,4 +47,4 @@ parent: { label: the garden, url: /garden/ }
 </ul>
 </details>
 {%- endif %}
-<p class="onward split"><a href="/garden/">[ ← the garden ]</a> <a href="{{ collections.planted | wander(page.url) }}">[ another page, at random ]</a></p>
+<p class="onward split"><a href="{{ t.gardenUrl }}">{{ t.backToGarden }}</a> <a href="{{ collections.planted | wander(page.url) }}">{{ t.anotherAtRandom }}</a></p>
