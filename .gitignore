@@ -1,0 +1,48 @@
+# Operating system files
+.DS_Store
+
+# Local-only design references and private notes. Never tracked.
+/reference/
+/local/
+*.zip
+
+# Local environment and secrets. Commit only .env.example.
+.env
+.env.*
+!.env.example
+*.pem
+
+# Database dumps and backups can contain private writing; never commit them.
+*.dump
+*.dump.sha256
+*.backup
+/backups/
+
+# Local agent settings
+.claude/settings.local.json
+
+# Dependencies, in any directory (each archived application installs separately)
+node_modules/
+
+# Build output and generated files
+.next/
+/out/
+/build
+/dist
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+/coverage
+/test-results/
+/playwright-report/
+/playwright/
+/blob-report/
+/visual-review/
+
+# Package manager logs
+npm-debug.log*
+.pnpm-debug.log*
+
+# Vercel CLI link (never committed)
+.vercel
