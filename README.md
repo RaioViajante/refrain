@@ -10,7 +10,7 @@ Needs Node.js 24 (`.nvmrc`) and pnpm (version in `package.json`).
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:8080, rebuilds on save
+pnpm dev      # http://localhost:8080, rebuilds on save (into _dev/)
 pnpm build    # writes the site to _site/
 pnpm check    # build, then run every test
 ```
@@ -58,7 +58,7 @@ history:
 
 Every link already pointing at `/garden/saudade/` (the garden, the archive, home) starts working with the next build, and the page joins the ones "random" can pick. Then list it where it belongs, by hand (the garden, the archive, "recently tended" on the home page), and change "last watered" in `src/_data/site.js`.
 
-Plant its Portuguese page too, at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language; until it exists, to the 404 page.
+**Every page is published in both languages, in the same pull request** (CI checks it). Plant its Portuguese page at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language; until it exists, to the 404 page.
 
 A margin note is `<p class="note">…</p>`, placed just before the paragraph it belongs to.
 
