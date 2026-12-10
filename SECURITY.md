@@ -1,11 +1,11 @@
 # Security Policy
 
-Refrain's source code is public, so its security never depends on keeping the code, the schema, or the route structure secret.
+Refrain's source code is public, so its security never depends on keeping the code secret.
 
 ## Status
 
-- **New application (repository root):** an unreleased scaffold with no features, no hosted database, and no deployment.
-- **Archived music diary (v3):** retired, in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Its own policy, which still describes its private test hosting, is [`archive/music-diary-v3/SECURITY.md`](archive/music-diary-v3/SECURITY.md). Its hosting is not a target: do not probe it.
+- **Repository root:** no application yet; nothing is deployed.
+- **Archived applications:** the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) and the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Both are retired and their hosting was deleted on 2026-12-10. A domain or URL that once served them is not a target: do not probe it.
 
 There are no releases, so no version is supported.
 
