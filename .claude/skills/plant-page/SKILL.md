@@ -21,8 +21,12 @@ If the owner gives the text in Portuguese only, ask whether to draft the English
 | Page | English file | Layout |
 | --- | --- | --- |
 | garden page (curiosity, knowledge, word, reference, question) | `src/garden/<slug>.md` | `layouts/garden-page.njk` |
-| discography | `src/collections/<slug>.njk` | `layouts/discography.njk` |
+| discography | an entry in `src/_data/music/discographies.js` | `layouts/discography.njk`, through `src/collections/music-discographies.njk` |
+| music: a collection, a record, a song, an artist | an entry in `src/_data/music/*.js` | `src/_includes/music/` |
+| music connection | `src/collections/music/connections/<slug>.njk` | `layouts/garden-page.njk` |
 | other collection | `src/collections/<slug>.njk` | none (`base` by default) |
+
+**The music area is data.** Its pages are generated, in both languages, from `src/_data/music/`: `collections.js`, `records.js`, `songs.js`, `discographies.js` and `artists.js` (each artist's MusicBrainz id), with every text as `{ en, pt }`; `pages.js` holds the music pages' own words, and `map.js` derives the rest (the counts, the lists by collection, who has a discography). The templates are identical in `src/` and `src/pt/`. Every record, song and discography belongs to an artist in a collection; every artist has a MusicBrainz id in `artists.js`. Every fact in a line is checked against its source first (MusicBrainz, Wikipedia); a line marked `owner: true` is the owner's, word for word.
 
 The slug is English, lowercase, with hyphens, and is the same in both languages: `src/garden/saudade.md` → `/garden/saudade/`, and `src/pt/garden/saudade.md` → `/pt/garden/saudade/`. Many pages are already linked from the site at the address they will have: search for it first (`grep -rn "/garden/saudade/" src`) and use that slug.
 
@@ -32,10 +36,8 @@ Copy the closest existing page and change its front matter:
 
 Both example pages are unpublished (`permalink: false`, `eleventyExcludeFromCollections: true`, with a comment above them): drop those four lines in the copy.
 
-**With the first real discography or garden page, restore the layout tests** removed on 2026-12-13, when the examples were unpublished: "a discography counts what has been heard" and "the Portuguese pages speak Portuguese around their content too" (in `test/site.test.js` before commit `8970a0b`), pointed at the new page. A comment in the test file marks the place.
-
-- garden page: copy `src/garden/slime-moulds.md`. Its fields are `title`, `here` (short name for the trail), `kind`, `planted`, `tended`, `growth` (`seedling`, `budding` or `evergreen`), `creature`, `references`, `linksTo`, `linkedFrom` and `history`.
-- discography: copy `src/collections/hiroshi-yoshimura.njk`. `albums[].status` is one of `heard`, `listening now` or `not yet`, always in English, because the layout translates it.
+- garden page: copy a published one in `src/garden/`, or the example `src/garden/slime-moulds.md`. Its fields are `title`, `here` (short name for the trail), `kind`, `planted`, `tended`, `growth` (`seedling`, `budding` or `evergreen`), `creature`, `references`, `linksTo` (English addresses, in both languages) and `history`.
+- discography: add an entry to `src/_data/music/discographies.js`, like the others: sections of `studio`, `ep`, `live` or `other` releases, each with its MusicBrainz release-group id. A release's `status` is one of `heard`, `listening now` or `not yet`, always in English, because the layout translates it; leave it out until the owner says (it then reads "—", and "heard" stays out of the count). `src/collections/hiroshi-yoshimura.njk` is the hand-written example of the same layout.
 
 Rules:
 
@@ -53,11 +55,17 @@ Create the same file under `src/pt/` and translate it with the `translate-pt` sk
 
 Check each one, in `src/` **and** `src/pt/`:
 
-- [ ] **The garden** (`garden/index.njk`): under its section, with its growth mark.
-- [ ] **The archive** (`archive.njk`): in its letter group. English groups by the English title, Portuguese by the Portuguese title; both ignore a leading definite article (`the shelf` under s, `a estante` under e), but not an indefinite one. Add a letter group if it is new; the alphabet bar follows by itself.
-- [ ] **Collections** (`collections/index.njk`), for a collection.
-- [ ] **Home** (`index.njk`): its "recently tended" and "collections" sections were removed until there were real pages. Ask the owner before bringing them back.
-- [ ] **Related pages**: their `linksTo` and `linkedFrom`, only if the owner asked for the connection.
+These follow by themselves, from the pages' front matter (`lib/garden.js`):
+
+- **the garden** (`garden/index.njk`) lists every garden page under its `kind`, with its growth mark;
+- **the archive** (`archive.njk`) groups every page with a `kind` by the first letter of its title in its own language, ignoring a leading definite article (`the shelf` under s, `a estante` under e) but not an indefinite one;
+- **"recently tended"** on the home page shows the six newest `tended` dates (`recentOrder` breaks a tie; `recent: false` leaves a page out);
+- **"linked from"** is worked out from the other pages' `linksTo` (English addresses, turned into the page's language).
+
+Check each of these by hand, in `src/` **and** `src/pt/`:
+
+- [ ] **Collections** (`collections/index.njk`), for a collection; the music page's lists (`src/_data/music/pages.js`), for a music connection or a music garden note.
+- [ ] **Related pages**: their `linksTo`, only if the owner asked for the connection.
 - [ ] **"last watered"** in `src/_data/site.js`, for both `en` and `pt-BR`.
 
 Never write a count, history or maintenance date that the published pages do not bear out. Counts written as text are the owner's words: add or change one only if the owner says so.
@@ -69,7 +77,7 @@ Change both languages in the same pull request:
 - the text;
 - `tended`;
 - a new first entry in `history`, plus `timesTended` if the page sets it;
-- the home page's "recently tended" list, if the owner has brought it back.
+- `recentOrder`, if the page should sit higher among pages tended the same day.
 
 ## 6. Check and ship
 

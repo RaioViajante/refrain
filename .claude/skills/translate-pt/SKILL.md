@@ -43,9 +43,17 @@ Use these, as the site already does. A new recurring term goes here, in the same
 | ivy · creature · snail | hera · bicho · caracol |
 | slime moulds | bolores limosos |
 | paper · ink · links · rules (colours) | papel · tinta · links · fios |
+| music · a music collection · nearby | música · uma coleção de música · por perto |
+| artists · records · songs | artistas · discos · músicas |
+| artists, a to z · records worth returning to · songs worth keeping | artistas, de a a z · discos aos quais vale voltar · músicas que vale guardar |
+| studio albums · EPs · live albums · other releases | álbuns de estúdio · EPs · álbuns ao vivo · outros lançamentos |
+| (a discography) started · what counts here | começada em · o que entra aqui |
+| around here · elsewhere · from (an album) | por aqui · em outros lugares · de |
+| connection (a kind of page) · list | conexão · lista |
 
 ## What stays as it is
 
+- **The owner's lines** (`owner: true` in `src/_data/music/songs.js`) are translated like the rest, but never reworded in English.
 - **Titles of works:** albums, books, films, essays and articles keep their original title. Examples: *Music for Nine Post Cards*, *The Overstory*, “the garden and the stream”.
 - **Names:** people, places used as names (white mountains), scientific names (*Physarum polycephalum*).
 - **Words from other languages** that the page is about: mono no aware, wabi-sabi, saudade.
