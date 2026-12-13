@@ -4,7 +4,7 @@ column: 520
 parent: garden
 ---
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ kind }} · {{ t.planted }} {{ planted }} · {{ t.lastTended }} {{ tended }} · <b>{{ growth }}</b></p>
+<p class="meta meta-line">{{ kind }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
 <hr>
 <div class="prose">
 {{ content | safe }}
@@ -18,20 +18,24 @@ parent: garden
 {%- endfor %}
 </ol>
 {%- endif %}
-{%- if linksTo or linkedFrom %}
+{#- linksTo names pages by their English address; "linked from" is worked
+    out from every other page's linksTo, unless the page lists it by hand. -#}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = linkedFrom or (collections.all | linkedFrom(page.url, lang)) %}
+{%- if linksOut.length or linksIn.length %}
 <h3>{{ t.connected }}</h3>
-{%- if linksTo %}
+{%- if linksOut.length %}
 <p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
 <ul class="plain">
-{%- for p in linksTo %}
+{%- for p in linksOut %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
 {%- endfor %}
 </ul>
 {%- endif %}
-{%- if linkedFrom %}
-<p class="meta fine" style="margin: 14px 0 6px">{{ t.linkedFrom }}</p>
+{%- if linksIn.length %}
+<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
 <ul class="plain">
-{%- for p in linkedFrom %}
+{%- for p in linksIn %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
 {%- endfor %}
 </ul>
@@ -47,4 +51,6 @@ parent: garden
 </ul>
 </details>
 {%- endif %}
-<p class="onward split"><a href="{{ t.gardenUrl }}">{{ t.backToGarden }}</a> <a href="{{ collections.planted | wander(page.url) }}">{{ t.anotherAtRandom }}</a></p>
+{%- set crumbs = trail or [parent] %}
+{%- set somewhere = collections.planted | wander(page.url) %}
+<p class="onward split"><a href="{{ t[(crumbs | last) + 'Url'] }}">{{ t.back(t[crumbs | last]) }}</a>{% if somewhere != t.notFound %} <a href="{{ somewhere }}">{{ t.anotherAtRandom }}</a>{% endif %}</p>

@@ -18,7 +18,8 @@
 <div class="page{% if column %} w{{ column }}{% endif %}">
 
 <div class="top">
-<p><a href="{{ t.homeUrl }}">{{ t.home }}</a> / {% if parent %}<a href="{{ t[parent + 'Url'] }}">{{ t[parent] }}</a> / {% endif %}{{ here or title }}</p>
+{%- set crumbs = trail or ([parent] if parent else []) %}
+<p><a href="{{ t.homeUrl }}">{{ t.home }}</a> / {% for c in crumbs %}<a href="{{ t[c + 'Url'] }}">{{ t[c] }}</a> / {% endfor %}{{ here or title }}</p>
 {%- if lang == "pt-BR" %}
 <nav aria-label="{{ t.languageNav }}" class="lang"><a href="{{ otherUrl }}" hreflang="en" lang="en" title="read in english">en</a> / <b aria-current="true" title="português">pt</b></nav>
 {%- else %}
