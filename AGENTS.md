@@ -6,7 +6,7 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 
 - **The root is Refrain, a digital garden**: a static website in English and Brazilian Portuguese, built with Eleventy ([README](README.md)). It is frontend only: no database, no server-side code, no accounts, and **no JavaScript in the browser** (the build fails if a page contains `<script>`).
 - **The design is the owner's**, exported from Claude Design. Implement it faithfully; do not redesign it. Its rules are summarized in § 5.
-- **The texts are the owner's own words.** Never write, rewrite, or invent the owner's writing, dates, or biographical claims; change content only as asked.
+- **The texts are the owner's own words.** Never write, rewrite, or invent the owner's writing, dates, or biographical claims; change content only as asked. The garden shows only what is really published: no demonstration content, no invented counts, histories or maintenance dates. `src/garden/slime-moulds.md` and `src/collections/hiroshi-yoshimura.njk` (and their Portuguese pages) are unpublished examples of their layouts (`permalink: false`).
 - **Two languages, one garden. Whatever is published in English is published in Portuguese in the same pull request.** English is the original, in `src/`; its Portuguese translation, which the owner reviews, lives in `src/pt/` at the same path (`/garden/` ↔ `/pt/garden/`). A change to a page's content is made in both languages in the same pull request. CI fails if a page exists in one language only, or if its two versions link to different pages. The layouts' words are in `src/_data/i18n.js`, and the creatures' Portuguese words are in `src/_data/creatures.js`.
 - **Two applications are archived**, each with its own `ARCHIVE.md`, final tag, and branch: the mixtape archive (v4) in [`archive/mixtapes-v4/`](archive/mixtapes-v4/ARCHIVE.md) and the music diary (v3) in [`archive/music-diary-v3/`](archive/music-diary-v3/ARCHIVE.md). Their own `AGENTS.md` files apply only to work on their branches.
 
@@ -32,7 +32,8 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 - Paper `#F5E7DC`, ink `#1E1E1E`, links `#7A2A12`, rules `#9E9A97`, ivy `#1F4513` → `#7DB451`. Verdana, no web fonts. Links are written `[ like this ]`.
 - One stylesheet, `src/assets/style.css`. Three widths: desktop, margin notes inline below 900 px, phones below 600 px (as drawn in the mobile mockups).
 - The ivy is grown by `lib/ivy.js` from each page's URL; the 404 page's ivy wilts. Each page has its own creature at the foot (`src/_includes/creatures/`).
-- Links to pages that are not planted yet lead to the 404 page in the page's language (`lib/links.js`). Write links to where a page will live, never straight to a 404 page. Portuguese pages link only to `/pt/` pages, except the language switch.
+- A link appears only once the page it leads to is published: no visible link leads to the 404 page, and an element with no real destination yet (a section, a list entry, the random link, rss, the web ring) stays hidden (the owner's decision, 2026-12-13; `pnpm check` enforces it). `lib/links.js` still sends a link to a missing page to the 404 page in the page's language, as a safety net. Portuguese pages link only to `/pt/` pages, except the language switch.
+- The only other sites a page links to are the author's own: <https://raioviajante.com/> and <https://dump.raioviajante.com/> (`ELSEWHERE` in `test/site.test.js`).
 - The ivy is never scaled up on wide screens: mirrored copies continue it to either side.
 - Accessibility: keyboard focus visible, decorative ivy hidden from assistive technology, `lang` set to the page's language.
 
