@@ -70,6 +70,8 @@ A margin note is `<p class="note">…</p>`, placed just before the paragraph it 
 
 The music area (`/collections/music/` and the discographies at `/collections/<artist>/`) is generated from `src/_data/music/`: the collections and their artists, records, songs and discographies, every text as `{ en, pt }`, and every artist, record and release with its MusicBrainz id. Counts and cross-links are derived (`map.js`), so a new song is one entry in `songs.js`. The templates are the same file in `src/` and `src/pt/`. Releases carry no listening status until the owner gives one.
 
+It has two areas, international and Brazilian. The Brazilian entries live in `src/_data/music/brazil/` and are joined to the others; each collection there has `area: "br"`, and `map.js` splits the music page, the records and the songs by area (the Brazilian records and songs have their own pages, `/collections/music/brazilian-records/` and `/collections/music/brazilian-songs/`). A record or song may carry a `credit` (a shared billing) and a `url` (Bandcamp or an official page, when MusicBrainz doesn't list it); an artist's entry in `artists.js` may be such a URL instead of an id. A discography may also carry `more` paragraphs, `references` and `collab` releases.
+
 ## The earlier applications
 
 Two earlier Refrain applications are archived, read-only, in [`archive/`](archive/): the mixtape archive (v4) and the music diary (v3), each with its own `ARCHIVE.md`, final tag and branch. Their hosting and databases were deleted on 2026-12-10, and so, afterwards and on the owner's instruction, were the database backups: their content no longer exists. Only their code remains.

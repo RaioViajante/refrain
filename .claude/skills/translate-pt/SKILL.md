@@ -33,6 +33,7 @@ Use these, as the site already does. A new recurring term goes here, in the same
 | curiosity · knowledge · word · question · reference · images | curiosidade · conhecimento · palavra · pergunta · referência · imagens |
 | collections · collection | coleções · coleção |
 | discography · albums · records | discografia · álbuns · discos |
+| collaborations (releases) · with others | parcerias · com outros artistas |
 | heard · listening now · not yet | ouvido(s) · ouvindo agora · ainda não |
 | bookmarks · bookmark | favoritos · favorito |
 | archive · index of pages | arquivo · índice das páginas |
@@ -53,7 +54,8 @@ Use these, as the site already does. A new recurring term goes here, in the same
 
 ## What stays as it is
 
-- **The owner's lines** (`owner: true` in `src/_data/music/songs.js`) are translated like the rest, but never reworded in English.
+- **The owner's lines** (`owner: true` in `src/_data/music/songs.js`) are translated like the rest, but never reworded in English. Lines marked `owner: "pt"` (the Brazilian area) were given in Portuguese: keep the Portuguese word for word, and translate it into English.
+- **Brazilian music:** the Brazilian collections keep their Portuguese titles in both languages, and the names of movements, genres and scenes stay in Portuguese in the English text, with a short gloss the first time (Tropicália, manguebeat, Clube da Esquina, Pessoal do Ceará, Vanguarda Paulista, MPB (Brazilian popular music), baião, rock triste). Official names of artists, records and songs are never translated.
 - **Titles of works:** albums, books, films, essays and articles keep their original title. Examples: *Music for Nine Post Cards*, *The Overstory*, “the garden and the stream”.
 - **Names:** people, places used as names (white mountains), scientific names (*Physarum polycephalum*).
 - **Words from other languages** that the page is about: mono no aware, wabi-sabi, saudade.
