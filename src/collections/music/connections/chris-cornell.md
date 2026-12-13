@@ -30,7 +30,7 @@ Chris Cornell sang in four bands that matter to this collection, wrote a James B
 
 ### Soundgarden
 
-he formed Soundgarden in Seattle in 1984 with Kim Thayil and Hiro Yamamoto, singing at first from behind the drum kit. Matt Cameron, from Skin Yard, took over the drums in 1986. after records on Sub Pop and SST, they signed with A&M in 1988, one of the first bands of the scene on a major label.<sup><a href="#r2">2</a></sup> *Badmotorfinger* (1991) and *Superunknown* (1994) are the high points: heavy, full of odd time signatures, and sung by someone with an absurd range. the band split in 1997 and came back in 2010.
+he formed Soundgarden in Seattle in 1984 with Kim Thayil and Hiro Yamamoto, singing at first from behind the drum kit. Matt Cameron, from Skin Yard, took over the drums in 1986. after records on Sub Pop and SST, they signed with A&M in 1988, one of the first bands of the scene on a major label.<sup><a href="#r2">2</a></sup> *Badmotorfinger* (1991) and *Superunknown* (1994) are the high points: heavy, full of odd time signatures, and sung by someone with an absurd range. the band split in 1997 and came back in 2010.<sup><a href="#r2">2</a></sup>
 
 ### Temple of the Dog
 
@@ -42,7 +42,7 @@ Cameron Crowe’s *Singles* (1992) is set in Seattle, and Cornell appears in it 
 
 ### solo, and Audioslave
 
-*Euphoria Morning* (1999), his first solo album, is quieter and stranger than anything Soundgarden did. in 2001 he joined Tom Morello, Tim Commerford and Brad Wilk, who had just lost Rage Against the Machine’s singer, and they became Audioslave. three albums followed, and in May 2005 a free concert in Havana, the first open-air show in Cuba by an American rock band.<sup><a href="#r4">4</a></sup>
+*Euphoria Morning* (1999), his first solo album, is quieter and stranger than anything Soundgarden did.<sup><a href="#r1">1</a></sup> in 2001 he joined Tom Morello, Tim Commerford and Brad Wilk, who had just lost Rage Against the Machine’s singer, and they became Audioslave. three albums followed, and in May 2005 a free concert in Havana, the first open-air show in Cuba by an American rock band.<sup><a href="#r4">4</a></sup>
 
 after that, more solo records, and “You Know My Name”, the theme for *Casino Royale* (2006). he died in Detroit in May 2017, hours after a Soundgarden concert.<sup><a href="#r1">1</a></sup>
 

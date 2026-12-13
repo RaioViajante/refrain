@@ -19,6 +19,26 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Nirvana_(band)">[ Nirvana ]</a>, Wikipedia
   - id: r5
     text: <a href="https://en.wikipedia.org/wiki/Mad_Season_(band)">[ Mad Season ]</a>, Wikipedia
+  - id: r6
+    text: <a href="https://en.wikipedia.org/wiki/Mudhoney">[ Mudhoney ]</a>, Wikipedia
+  - id: r7
+    text: <a href="https://en.wikipedia.org/wiki/Mother_Love_Bone">[ Mother Love Bone ]</a>, Wikipedia
+  - id: r8
+    text: <a href="https://en.wikipedia.org/wiki/Temple_of_the_Dog">[ Temple of the Dog ]</a>, Wikipedia
+  - id: r9
+    text: <a href="https://en.wikipedia.org/wiki/Pearl_Jam">[ Pearl Jam ]</a>, Wikipedia
+  - id: r10
+    text: <a href="https://en.wikipedia.org/wiki/Melvins">[ Melvins ]</a>, Wikipedia
+  - id: r11
+    text: <a href="https://en.wikipedia.org/wiki/Sap_(EP)">[ Sap ]</a>, Wikipedia
+  - id: r12
+    text: <a href="https://en.wikipedia.org/wiki/Mark_Lanegan">[ Mark Lanegan ]</a>, Wikipedia
+  - id: r13
+    text: <a href="https://en.wikipedia.org/wiki/Stone_Temple_Pilots">[ Stone Temple Pilots ]</a>, Wikipedia
+  - id: r14
+    text: <a href="https://en.wikipedia.org/wiki/Bush_(British_band)">[ Bush ]</a>, Wikipedia
+  - id: r15
+    text: <a href="https://en.wikipedia.org/wiki/Candlebox">[ Candlebox ]</a>, Wikipedia
 linksTo:
   - /collections/music/somewhere-in-seattle/
   - /collections/music/connections/chris-cornell/
@@ -44,14 +64,14 @@ Green River formed in 1984 with Mark Arm, Steve Turner, Stone Gossard, Jeff Amen
               │
           Pearl Jam</pre>
 
-- **Mudhoney**: Mark Arm and Steve Turner, with Matt Lukin from the Melvins and Dan Peters. on Sub Pop from the start.
-- **Mother Love Bone**: Gossard and Ament with Andrew Wood, from Malfunkshun. Wood died in 1990, just before their album came out.
-- **Temple of the Dog**: Chris Cornell’s tribute to Wood, with Gossard, Ament, Mike McCready, Matt Cameron and a new singer, Eddie Vedder.
-- **Pearl Jam**: Gossard, Ament, McCready and Vedder, from 1990. Matt Cameron joined in 1998.
+- **Mudhoney**: Mark Arm and Steve Turner, with Matt Lukin from the Melvins and Dan Peters. on Sub Pop from the start.<sup><a href="#r6">6</a></sup>
+- **Mother Love Bone**: Gossard and Ament with Andrew Wood, from Malfunkshun. Wood died in 1990, just before their album came out.<sup><a href="#r7">7</a></sup>
+- **Temple of the Dog**: Chris Cornell’s tribute to Wood, with Gossard, Ament, Mike McCready, Matt Cameron and a new singer, Eddie Vedder.<sup><a href="#r8">8</a></sup>
+- **Pearl Jam**: Gossard, Ament, McCready and Vedder, from 1990. Matt Cameron joined in 1998.<sup><a href="#r9">9</a></sup>
 
 ### the other trunk: Skin Yard and Soundgarden
 
-Skin Yard started in 1985 with Jack Endino and Daniel House, with Ben McMillan singing and Matt Cameron on drums. Cameron left to join Soundgarden, and Endino went on to record and produce a large share of the early Seattle records, for Soundgarden and Mudhoney among many others.<sup><a href="#r3">3</a></sup> McMillan later sang in Gruntruck.
+Skin Yard started in 1985 with Jack Endino and Daniel House, with Ben McMillan singing and Matt Cameron on drums. Cameron left to join Soundgarden, and Endino went on to record and produce a large share of the early Seattle records, for Soundgarden and Mudhoney among many others.<sup><a href="#r3">3</a></sup> McMillan later sang in Gruntruck.<sup><a href="#r3">3</a></sup>
 
 ### the compilation that drew the map
 
@@ -59,14 +79,14 @@ Skin Yard started in 1985 with Jack Endino and Daniel House, with Ben McMillan s
 
 ### the Melvins, everyone’s older cousins
 
-from Montesano, slow and heavy, and friends with a younger Kurt Cobain and Krist Novoselic in Aberdeen. in 1990 Buzz Osborne introduced them to Dave Grohl, whose band Scream had just broken up.<sup><a href="#r4">4</a></sup>
+from Montesano, slow and heavy, and friends with a younger Kurt Cobain and Krist Novoselic in Aberdeen.<sup><a href="#r10">10</a></sup> in 1990 Buzz Osborne introduced them to Dave Grohl, whose band Scream had just broken up.<sup><a href="#r4">4</a></sup>
 
 ### side branches
 
 - **Mad Season**, formed in 1994: Layne Staley of Alice in Chains, Mike McCready of Pearl Jam, Barrett Martin of Screaming Trees and John Baker Saunders. one album, *Above*.<sup><a href="#r5">5</a></sup>
-- **Alice in Chains’ *Sap*** (1992): Chris Cornell and Mark Arm sing on it, and so does Ann Wilson of Heart.
-- **Mark Lanegan**: from Screaming Trees to a long solo career and a lot of collaborations.
+- **Alice in Chains’ *Sap*** (1992): Chris Cornell and Mark Arm sing on it, and so does Ann Wilson of Heart.<sup><a href="#r11">11</a></sup>
+- **Mark Lanegan**: from Screaming Trees to a long solo career and a lot of collaborations.<sup><a href="#r12">12</a></sup>
 
 ### not quite family
 
-Stone Temple Pilots (San Diego), Bush (London) and Candlebox (Seattle, but later and on Madonna’s label) shared the sound or the moment more than the people. they live under “related, from elsewhere” in the collection, or in [after the distortion](/collections/music/after-the-distortion/).
+Stone Temple Pilots (San Diego)<sup><a href="#r13">13</a></sup>, Bush (London)<sup><a href="#r14">14</a></sup> and Candlebox (Seattle, but later, and the first success of Maverick Records)<sup><a href="#r15">15</a></sup> shared the sound or the moment more than the people. they live under “related, from elsewhere” in the collection, or in [after the distortion](/collections/music/after-the-distortion/).

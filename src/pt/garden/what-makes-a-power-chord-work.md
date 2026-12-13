@@ -29,7 +29,7 @@ um power chord é só duas notas: a fundamental e a quinta acima dela, muitas ve
 
 ### de onde veio
 
-“Rumble” (1958), o instrumental de Link Wray, gravado com um alto-falante rasgado de propósito, costuma ser apontado como o começo desse som.<sup><a href="#r1">1</a></sup> os Kinks, o The Who e depois o Black Sabbath o transformaram num vocabulário. na época do punk, ele era o vocabulário.
+“Rumble” (1958), o instrumental de Link Wray, gravado com um alto-falante rasgado de propósito, costuma ser apontado como o começo desse som.<sup><a href="#r1">1</a></sup> os Kinks e o The Who o transformaram num vocabulário. na época do punk, ele era o vocabulário.<sup><a href="#r1">1</a></sup>
 
 ### para testar
 

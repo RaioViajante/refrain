@@ -8,6 +8,9 @@ tended: 13 dec 2026
 growth: seedling
 creature: moth
 recentOrder: 4
+references:
+  - id: r1
+    text: <a href="https://en.wikipedia.org/wiki/Bon_Iver,_Bon_Iver">[ Bon Iver, Bon Iver ]</a>, Wikipedia
 linksTo:
   - /collections/gregory-alan-isakov/
   - /collections/bon-iver/
@@ -20,7 +23,7 @@ some songs don’t feel like stories or moods. they feel like somewhere you coul
 a few guesses about why:
 
 - **the room is in the recording.** reverb is literally the sound of a space. a lot of “place” songs are recorded so you can hear the walls, or the lack of them.
-- **the title does half the work.** every song on [*Bon Iver, Bon Iver*](/collections/bon-iver/) is named after a place, some real and some invented, and it’s hard to hear them without picturing something.
+- **the title does half the work.** Justin Vernon said the songs on [*Bon Iver, Bon Iver*](/collections/bon-iver/) kept “tying themselves to places”, and many are named after one: “Perth”, “Calgary”, “Lisbon, OH”. it’s hard to hear them without picturing something.<sup><a href="#r1">1</a></sup>
 - **steady, slow rhythms** feel like landscapes; busy ones feel like events.
 - **memory** might be doing the rest. see [music and memory](/garden/music-and-memory/).
 

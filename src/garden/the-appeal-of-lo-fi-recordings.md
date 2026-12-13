@@ -12,6 +12,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Lo-fi_music">[ Lo-fi music ]</a>, Wikipedia
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Portastudio">[ Portastudio ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Car_Seat_Headrest">[ Car Seat Headrest ]</a>, Wikipedia
+  - id: r4
+    text: <a href="https://en.wikipedia.org/wiki/Alex_G">[ Alex G ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Twin_Fantasy">[ Twin Fantasy ]</a>, Wikipedia
 linksTo:
   - /collections/car-seat-headrest/
   - /collections/alex-g/
@@ -23,7 +29,7 @@ lo-fi means low fidelity: recordings where the hiss, the room and the cheap equi
 
 ### the machines
 
-in 1979, TASCAM introduced the Portastudio: four tracks on an ordinary cassette, small enough for a bedroom.<sup><a href="#r2">2</a></sup> for the first time, a person could multitrack a whole album alone. a lot of the eighties and nineties underground was made that way. the laptop and Bandcamp did the same thing again, decades later: Will Toledo recorded early [Car Seat Headrest](/collections/car-seat-headrest/) vocals in the back seat of a car; [Alex G](/collections/alex-g/) recorded in his bedroom in Philadelphia.
+in 1979, TASCAM introduced the Portastudio: four tracks on an ordinary cassette, small enough for a bedroom.<sup><a href="#r2">2</a></sup> for the first time, a person could multitrack a whole album alone. a lot of the eighties and nineties underground was made that way. the laptop and Bandcamp did the same thing again, decades later: Will Toledo recorded early [Car Seat Headrest](/collections/car-seat-headrest/) vocals in the back seat of a car;<sup><a href="#r3">3</a></sup> [Alex G](/collections/alex-g/) recorded everything himself, at home.<sup><a href="#r4">4</a></sup>
 
 ### why it can sound better
 
@@ -33,4 +39,4 @@ in 1979, TASCAM introduced the Portastudio: four tracks on an ordinary cassette,
 
 ### why it can sound worse
 
-sometimes a song just needs a better microphone. that’s why [Twin Fantasy](/collections/car-seat-headrest/) was recorded twice.
+sometimes a song just needs a better microphone. that’s why [Twin Fantasy](/collections/car-seat-headrest/) was recorded twice.<sup><a href="#r5">5</a></sup>

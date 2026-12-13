@@ -17,6 +17,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Sub_Pop">[ Sub Pop ]</a>, Wikipedia
   - id: r4
     text: <a href="https://en.wikipedia.org/wiki/Fleet_Foxes">[ Fleet Foxes ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Bon_Iver">[ Bon Iver ]</a>, Wikipedia
+  - id: r6
+    text: <a href="https://en.wikipedia.org/wiki/Bonny_Light_Horseman_(band)">[ Bonny Light Horseman ]</a>, Wikipedia
+  - id: r7
+    text: <a href="https://en.wikipedia.org/wiki/Elliott_Smith">[ Elliott Smith ]</a>, Wikipedia
 linksTo:
   - /collections/music/acoustic-days/
   - /collections/music/teenage-ruins/
@@ -33,10 +39,10 @@ folk and rock have been arguing and making up since at least July 1965, when Bob
 - **Nick Drake**, mostly ignored while he was alive, reached a much bigger audience in 1999, when “Pink Moon” was used in a Volkswagen advert.<sup><a href="#r2">2</a></sup> a lot of indie folk sounds like it heard him around then.
 - **Sub Pop**, the label of grunge, later released Iron & Wine and Fleet Foxes.<sup><a href="#r3">3</a></sup> the same Seattle label, a very different volume.
 - **Fleet Foxes** had J. Tillman on drums until 2012; he then became Father John Misty.<sup><a href="#r4">4</a></sup>
-- **Bon Iver** started as one person with a guitar and later turned up on records by Kanye West, Taylor Swift and [Zach Bryan](/collections/zach-bryan/), which is about as wide as a folk musician’s reach gets.
+- **Bon Iver** started as one person with a guitar and later turned up on records by Kanye West, Taylor Swift and [Zach Bryan](/collections/zach-bryan/), which is about as wide as a folk musician’s reach gets.<sup><a href="#r5">5</a></sup>
 - **Big Thief** and **Adrianne Lenker** move between a loud band and a single guitar, sometimes in the same week.
-- **Bonny Light Horseman** takes songs that are centuries old and plays them like an indie band would.
-- **Elliott Smith** came from a loud band, Heatmiser, and made his name with an acoustic guitar and a whisper.
+- **Bonny Light Horseman** mixes traditional British folk songs with their own, and plays them like an indie band would.<sup><a href="#r6">6</a></sup>
+- **Elliott Smith** came from a loud band, Heatmiser, and made his name with an acoustic guitar and a whisper.<sup><a href="#r7">7</a></sup>
 
 ### what they share
 

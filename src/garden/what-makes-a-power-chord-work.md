@@ -29,7 +29,7 @@ a power chord is just two notes: the root and the fifth above it, often with the
 
 ### where it came from
 
-Link Wray’s instrumental “Rumble” (1958), recorded through a speaker cone torn on purpose, is often named as where the sound started.<sup><a href="#r1">1</a></sup> the Kinks, the Who and then Black Sabbath turned it into a vocabulary. by the time of punk, it was the vocabulary.
+Link Wray’s instrumental “Rumble” (1958), recorded through a speaker cone torn on purpose, is often named as where the sound started.<sup><a href="#r1">1</a></sup> the Kinks and the Who turned it into a vocabulary. by the time of punk, it was the vocabulary.<sup><a href="#r1">1</a></sup>
 
 ### to try
 

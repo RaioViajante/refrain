@@ -12,6 +12,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Lo-fi_music">[ Lo-fi music ]</a>, Wikipedia
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Portastudio">[ Portastudio ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Car_Seat_Headrest">[ Car Seat Headrest ]</a>, Wikipedia
+  - id: r4
+    text: <a href="https://en.wikipedia.org/wiki/Alex_G">[ Alex G ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Twin_Fantasy">[ Twin Fantasy ]</a>, Wikipedia
 linksTo:
   - /collections/car-seat-headrest/
   - /collections/alex-g/
@@ -23,7 +29,7 @@ lo-fi quer dizer baixa fidelidade: gravações em que o chiado, a sala e o equip
 
 ### as máquinas
 
-em 1979, a TASCAM lançou o Portastudio: quatro canais numa fita cassete comum, pequeno o bastante para um quarto.<sup><a href="#r2">2</a></sup> pela primeira vez, uma pessoa podia gravar um disco inteiro em vários canais, sozinha. muito do underground dos anos oitenta e noventa foi feito assim. o notebook e o Bandcamp fizeram a mesma coisa de novo, décadas depois: Will Toledo gravou vozes do começo do [Car Seat Headrest](/pt/collections/car-seat-headrest/) no banco de trás de um carro; [Alex G](/pt/collections/alex-g/) gravava no quarto, na Filadélfia.
+em 1979, a TASCAM lançou o Portastudio: quatro canais numa fita cassete comum, pequeno o bastante para um quarto.<sup><a href="#r2">2</a></sup> pela primeira vez, uma pessoa podia gravar um disco inteiro em vários canais, sozinha. muito do underground dos anos oitenta e noventa foi feito assim. o notebook e o Bandcamp fizeram a mesma coisa de novo, décadas depois: Will Toledo gravou vozes do começo do [Car Seat Headrest](/pt/collections/car-seat-headrest/) no banco de trás de um carro;<sup><a href="#r3">3</a></sup> [Alex G](/pt/collections/alex-g/) gravava tudo sozinho, em casa.<sup><a href="#r4">4</a></sup>
 
 ### por que pode soar melhor
 
@@ -33,4 +39,4 @@ em 1979, a TASCAM lançou o Portastudio: quatro canais numa fita cassete comum, 
 
 ### por que pode soar pior
 
-às vezes uma música só precisa de um microfone melhor. é por isso que [Twin Fantasy](/pt/collections/car-seat-headrest/) foi gravado duas vezes.
+às vezes uma música só precisa de um microfone melhor. é por isso que [Twin Fantasy](/pt/collections/car-seat-headrest/) foi gravado duas vezes.<sup><a href="#r5">5</a></sup>

@@ -14,6 +14,14 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Sub_Pop">[ Sub Pop ]</a>, Wikipedia
   - id: r3
     text: <a href="https://en.wikipedia.org/wiki/Grunge_speak">[ Grunge speak ]</a>, Wikipedia
+  - id: r4
+    text: <a href="https://en.wikipedia.org/wiki/Jack_Endino">[ Jack Endino ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Ten_(Pearl_Jam_album)">[ Ten ]</a>, Wikipedia
+  - id: r6
+    text: <a href="https://en.wikipedia.org/wiki/Nevermind">[ Nevermind ]</a>, Wikipedia
+  - id: r7
+    text: <a href="https://en.wikipedia.org/wiki/Kurt_Cobain">[ Kurt Cobain ]</a>, Wikipedia
 linksTo:
   - /collections/music/somewhere-in-seattle/
   - /collections/music/connections/the-seattle-family-tree/
@@ -27,7 +35,7 @@ in 1981, Mark Arm wrote a mock-angry letter to a Seattle fanzine, *Desperate Tim
 
 ### the sound
 
-punk’s attitude, the slow weight of Black Sabbath and the Melvins, some seventies hard rock nobody admitted to liking, and a lot of fuzz pedals. lyrics leaned towards the bleak. production was cheap, often by Jack Endino, at Reciprocal Recording.
+punk’s attitude, the slow weight of Black Sabbath and the Melvins, some seventies hard rock nobody admitted to liking, and a lot of fuzz pedals. lyrics leaned towards the bleak. production was cheap, often by Jack Endino, at Reciprocal Recording.<sup><a href="#r4">4</a></sup>
 
 ### the label
 
@@ -35,7 +43,7 @@ Sub Pop, founded by Bruce Pavitt and Jonathan Poneman, put out the singles that 
 
 ### the explosion
 
-in 1991, Nirvana’s *Nevermind* and Pearl Jam’s *Ten* came out a month apart. in January 1992, *Nevermind* reached number one in the US. the next two years belonged to Seattle: *Dirt*, *Superunknown*, the film *Singles*, flannel shirts in fashion magazines.
+in 1991, Nirvana’s *Nevermind* and Pearl Jam’s *Ten* came out a month apart.<sup><a href="#r5">5</a></sup> in January 1992, *Nevermind* reached number one in the US.<sup><a href="#r6">6</a></sup> the next two years belonged to Seattle: *Dirt*, *Superunknown*, the film *Singles*, flannel shirts in fashion magazines.
 
 ### the joke
 
@@ -43,4 +51,4 @@ in 1992, *The New York Times* printed a glossary of “grunge slang”. it had b
 
 ### after
 
-Kurt Cobain died in April 1994. the big bands carried on for a while, but the sound had already passed to the ones who came next, cleaner and more radio-friendly. that is [after the distortion](/collections/music/after-the-distortion/).
+Kurt Cobain died in April 1994.<sup><a href="#r7">7</a></sup> the big bands carried on for a while, but the sound had already passed to the ones who came next, cleaner and more radio-friendly. that is [after the distortion](/collections/music/after-the-distortion/).

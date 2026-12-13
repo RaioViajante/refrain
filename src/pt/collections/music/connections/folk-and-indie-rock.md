@@ -17,6 +17,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Sub_Pop">[ Sub Pop ]</a>, Wikipedia
   - id: r4
     text: <a href="https://en.wikipedia.org/wiki/Fleet_Foxes">[ Fleet Foxes ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Bon_Iver">[ Bon Iver ]</a>, Wikipedia
+  - id: r6
+    text: <a href="https://en.wikipedia.org/wiki/Bonny_Light_Horseman_(band)">[ Bonny Light Horseman ]</a>, Wikipedia
+  - id: r7
+    text: <a href="https://en.wikipedia.org/wiki/Elliott_Smith">[ Elliott Smith ]</a>, Wikipedia
 linksTo:
   - /collections/music/acoustic-days/
   - /collections/music/teenage-ruins/
@@ -33,10 +39,10 @@ folk e rock brigam e fazem as pazes pelo menos desde julho de 1965, quando Bob D
 - **Nick Drake**, quase ignorado em vida, chegou a um público muito maior em 1999, quando “Pink Moon” foi usada num comercial da Volkswagen.<sup><a href="#r2">2</a></sup> muito do indie folk soa como se o tivesse ouvido por volta dessa época.
 - **Sub Pop**, o selo do grunge, depois lançou Iron & Wine e Fleet Foxes.<sup><a href="#r3">3</a></sup> o mesmo selo de Seattle, num volume bem diferente.
 - **Fleet Foxes** teve J. Tillman na bateria até 2012; depois ele virou Father John Misty.<sup><a href="#r4">4</a></sup>
-- **Bon Iver** começou como uma pessoa com um violão e depois apareceu em discos de Kanye West, Taylor Swift e [Zach Bryan](/pt/collections/zach-bryan/), o que é o mais longe que o alcance de um músico folk costuma ir.
+- **Bon Iver** começou como uma pessoa com um violão e depois apareceu em discos de Kanye West, Taylor Swift e [Zach Bryan](/pt/collections/zach-bryan/), o que é o mais longe que o alcance de um músico folk costuma ir.<sup><a href="#r5">5</a></sup>
 - **Big Thief** e **Adrianne Lenker** vão de uma banda barulhenta a um violão sozinho, às vezes na mesma semana.
-- **Bonny Light Horseman** pega canções de séculos atrás e toca como uma banda indie tocaria.
-- **Elliott Smith** veio de uma banda barulhenta, o Heatmiser, e ficou conhecido com um violão e um sussurro.
+- **Bonny Light Horseman** mistura canções tradicionais do folk britânico com as suas, e toca tudo como uma banda indie tocaria.<sup><a href="#r6">6</a></sup>
+- **Elliott Smith** veio de uma banda barulhenta, o Heatmiser, e ficou conhecido com um violão e um sussurro.<sup><a href="#r7">7</a></sup>
 
 ### o que eles têm em comum
 

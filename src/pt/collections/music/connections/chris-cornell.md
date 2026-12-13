@@ -30,7 +30,7 @@ Chris Cornell cantou em quatro bandas que importam para esta coleção, escreveu
 
 ### Soundgarden
 
-ele formou o Soundgarden em Seattle em 1984, com Kim Thayil e Hiro Yamamoto, cantando no começo de trás da bateria. Matt Cameron, do Skin Yard, assumiu as baquetas em 1986. depois de discos pela Sub Pop e pela SST, assinaram com a A&M em 1988, uma das primeiras bandas da cena numa grande gravadora.<sup><a href="#r2">2</a></sup> *Badmotorfinger* (1991) e *Superunknown* (1994) são os pontos altos: pesados, cheios de compassos estranhos e cantados por alguém com um alcance absurdo. a banda acabou em 1997 e voltou em 2010.
+ele formou o Soundgarden em Seattle em 1984, com Kim Thayil e Hiro Yamamoto, cantando no começo de trás da bateria. Matt Cameron, do Skin Yard, assumiu as baquetas em 1986. depois de discos pela Sub Pop e pela SST, assinaram com a A&M em 1988, uma das primeiras bandas da cena numa grande gravadora.<sup><a href="#r2">2</a></sup> *Badmotorfinger* (1991) e *Superunknown* (1994) são os pontos altos: pesados, cheios de compassos estranhos e cantados por alguém com um alcance absurdo. a banda acabou em 1997 e voltou em 2010.<sup><a href="#r2">2</a></sup>
 
 ### Temple of the Dog
 
@@ -42,7 +42,7 @@ Andrew Wood, o vocalista do Mother Love Bone, dividia apartamento com Cornell. d
 
 ### solo, e Audioslave
 
-*Euphoria Morning* (1999), o primeiro disco solo, é mais quieto e mais estranho do que qualquer coisa do Soundgarden. em 2001 ele se juntou a Tom Morello, Tim Commerford e Brad Wilk, que tinham acabado de perder o vocalista do Rage Against the Machine, e eles viraram o Audioslave. vieram três discos e, em maio de 2005, um show gratuito em Havana, o primeiro show ao ar livre de uma banda de rock americana em Cuba.<sup><a href="#r4">4</a></sup>
+*Euphoria Morning* (1999), o primeiro disco solo, é mais quieto e mais estranho do que qualquer coisa do Soundgarden.<sup><a href="#r1">1</a></sup> em 2001 ele se juntou a Tom Morello, Tim Commerford e Brad Wilk, que tinham acabado de perder o vocalista do Rage Against the Machine, e eles viraram o Audioslave. vieram três discos e, em maio de 2005, um show gratuito em Havana, o primeiro show ao ar livre de uma banda de rock americana em Cuba.<sup><a href="#r4">4</a></sup>
 
 depois, mais discos solo, e “You Know My Name”, o tema de *Casino Royale* (2006). ele morreu em Detroit em maio de 2017, horas depois de um show do Soundgarden.<sup><a href="#r1">1</a></sup>
 

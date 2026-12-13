@@ -12,6 +12,8 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Shoegaze">[ Shoegaze ]</a>, Wikipedia
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Loveless_(album)">[ Loveless ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Deftones">[ Deftones ]</a>, Wikipedia
 linksTo:
   - /collections/music/somewhere-in-the-distance/
   - /collections/music/records/
@@ -22,7 +24,7 @@ um tipo de rock de guitarra britânico do fim dos anos oitenta e começo dos nov
 
 ### o nome
 
-“shoegazing” foi cunhado em 1991 por Andy Ross, então na Food Records, e a imprensa musical o usava como insulto para bandas que ficavam paradas no palco, olhando para os pedais.<sup><a href="#r1">1</a></sup> a *Melody Maker* também as chamou de “a cena que celebra a si mesma”, o que também não era elogio.
+“shoegazing” foi cunhado em 1991 por Andy Ross, então na Food Records, e a imprensa musical o usava como insulto para bandas que ficavam paradas no palco, olhando para os pedais.<sup><a href="#r1">1</a></sup> a *Melody Maker* também as chamou de “a cena que celebra a si mesma”, o que também não era elogio.<sup><a href="#r1">1</a></sup>
 
 ### o som
 
@@ -32,7 +34,7 @@ um tipo de rock de guitarra britânico do fim dos anos oitenta e começo dos nov
 
 ### as bandas
 
-antes: Cocteau Twins e Jesus and Mary Chain. durante: My Bloody Valentine, Slowdive, Ride, Lush. depois que o britpop o empurrou para o lado, ele voltou devagar, por bandas como o Deftones, que pegou emprestadas as texturas, e outras mais novas, como o DIIV. quase tudo mora em [algum lugar ao longe](/pt/collections/music/somewhere-in-the-distance/).
+antes: Cocteau Twins e Jesus and Mary Chain. durante: My Bloody Valentine, Slowdive, Ride, Lush. depois que o britpop o empurrou para o lado, ele voltou devagar, por bandas como o Deftones, que pegou emprestadas as texturas,<sup><a href="#r3">3</a></sup> e outras mais novas, como o DIIV.<sup><a href="#r1">1</a></sup> quase tudo mora em [algum lugar ao longe](/pt/collections/music/somewhere-in-the-distance/).
 
 ### para começar
 

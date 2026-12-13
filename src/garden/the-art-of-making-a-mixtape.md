@@ -28,7 +28,7 @@ the compact cassette made it possible for anyone to put songs in an order of the
 - **think in sides.** on a tape, side A ends and the listener has to turn it over. the last song of a side is a small ending.
 - **transitions.** the end of one song and the start of the next should talk to each other: in tempo, in key, or in mood.
 - **one surprise.** something the other person doesn’t know, placed where they won’t skip it.
-- **know when to stop.** a C90 holds about forty-five minutes a side. that limit was a gift.
+- **know when to stop.** a C90 holds about forty-five minutes a side.<sup><a href="#r2">2</a></sup> that limit was a gift.
 
 ### why it still matters
 

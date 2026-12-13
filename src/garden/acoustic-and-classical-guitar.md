@@ -12,6 +12,8 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Classical_guitar">[ Classical guitar ]</a>, Wikipedia
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Steel-string_acoustic_guitar">[ Steel-string acoustic guitar ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Jos%C3%A9_Gonz%C3%A1lez_(singer)">[ José González ]</a>, Wikipedia
 linksTo:
   - /collections/music/acoustic-days/
   - /garden/alternate-guitar-tunings/
@@ -40,4 +42,4 @@ never put steel strings on a classical guitar. it isn’t built for that tension
 
 ### who plays what
 
-José González plays nylon strings with classical technique; most of [acoustic days](/collections/music/acoustic-days/) is steel. the difference you hear in “Heartbeats” is partly just the strings.
+José González plays a classical guitar, with nylon strings;<sup><a href="#r3">3</a></sup> most of [acoustic days](/collections/music/acoustic-days/) is steel. the difference you hear in “Heartbeats” is partly just the strings.

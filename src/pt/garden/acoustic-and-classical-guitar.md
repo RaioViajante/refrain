@@ -12,6 +12,8 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Classical_guitar">[ Classical guitar ]</a>, Wikipedia
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Steel-string_acoustic_guitar">[ Steel-string acoustic guitar ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Jos%C3%A9_Gonz%C3%A1lez_(singer)">[ José González ]</a>, Wikipedia
 linksTo:
   - /collections/music/acoustic-days/
   - /garden/alternate-guitar-tunings/
@@ -40,4 +42,4 @@ nunca coloque cordas de aço num violão clássico. ele não foi feito para essa
 
 ### quem toca o quê
 
-José González toca cordas de náilon com técnica clássica; quase todo [dias acústicos](/pt/collections/music/acoustic-days/) é aço. parte da diferença que se ouve em “Heartbeats” é só a corda.
+José González toca violão clássico, de cordas de náilon;<sup><a href="#r3">3</a></sup> quase todo [dias acústicos](/pt/collections/music/acoustic-days/) é aço. parte da diferença que se ouve em “Heartbeats” é só a corda.

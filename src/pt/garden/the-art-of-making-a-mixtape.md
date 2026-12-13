@@ -28,7 +28,7 @@ a fita cassete deixou qualquer pessoa pôr músicas numa ordem própria e entreg
 - **pense em lados.** numa fita, o lado A acaba e quem ouve precisa virar. a última música de um lado é um pequeno final.
 - **transições.** o fim de uma música e o começo da seguinte devem conversar: no andamento, no tom ou no clima.
 - **uma surpresa.** algo que a outra pessoa não conhece, posto onde ela não vai pular.
-- **saiba a hora de parar.** uma C90 guarda uns quarenta e cinco minutos por lado. esse limite era um presente.
+- **saiba a hora de parar.** uma C90 guarda uns quarenta e cinco minutos por lado.<sup><a href="#r2">2</a></sup> esse limite era um presente.
 
 ### por que ainda importa
 

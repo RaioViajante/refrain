@@ -15,6 +15,10 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit">[ Smells Like Teen Spirit ]</a>, Wikipedia
   - id: r3
     text: <a href="https://en.wikipedia.org/wiki/Lollapalooza">[ Lollapalooza ]</a>, Wikipedia
+  - id: r4
+    text: <a href="https://en.wikipedia.org/wiki/Car_Seat_Headrest">[ Car Seat Headrest ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Alex_G">[ Alex G ]</a>, Wikipedia
 linksTo:
   - /collections/music/electric-nights/
   - /collections/music/teenage-ruins/
@@ -36,7 +40,7 @@ Kurt Cobain disse que escreveu “Smells Like Teen Spirit” tentando copiar os 
 
 ### o lado indie
 
-Pavement, Built to Spill, Neutral Milk Hotel, Elliott Smith: discos de guitarra feitos com pouco dinheiro e lançados por selos pequenos, por gente sem nenhum interesse no rádio. os descendentes são Car Seat Headrest e Alex G, que pularam os selos e começaram no Bandcamp.
+Pavement, Built to Spill, Neutral Milk Hotel, Elliott Smith: discos de guitarra feitos com pouco dinheiro e lançados por selos pequenos, por gente sem nenhum interesse no rádio. os descendentes são Car Seat Headrest<sup><a href="#r4">4</a></sup> e Alex G<sup><a href="#r5">5</a></sup>, que pularam os selos e começaram no Bandcamp.
 
 ### o lado do rádio
 
