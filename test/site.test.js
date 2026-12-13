@@ -27,9 +27,26 @@ const DESIGN = [
   "/garden/",
 ];
 
-// The only other sites a page may link to: the author's own. Links go there;
-// nothing is ever loaded from them.
-const ELSEWHERE = ["https://raioviajante.com/", "https://dump.raioviajante.com/"];
+/**
+ * A link to another site may go anywhere, as long as it is sound and safe:
+ * an absolute https URL with a host, no credentials, no spaces.
+ * @param {string} href
+ * @returns {string | null} what is wrong with it, or null
+ */
+function unsoundExternalLink(href) {
+  if (/\s/.test(href)) return "contains whitespace";
+  let url;
+  try {
+    url = new URL(href.replace(/&amp;/g, "&"));
+  } catch {
+    return "is not a valid URL";
+  }
+  if (url.protocol !== "https:") return "is not https";
+  if (!url.hostname.includes(".")) return "has no proper host";
+  if (url.username || url.password) return "carries credentials";
+  return null;
+}
+const isExternal = (href) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(href);
 const isPt = (url) => url.startsWith("/pt/");
 const counterpart = (url) => (isPt(url) ? url.slice(3) : `/pt${url}`);
 
@@ -76,11 +93,23 @@ for (const file of pages) {
   test(`${url}: no JavaScript, no cookies, nothing fetched from elsewhere`, () => {
     assert.doesNotMatch(html, /<script\b/i);
     assert.doesNotMatch(html, /\son[a-z]+=/i, "inline event handlers");
+    // links (<a>) may lead elsewhere; nothing else may fetch from another origin
     const external = [...html.matchAll(/<(\w+)\b[^>]*?\b(src|href)="((?:https?:)?\/\/[^"]*)"/gi)]
-      .filter(([, , , url]) => !url.startsWith("http://www.w3.org/"))
-      .map(([, tag, , url]) => ({ tag: tag.toLowerCase(), url }));
-    for (const { tag, url: target } of external) {
-      assert.ok(tag === "a" && ELSEWHERE.includes(target), `${url}: external ${tag} ${target}`);
+      .filter(([, , , target]) => !target.startsWith("http://www.w3.org/"))
+      .map(([, tag, , target]) => ({ tag: tag.toLowerCase(), target }));
+    for (const { tag, target } of external) {
+      assert.equal(tag, "a", `${url}: <${tag}> loads ${target}`);
+    }
+  });
+
+  test(`${url}: links to other sites are sound and safe`, () => {
+    for (const [, attrs, href] of html.matchAll(/<a\b([^>]*?)\bhref="([^"]*)"[^>]*>/g)) {
+      if (!isExternal(href)) continue;
+      const problem = unsoundExternalLink(href);
+      assert.equal(problem, null, `${url}: ${href} ${problem}`);
+    }
+    for (const [tag] of html.matchAll(/<a\b[^>]*\btarget="_blank"[^>]*>/g)) {
+      assert.match(tag, /\brel="[^"]*\bnoopener\b/, `${url}: ${tag} opens a new tab without rel="noopener"`);
     }
   });
 
@@ -113,7 +142,7 @@ for (const file of pages) {
         assert.match(html, new RegExp(`id="${id}"`), `${url}: anchor ${href}`);
         continue;
       }
-      if (ELSEWHERE.includes(href)) continue;
+      if (isExternal(href)) continue; // checked by "links to other sites are sound and safe"
       assert.ok(href.startsWith("/"), `${url}: unexpected link ${href}`);
       const path = href.split("#")[0];
       const target = path.endsWith("/") ? join(SITE, path, "index.html") : join(SITE, path);
@@ -184,6 +213,11 @@ test("no link leads to the 404 page", () => {
   }
 });
 
+// The discography and garden-page layouts have no published page yet, so
+// nothing tests them. When the first real collection or garden page is
+// planted, bring back the tests removed on 2026-12-13 (see git history):
+// "a discography counts what has been heard" and "the Portuguese pages speak
+// Portuguese around their content too".
 test("examples that are not published stay out of the site", () => {
   for (const url of ["/garden/slime-moulds/", "/collections/hiroshi-yoshimura/"]) {
     assert.ok(!existsSync(join(SITE, url, "index.html")), url);
@@ -193,9 +227,9 @@ test("examples that are not published stay out of the site", () => {
 
 test("every page credits its author and speaks its language at the foot", () => {
   const home = read(join(SITE, "index.html"));
-  assert.match(home, /tended by <a href="https:\/\/raioviajante\.com\/">\[&nbsp;raioviajante&nbsp;\]<\/a>/);
+  assert.match(home, /tended by <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
   const inicio = read(join(SITE, "pt/index.html"));
-  assert.match(inicio, /cuidado por <a href="https:\/\/raioviajante\.com\/">\[&nbsp;raioviajante&nbsp;\]<\/a>/);
+  assert.match(inicio, /cuidado por <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
   assert.match(inicio, /regado pela última vez em \d+ de [a-zç]+ de \d{4}/);
   for (const html of [home, inicio]) {
     assert.doesNotMatch(html, /\/rss\.xml|\/webring\//, "footer links with no destination");
