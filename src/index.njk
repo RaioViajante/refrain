@@ -18,7 +18,7 @@ description: refrain, a digital garden. things worth returning to.
 <hr>
 
 <h3 class="first">paths</h3>
-<p class="links" style="margin-bottom: 22px">
+<p class="links">
 <a href="/garden/">[ the garden ]</a>
 <a href="/collections/">[ collections ]</a>
 <a href="/bookmarks/">[ bookmarks ]</a>
@@ -32,3 +32,17 @@ description: refrain, a digital garden. things worth returning to.
 
 <p class="note" style="top: 452px">the random one is the best door. it never picks the same page twice in a row.</p>
 {%- endif %}
+
+<h3>recently tended</h3>
+<ul class="plain recent">
+{%- for item in collections.all | recentlyTended(lang) %}
+<li><a href="{{ item.url }}">[ {{ item.data.title }} ]</a><br class="narrow-only"> <small>{{ item.data.mark or item.data.growth }} · {{ item.data.tended | shortDate(lang) }}</small></li>
+{%- endfor %}
+</ul>
+
+<h3>collections</h3>
+<p class="links" style="margin-bottom: 22px">
+{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</p>

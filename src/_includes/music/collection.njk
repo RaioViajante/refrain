@@ -1,0 +1,61 @@
+{%- set L = t.code -%}
+{%- set P = music.pages.collection -%}
+{%- set songs = music.map.songsIn[c.slug] -%}
+{%- set records = music.map.recordsIn[c.slug] -%}
+{%- set groups = c.groups or [{ key: "", title: "" }] -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.musicCollection }} · {{ t.artists(c.artists.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ c.note[L] }}</p>
+<p>{{ c.intro[L] }}</p>
+{%- for g in groups %}
+<h3>{{ g.title[L] if g.title else P.artists[L] }}</h3>
+{%- if loop.first %}
+<p class="note">{{ P.namesNote[L] }}</p>
+{%- endif %}
+<ul class="plain roomy">
+{%- for a in c.artists %}
+{%- if not a.added and (not g.key or a.group == g.key) %}
+{% include "music/artist.njk" %}
+{%- endif %}
+{%- endfor %}
+</ul>
+{%- endfor %}
+{%- set nearby = c.artists | selectattr("added") %}
+{%- if nearby.length %}
+<h3>{{ P.nearby[L] }}</h3>
+<p class="note">{{ P.nearbyNote[L] }}</p>
+<ul class="plain roomy">
+{%- for a in nearby %}
+{% include "music/artist.njk" %}
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if songs.length %}
+<h3>{{ P.songs[L] }}</h3>
+<ul class="plain">
+{%- for s in songs %}
+<li>“{{ s.title }}”, {{ s.artist }} <small>{{ s.year }}</small></li>
+{%- endfor %}
+</ul>
+<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a></p>
+{%- endif %}
+{%- if records.length %}
+<h3>{{ P.records[L] }}</h3>
+<ul class="plain">
+{%- for r in records %}
+<li>{{ r.title }}, {{ r.artist }} <small>{{ r.year }}</small></li>
+{%- endfor %}
+</ul>
+<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a></p>
+{%- endif %}
+{%- if c.see %}
+<h3>{{ t.connected }}</h3>
+<div class="links">
+{%- for p in c.see | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small>{{ p.mark }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>

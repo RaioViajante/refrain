@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/records/`,
+  column: 600,
+  trail: ["collections", "music"],
+  creature: "sparrow",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  recentOrder: 2,
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.records?.title?.[data?.t?.code],
+    here: (data) => data?.music?.pages?.records?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.records?.(data?.music?.map?.counts?.records),
+  },
+}
+---
+{#- Records worth returning to. The same file lives in src/pt/. -#}
+{% include "music/records.njk" %}

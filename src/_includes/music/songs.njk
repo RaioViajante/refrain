@@ -1,0 +1,19 @@
+{%- set L = t.code -%}
+{%- set P = music.pages.songs -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.songs(music.map.counts.songs) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+{%- for c in music.collections %}
+{%- set songs = music.map.songsIn[c.slug] %}
+{%- if songs.length %}
+<h3>{{ c.title[L] }}</h3>
+<ul class="plain roomy">
+{%- for s in songs %}
+<li>“{{ s.title }}”, {{ s.artist }}<br><small>{{ t.from }} <a href="https://musicbrainz.org/release-group/{{ s.mbid }}">{{ s.from }}</a>, {{ s.year }}</small>{% if s.note %}<br><small>{{ s.note[L] }}</small>{% endif %}</li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endfor %}
+<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>

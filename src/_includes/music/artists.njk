@@ -1,0 +1,18 @@
+{%- set L = t.code -%}
+{%- set present = music.map.artistGroups | pluck("letter") -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.artists(music.map.counts.artists) }} · {{ t.collectionsCount(music.map.counts.collections) }}</p>
+<hr>
+<p>{{ music.pages.artists.intro[L] }}</p>
+<p class="alphabet">{% if "#" in present %}<a href="#l-num">#</a> {% endif %}{% for l in alphabet | list %}{% if l in present %}<a href="#l-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+<hr>
+{%- for group in music.map.artistGroups %}
+<h3 id="l-{{ 'num' if group.letter == '#' else group.letter }}" class="letter">{{ group.letter | upper }}</h3>
+<ul class="plain">
+{%- for name in group.artists %}
+{%- set slug = music.map.discographyOf[name] %}
+<li>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">[ {{ name }} ]</a>{% else %}{{ name }}{% endif %} <small>{% for s in music.map.collectionsOf[name] %}{{ (music.collections | where("slug", s) | first).title[L] }}{% if not loop.last %} · {% endif %}{% endfor %}</small></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>

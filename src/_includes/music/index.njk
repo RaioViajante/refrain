@@ -1,0 +1,45 @@
+{%- set L = t.code -%}
+{%- set P = music.pages.index -%}
+{%- set n = music.map.counts -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.collectionsCount(n.collections) }} · {{ t.artists(n.artists) }} · {{ t.records(n.records) }} · {{ t.songs(n.songs) }} · {{ t.discographies(n.discographies) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+<h3>{{ P.headings.collections[L] }}</h3>
+<div class="links">
+{%- for c in music.collections %}
+<a href="{{ t.musicUrl }}{{ c.slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.artists(c.artists.length) }}{% if music.map.songsIn[c.slug].length %} · {{ t.songs(music.map.songsIn[c.slug].length) }}{% endif %}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.lists[L] }}</h3>
+<div class="links">
+<a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a>
+<small>{{ t.records(n.records) }}</small>
+<a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a>
+<small>{{ t.songs(n.songs) }}</small>
+<a href="{{ t.musicUrl }}artists-a-to-z/">[ {{ music.pages.artists.title[L] }} ]</a>
+<small>{{ t.artists(n.artists) }}</small>
+</div>
+<h3>{{ P.headings.discographies[L] }}</h3>
+<p class="note">{{ P.discographiesNote[L] }}</p>
+<div class="links">
+{%- for d in music.discographies %}
+<a href="{{ ('/collections/' + d.slug + '/') | localUrl(lang) }}">[ {{ d.artist }} ]</a>
+<small>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.connections[L] }}</h3>
+<div class="links">
+{%- for p in P.connections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.garden[L] }}</h3>
+<ul class="plain">
+{%- for p in P.garden | pagesAt(collections.all, lang) %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+<p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.allCollections }}</a></p>

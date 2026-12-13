@@ -1,0 +1,26 @@
+---js
+{
+  layout: "layouts/discography.njk",
+  pagination: { data: "music.discographies", size: 1, alias: "d", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/${data?.d?.slug}/`,
+  trail: ["collections", "music"],
+  eleventyComputed: {
+    title: (data) => `${data?.d?.artist}, ${data?.t?.code === "en" ? "a discography" : "uma discografia"}`,
+    here: (data) => data?.d?.artist,
+    artist: (data) => data?.d?.artist,
+    creature: (data) => data?.d?.creature,
+    planted: (data) => data?.d?.started,
+    tended: (data) => data?.d?.tended,
+    sections: (data) => data?.d?.sections,
+    connected: (data) => data?.d?.connected,
+    linksTo: (data) => data?.d?.connected,
+    kind: (data) => data?.t?.kinds?.discography,
+    mark: (data) => data?.t?.discographyMark,
+  },
+}
+---
+{#- One page per discography in src/_data/music/discographies.js. The same file lives in src/pt/: the language comes from the folder. -#}
+{%- set L = t.code -%}
+<p class="note">{{ d.note[L] }}</p>
+<p>{{ d.intro[L] }}</p>
+<p class="fine">{{ t.scopeLabel }} {{ d.scope[L] }}</p>

@@ -1,0 +1,72 @@
+---
+layout: layouts/garden-page.njk
+title: the Seattle family tree
+here: the Seattle family tree
+trail: [collections, music]
+kind: connection
+planted: 13 dec 2026
+tended: 13 dec 2026
+growth: budding
+creature: earthworm
+references:
+  - id: r1
+    text: <a href="https://en.wikipedia.org/wiki/Green_River_(band)">[ Green River ]</a>, Wikipedia
+  - id: r2
+    text: <a href="https://en.wikipedia.org/wiki/Deep_Six_(album)">[ Deep Six ]</a>, Wikipedia
+  - id: r3
+    text: <a href="https://en.wikipedia.org/wiki/Skin_Yard">[ Skin Yard ]</a>, Wikipedia
+  - id: r4
+    text: <a href="https://en.wikipedia.org/wiki/Nirvana_(band)">[ Nirvana ]</a>, Wikipedia
+  - id: r5
+    text: <a href="https://en.wikipedia.org/wiki/Mad_Season_(band)">[ Mad Season ]</a>, Wikipedia
+linksTo:
+  - /collections/music/somewhere-in-seattle/
+  - /collections/music/connections/chris-cornell/
+  - /collections/pearl-jam/
+  - /collections/alice-in-chains/
+  - /garden/a-small-history-of-grunge/
+---
+<p class="note">a small scene in a rainy city, where everyone seems to have been in a band with everyone else.</p>
+
+the bands in [somewhere in Seattle](/collections/music/somewhere-in-seattle/) are not a list so much as a family. here are the main branches, as far as the records and the people involved agree.
+
+### the trunk: Green River
+
+Green River formed in 1984 with Mark Arm, Steve Turner, Stone Gossard, Jeff Ament and Alex Vincent, and is often named as one of the first grunge bands. it split in 1987, roughly between the people who wanted to stay scrappy and the ones who wanted to go bigger.<sup><a href="#r1">1</a></sup>
+
+<pre aria-label="A text map of the bands that came out of Green River">Malfunkshun         Green River
+(Andrew Wood)        │        │
+     │               │        │
+     └── Mother Love Bone   Mudhoney
+              │       (with Matt Lukin,
+              │        from the Melvins)
+     Temple of the Dog
+              │
+          Pearl Jam</pre>
+
+- **Mudhoney**: Mark Arm and Steve Turner, with Matt Lukin from the Melvins and Dan Peters. on Sub Pop from the start.
+- **Mother Love Bone**: Gossard and Ament with Andrew Wood, from Malfunkshun. Wood died in 1990, just before their album came out.
+- **Temple of the Dog**: Chris Cornell’s tribute to Wood, with Gossard, Ament, Mike McCready, Matt Cameron and a new singer, Eddie Vedder.
+- **Pearl Jam**: Gossard, Ament, McCready and Vedder, from 1990. Matt Cameron joined in 1998.
+
+### the other trunk: Skin Yard and Soundgarden
+
+Skin Yard started in 1985 with Jack Endino and Daniel House, with Ben McMillan singing and Matt Cameron on drums. Cameron left to join Soundgarden, and Endino went on to record and produce a large share of the early Seattle records, for Soundgarden and Mudhoney among many others.<sup><a href="#r3">3</a></sup> McMillan later sang in Gruntruck.
+
+### the compilation that drew the map
+
+*Deep Six* (1986) put six local bands on one record: Green River, Malfunkshun, the Melvins, Skin Yard, Soundgarden and the U-Men. at the time it sold very little. it reads now like a list of who would matter.<sup><a href="#r2">2</a></sup>
+
+### the Melvins, everyone’s older cousins
+
+from Montesano, slow and heavy, and friends with a younger Kurt Cobain and Krist Novoselic in Aberdeen. in 1990 Buzz Osborne introduced them to Dave Grohl, whose band Scream had just broken up.<sup><a href="#r4">4</a></sup>
+
+### side branches
+
+- **Mad Season**, formed in 1994: Layne Staley of Alice in Chains, Mike McCready of Pearl Jam, Barrett Martin of Screaming Trees and John Baker Saunders. one album, *Above*.<sup><a href="#r5">5</a></sup>
+- **Alice in Chains’ *Sap*** (1992): Chris Cornell and Mark Arm sing on it, and so does Ann Wilson of Heart.
+- **Mark Lanegan**: from Screaming Trees to a long solo career and a lot of collaborations.
+
+### not quite family
+
+Stone Temple Pilots (San Diego), Bush (London) and Candlebox (Seattle, but later and on Madonna’s label) shared the sound or the moment more than the people. they live under “related, from elsewhere” in the collection, or in [after the distortion](/collections/music/after-the-distortion/).
