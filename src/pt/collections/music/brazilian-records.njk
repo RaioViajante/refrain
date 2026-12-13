@@ -1,0 +1,20 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/brazilian-records/`,
+  area: "br",
+  pageKey: "brRecords",
+  column: 600,
+  trail: ["collections", "music"],
+  creature: "bee",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.brRecords?.title?.[data?.t?.code],
+    here: (data) => data?.music?.pages?.brRecords?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.records?.(data?.music?.map?.countsIn?.br?.records),
+  },
+}
+---
+{#- Brazilian records worth returning to. The same file lives in src/pt/. -#}
+{% include "music/records.njk" %}

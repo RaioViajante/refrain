@@ -3,6 +3,7 @@
 {%- set songs = music.map.songsIn[c.slug] -%}
 {%- set records = music.map.recordsIn[c.slug] -%}
 {%- set groups = c.groups or [{ key: "", title: "" }] -%}
+{%- set br = c.area == "br" -%}
 <h1 class="has-meta">{{ title }}</h1>
 <p class="meta meta-line">{{ t.musicCollection }} · {{ t.artists(c.artists.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
 <hr>
@@ -35,19 +36,19 @@
 <h3>{{ P.songs[L] }}</h3>
 <ul class="plain">
 {%- for s in songs %}
-<li>“{{ s.title }}”, {{ s.artist }} <small>{{ s.year }}</small></li>
+<li>“{{ s.title }}”, {{ s.credit or s.artist }} <small>{{ s.year }}</small></li>
 {%- endfor %}
 </ul>
-<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a></p>
+<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}{{ 'brazilian-songs/' if br else 'songs/' }}">[ {{ music.pages['brSongs' if br else 'songs'].title[L] }} ]</a></p>
 {%- endif %}
 {%- if records.length %}
 <h3>{{ P.records[L] }}</h3>
 <ul class="plain">
 {%- for r in records %}
-<li>{{ r.title }}, {{ r.artist }} <small>{{ r.year }}</small></li>
+<li>{{ r.title }}, {{ r.credit or r.artist }} <small>{{ r.year }}</small></li>
 {%- endfor %}
 </ul>
-<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a></p>
+<p class="links" style="margin-top: 10px"><a href="{{ t.musicUrl }}{{ 'brazilian-records/' if br else 'records/' }}">[ {{ music.pages['brRecords' if br else 'records'].title[L] }} ]</a></p>
 {%- endif %}
 {%- if c.see %}
 <h3>{{ t.connected }}</h3>

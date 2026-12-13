@@ -325,14 +325,27 @@ test("the artist index names every artist once", () => {
   }
 });
 
+const map = (await import("../src/_data/music/map.js")).default;
+const esc = (text) => text.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;");
+
 test("the songs and records keep their lines, and the owner's lines word for word", () => {
-  const songs = page("/collections/music/songs/");
-  const own = music.songs.filter((s) => s.owner);
-  assert.equal(own.length, 9);
-  for (const s of own) assert.ok(songs.includes(s.note.en.replace(/'/g, "&#39;")), s.title);
-  assert.equal([...songs.matchAll(/<li>“/g)].length, music.songs.length);
-  const records = page("/collections/music/records/");
-  const years = [...records.matchAll(/<tr><td class="quiet">(\d{4})<\/td>/g)].map((m) => Number(m[1]));
-  assert.equal(years.length, music.records.length);
-  assert.deepEqual(years, [...years].sort((a, b) => a - b), "records in order of year");
+  for (const [area, songsAt, recordsAt] of [["intl", "songs", "records"], ["br", "brazilian-songs", "brazilian-records"]]) {
+    const songs = music.songs.filter((s) => map.areaOf(s.artist) === area);
+    const records = map.recordsByYearIn[area];
+    for (const [prefix, lang] of [["", "en"], ["/pt", "pt"]]) {
+      const songsPage = page(`${prefix}/collections/music/${songsAt}/`);
+      assert.equal([...songsPage.matchAll(/<li>“/g)].length, songs.length, `${prefix} ${songsAt}`);
+      // the owner's lines, in the language the owner wrote them in
+      for (const s of songs.filter((s) => s.owner)) {
+        if ((s.owner === true ? "en" : s.owner) === lang) assert.ok(songsPage.includes(esc(s.note[lang])), s.title);
+      }
+      const recordsPage = page(`${prefix}/collections/music/${recordsAt}/`);
+      const years = [...recordsPage.matchAll(/<tr><td class="quiet">(\d{4})<\/td>/g)].map((m) => Number(m[1]));
+      assert.equal(years.length, records.length, `${prefix} ${recordsAt}`);
+      assert.deepEqual(years, [...years].sort((a, b) => a - b), "records in order of year");
+      for (const r of records.filter((r) => r.owner === lang)) assert.ok(recordsPage.includes(esc(r.note[lang])), r.title);
+    }
+  }
+  // the nine lines the owner gave for the international songs
+  assert.equal(music.songs.filter((s) => s.owner === true).length, 9);
 });

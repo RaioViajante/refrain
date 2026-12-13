@@ -1,7 +1,8 @@
 // The music collections: paths through the artists, not genres to file them
 // in. Each artist may carry a line, in both languages. Artists marked
 // `added` were not in the owner's first lists: suggestions, for review.
-export default [
+import brazil from "./brazil/collections.js";
+const international = [
   {
     slug: "acoustic-days",
     title: { en: "acoustic days", pt: "dias acústicos" },
@@ -453,3 +454,6 @@ export default [
     ],
   },
 ];
+
+// the Brazilian entries live in ./brazil/; collections there are marked area: "br"
+export default [...international, ...brazil.map((c) => ({ ...c, area: "br" }))];

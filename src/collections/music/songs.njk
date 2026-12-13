@@ -1,6 +1,8 @@
 ---js
 {
   permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/songs/`,
+  area: "intl",
+  pageKey: "songs",
   column: 600,
   trail: ["collections", "music"],
   creature: "ladybird",
@@ -11,7 +13,7 @@
     title: (data) => data?.music?.pages?.songs?.title?.[data?.t?.code],
     here: (data) => data?.music?.pages?.songs?.here?.[data?.t?.code],
     kind: (data) => data?.t?.kinds?.list,
-    mark: (data) => data?.t?.songs?.(data?.music?.map?.counts?.songs),
+    mark: (data) => data?.t?.songs?.(data?.music?.map?.countsIn?.intl?.songs),
   },
 }
 ---

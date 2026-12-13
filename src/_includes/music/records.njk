@@ -1,7 +1,11 @@
+{#- A list of records, by year, for one area: `area` is "intl" or "br", and
+    `pageKey` names its words in music.pages. -#}
 {%- set L = t.code -%}
-{%- set P = music.pages.records -%}
+{%- set P = music.pages[pageKey] -%}
+{%- set items = music.map.recordsByYearIn[area] -%}
+{%- set other = "brRecords" if area == "intl" else "records" -%}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ t.records(music.map.counts.records) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<p class="meta meta-line">{{ t.records(items.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
 <hr>
 <p class="note">{{ P.note[L] }}</p>
 <p>{{ P.intro[L] }}</p>
@@ -9,16 +13,18 @@
 <table class="t">
 <thead><tr><th scope="col" style="width: 10%">{{ t.recordColumns[0] }}</th><th scope="col" style="width: 40%">{{ t.recordColumns[1] }}</th><th scope="col" style="width: 50%">{{ t.recordColumns[2] }}</th></tr></thead>
 <tbody>
-{%- for r in music.map.recordsByYear %}
+{%- for r in items %}
 {%- set slug = music.map.discographyOf[r.artist] %}
-<tr><td class="quiet">{{ r.year }}</td><td class="title"><a href="https://musicbrainz.org/release-group/{{ r.mbid }}">{{ r.title }}</a><br>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">{{ r.artist }}</a>{% else %}{{ r.artist }}{% endif %}</td><td class="quiet">{{ r.note[L] if r.note else "—" }}</td></tr>
+{%- set note = (r.note[L] if r.note.en else r.note) %}
+<tr><td class="quiet">{{ r.year }}</td><td class="title"><a href="{{ r.url or ('https://musicbrainz.org/release-group/' + r.mbid) }}">{{ r.title }}</a><br>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">{{ r.credit or r.artist }}</a>{% else %}{{ r.credit or r.artist }}{% endif %}</td><td class="quiet">{{ note or "—" }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
 </div>
 <ol class="plain roomy albums-list">
-{%- for r in music.map.recordsByYear %}
-<li><a href="https://musicbrainz.org/release-group/{{ r.mbid }}">{{ r.title }}</a> <small>{{ r.year }}</small><br><small>{{ r.artist }}{% if r.note %} · {{ r.note[L] }}{% endif %}</small></li>
+{%- for r in items %}
+{%- set note = (r.note[L] if r.note.en else r.note) %}
+<li><a href="{{ r.url or ('https://musicbrainz.org/release-group/' + r.mbid) }}">{{ r.title }}</a> <small>{{ r.year }}</small><br><small>{{ r.credit or r.artist }}{% if note %} · {{ note }}{% endif %}</small></li>
 {%- endfor %}
 </ol>
-<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>
+<p class="onward split"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a> <a href="{{ t.musicUrl }}{{ 'brazilian-records/' if other == 'brRecords' else 'records/' }}">[ {{ music.pages[other].title[L] }} ]</a></p>

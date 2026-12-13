@@ -20,6 +20,21 @@ const recordsIn = Object.fromEntries(collections.map((c) => [c.slug, records.fil
 
 const allArtists = Object.keys(collectionsOf);
 
+// Two areas, international and Brazilian ("br"): a collection says which
+// it is in, and a record, a song or a discography is in its artist's home.
+const AREAS = ["intl", "br"];
+const areaOfCollection = Object.fromEntries(collections.map((c) => [c.slug, c.area || "intl"]));
+const areaOf = (name) => areaOfCollection[home(name)];
+const inArea = (items, area) => items.filter((i) => areaOf(i.artist) === area);
+const byYear = (items) => [...items].sort((a, b) => a.year - b.year || a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title));
+const countsIn = (area) => ({
+  collections: collections.filter((c) => areaOfCollection[c.slug] === area).length,
+  artists: allArtists.filter((name) => collectionsOf[name].some((slug) => areaOfCollection[slug] === area)).length,
+  records: inArea(records, area).length,
+  songs: inArea(songs, area).length,
+  discographies: inArea(discographies, area).length,
+});
+
 // every artist, a to z, ignoring a leading "the"
 const artistGroups = [];
 for (const name of [...allArtists].sort((a, b) => sortKey(a).localeCompare(sortKey(b)))) {
@@ -31,6 +46,15 @@ for (const name of [...allArtists].sort((a, b) => sortKey(a).localeCompare(sortK
 
 export default {
   mbid: artists,
+  // where an artist's name leads when there is no discography here: its
+  // MusicBrainz page, or the page given instead of an id
+  artistUrl: (name) => (/^https:/.test(artists[name]) ? artists[name] : `https://musicbrainz.org/artist/${artists[name]}`),
+  areas: AREAS,
+  areaOf,
+  collectionsIn: Object.fromEntries(AREAS.map((a) => [a, collections.filter((c) => areaOfCollection[c.slug] === a)])),
+  discographiesIn: Object.fromEntries(AREAS.map((a) => [a, inArea(discographies, a)])),
+  recordsByYearIn: Object.fromEntries(AREAS.map((a) => [a, byYear(inArea(records, a))])),
+  countsIn: Object.fromEntries(AREAS.map((a) => [a, countsIn(a)])),
   discographyOf,
   collectionsOf,
   songsIn,
@@ -38,7 +62,7 @@ export default {
   songsBy: (name) => songs.filter((s) => s.artist === name),
   recordsBy: (name) => records.filter((r) => r.artist === name),
   artistGroups,
-  recordsByYear: [...records].sort((a, b) => a.year - b.year || a.artist.localeCompare(b.artist)),
+  recordsByYear: byYear(records),
   counts: {
     collections: collections.length,
     artists: allArtists.length,

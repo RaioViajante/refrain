@@ -1,7 +1,8 @@
 // Songs worth keeping, each with the record it first came out on. Checked
 // against MusicBrainz track lists on 13 dec 2026. Lines marked `owner` are
 // the owner's own words.
-export default [
+import brazil from "./brazil/songs.js";
+const international = [
   { artist: "Car Seat Headrest", title: "Beach Life-in-Death", from: "Twin Fantasy (Face to Face)", year: 2018, mbid: "eeab54c6-ad8d-40c9-b595-87bae6a42397", note: { en: "thirteen minutes that somehow don't feel like enough.", pt: "treze minutos que, de algum jeito, não parecem suficientes." }, owner: true },
   { artist: "Alex G", title: "Sarah", from: "Trick", year: 2012, mbid: "a1851b11-5c14-497a-af7a-fa04c0946c78", note: { en: "a strange kind of comfort in something that sounds slightly wrong.", pt: "um tipo estranho de conforto em algo que soa um pouco errado." }, owner: true },
   { artist: "Pink Floyd", title: "Time", from: "The Dark Side of the Moon", year: 1973, mbid: "f5093c06-23e3-404f-aeaa-40f72885ee3a", note: { en: "probably not the best song to listen to while procrastinating.", pt: "provavelmente não é a melhor música para ouvir enquanto se procrastina." }, owner: true },
@@ -89,3 +90,6 @@ export default [
   { artist: "Sun Kil Moon", title: "Carry Me Ohio", from: "Ghosts of the Great Highway", year: 2003, mbid: "41146f8d-3b99-3957-81a3-d8198bb025df", note: { en: "sounds like someone going through old photographs and not saying much.", pt: "soa como alguém mexendo em fotos antigas sem falar muita coisa." } },
   { artist: "Sigur Rós", title: "Svefn-g-englar", from: "Ágætis byrjun", year: 1999, mbid: "62b427b8-1c52-34e7-b250-da2aa3e44860", note: { en: "opens with a sound like sonar, then ten very patient minutes.", pt: "abre com um som de sonar, e depois dez minutos muito pacientes." } },
 ];
+
+// the Brazilian entries live in ./brazil/; collections there are marked area: "br"
+export default [...international, ...brazil];
