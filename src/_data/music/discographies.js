@@ -281,7 +281,7 @@ export default [
     sections: [
       { kind: "studio", releases: [
         { title: "For Emma, Forever Ago", year: 2007, mbid: "187935b5-a0a4-3e6f-9684-48b67a5190a1", line: { en: "self-released in 2007, picked up by Jagjaguwar in 2008.", pt: "lançado por conta própria em 2007, relançado pela Jagjaguwar em 2008." } },
-        { title: "Bon Iver, Bon Iver", year: 2011, mbid: "2cb36662-3560-4b90-a0a5-7924ac039490", line: { en: "every song is named after a place, some real and some not.", pt: "cada música leva o nome de um lugar, alguns reais e outros não." } },
+        { title: "Bon Iver, Bon Iver", year: 2011, mbid: "2cb36662-3560-4b90-a0a5-7924ac039490", line: { en: "Justin Vernon said the songs kept “tying themselves to places”.", pt: "Justin Vernon disse que as músicas foram “se amarrando a lugares”." } },
         { title: "22, a Million", year: 2016, mbid: "f0e8f425-a941-48df-b5d7-2ceeaaf77c71" },
         { title: "i,i", year: 2019, mbid: "e53d381a-3b37-4154-9a6e-7d343b3e182e", line: { en: "Vernon has called it the autumn record, after the other three Seasons.", pt: "Vernon chamou de disco de outono, depois das outras três estações." } },
         { title: "SABLE, fABLE", year: 2025, mbid: "4843294e-a8ab-4a39-864b-36faa09a2dd8" },
