@@ -33,7 +33,7 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 - One stylesheet, `src/assets/style.css`. Three widths: desktop, margin notes inline below 900 px, phones below 600 px (as drawn in the mobile mockups).
 - The ivy is grown by `lib/ivy.js` from each page's URL; the 404 page's ivy wilts. Each page has its own creature at the foot (`src/_includes/creatures/`).
 - A link appears only once the page it leads to is published: no visible link leads to the 404 page, and an element with no real destination yet (a section, a list entry, the random link, rss, the web ring) stays hidden (the owner's decision, 2026-12-13; `pnpm check` enforces it). `lib/links.js` still sends a link to a missing page to the 404 page in the page's language, as a safety net. Portuguese pages link only to `/pt/` pages, except the language switch.
-- The only other sites a page links to are the author's own: <https://raioviajante.com/> and <https://dump.raioviajante.com/> (`ELSEWHERE` in `test/site.test.js`).
+- Links to other sites are welcome (a garden of discoveries and references), as long as they are sound and safe: absolute `https` URLs, with no credentials, and `rel="noopener"` if they open a new tab (`pnpm check` checks them). Only `<a>` may point elsewhere: pages load nothing from other origins. Authorship is credited as RaioViajante, linked to <https://raioviajante.com/>.
 - The ivy is never scaled up on wide screens: mirrored copies continue it to either side.
 - Accessibility: keyboard focus visible, decorative ivy hidden from assistive technology, `lang` set to the page's language.
 

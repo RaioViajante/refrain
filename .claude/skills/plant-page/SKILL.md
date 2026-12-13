@@ -32,6 +32,8 @@ Copy the closest existing page and change its front matter:
 
 Both example pages are unpublished (`permalink: false`, `eleventyExcludeFromCollections: true`, with a comment above them): drop those four lines in the copy.
 
+**With the first real discography or garden page, restore the layout tests** removed on 2026-12-13, when the examples were unpublished: "a discography counts what has been heard" and "the Portuguese pages speak Portuguese around their content too" (in `test/site.test.js` before commit `8970a0b`), pointed at the new page. A comment in the test file marks the place.
+
 - garden page: copy `src/garden/slime-moulds.md`. Its fields are `title`, `here` (short name for the trail), `kind`, `planted`, `tended`, `growth` (`seedling`, `budding` or `evergreen`), `creature`, `references`, `linksTo`, `linkedFrom` and `history`.
 - discography: copy `src/collections/hiroshi-yoshimura.njk`. `albums[].status` is one of `heard`, `listening now` or `not yet`, always in English, because the layout translates it.
 

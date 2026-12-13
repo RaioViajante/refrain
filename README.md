@@ -1,6 +1,6 @@
 # Refrain
 
-refrain, things worth returning to: a digital garden, always under construction, for keeping, connecting and sharing ideas, discoveries and collections. By [raioviajante](https://raioviajante.com/). Plain static HTML in English and Brazilian Portuguese, one CSS file, no JavaScript in the browser, no database, no accounts.
+refrain, things worth returning to: a digital garden, always under construction, for keeping, connecting and sharing ideas, discoveries and collections. By [RaioViajante](https://raioviajante.com/). Plain static HTML in English and Brazilian Portuguese, one CSS file, no JavaScript in the browser, no database, no accounts.
 
 It is built with [Eleventy](https://www.11ty.dev/). Pages are written in Markdown or Nunjucks; the build draws the ivy across the top of each page, and picks the "random" links. A link appears only once its page is published (CI fails on any visible link to the 404 page).
 
