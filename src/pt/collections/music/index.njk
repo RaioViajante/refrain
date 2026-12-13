@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/`,
+  column: 600,
+  trail: ["collections"],
+  creature: "moth",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  recentOrder: 1,
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.index?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.collection,
+    mark: (data) => data?.t?.collectionsCount?.(data?.music?.map?.counts?.collections),
+    linksTo: (data) => [...data?.music?.pages?.index?.connections, ...data?.music?.pages?.index?.garden],
+  },
+}
+---
+{#- The music page. The same file lives in src/pt/. -#}
+{% include "music/index.njk" %}

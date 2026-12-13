@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/songs/`,
+  column: 600,
+  trail: ["collections", "music"],
+  creature: "ladybird",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  recentOrder: 3,
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.songs?.title?.[data?.t?.code],
+    here: (data) => data?.music?.pages?.songs?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.songs?.(data?.music?.map?.counts?.songs),
+  },
+}
+---
+{#- Songs worth keeping. The same file lives in src/pt/. -#}
+{% include "music/songs.njk" %}

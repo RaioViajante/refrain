@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/artists-a-to-z/`,
+  column: 520,
+  trail: ["collections", "music"],
+  creature: "earthworm",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  alphabet: "abcdefghijklmnopqrstuvwxyz",
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.artists?.title?.[data?.t?.code],
+    here: (data) => data?.music?.pages?.artists?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.artists?.(data?.music?.map?.counts?.artists),
+  },
+}
+---
+{#- Every artist in the music collections, a to z. The same file lives in src/pt/. -#}
+{% include "music/artists.njk" %}

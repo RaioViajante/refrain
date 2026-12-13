@@ -24,14 +24,18 @@ src/                     the pages
   index.njk              home
   garden/                the garden, and one file per garden page
   collections/           collections, and one file per collection
+  collections/music/     the music area: its pages, generated from src/_data/music/
   bookmarks.njk, archive.njk, about.njk, colophon.njk, 404.njk
   _includes/layouts/     base (every page), garden-page, discography
   _includes/creatures/   the small creature at the foot of each page
   pt/                    the same pages in Portuguese, at /pt/
   _data/site.js          "last watered", shown on every page
   _data/i18n.js          the layouts' words, in both languages
+  _data/music/           the music area's data: collections, records, songs, discographies
+  _includes/music/       the music pages' markup
   assets/style.css       the one stylesheet
 lib/ivy.js               grows the ivy, from a seed per page
+lib/garden.js            the lists derived from the pages: garden, archive, recently tended, linked from
 lib/links.js             a safety net: links to missing pages lead to the 404
 lib/wander.js            "take me somewhere random"
 test/                    unit tests, and tests of the built site
@@ -56,11 +60,15 @@ history:
 ---
 ```
 
-The page joins the ones "random" can pick (the random links appear once there is a page to go to). Then list it where it belongs, by hand (the garden, the archive), and change "last watered" in `src/_data/site.js`.
+The page joins the ones "random" can pick, and the garden, the archive, "recently tended" on the home page and the "linked from" lists of the pages it links to follow by themselves (`lib/garden.js`). Then change "last watered" in `src/_data/site.js`.
 
 **Every page is published in both languages, in the same pull request** (CI checks it). Plant its Portuguese page at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language.
 
 A margin note is `<p class="note">…</p>`, placed just before the paragraph it belongs to.
+
+## The music area
+
+The music area (`/collections/music/` and the discographies at `/collections/<artist>/`) is generated from `src/_data/music/`: the collections and their artists, records, songs and discographies, every text as `{ en, pt }`, and every artist, record and release with its MusicBrainz id. Counts and cross-links are derived (`map.js`), so a new song is one entry in `songs.js`. The templates are the same file in `src/` and `src/pt/`. Releases carry no listening status until the owner gives one.
 
 ## The earlier applications
 

@@ -18,7 +18,7 @@ description: refrain, um jardim digital. coisas às quais vale voltar.
 <hr>
 
 <h3 class="first">caminhos</h3>
-<p class="links" style="margin-bottom: 22px">
+<p class="links">
 <a href="/pt/garden/">[ o jardim ]</a>
 <a href="/pt/collections/">[ coleções ]</a>
 <a href="/pt/bookmarks/">[ favoritos ]</a>
@@ -32,3 +32,17 @@ description: refrain, um jardim digital. coisas às quais vale voltar.
 
 <p class="note" style="top: 452px">a porta do acaso é a melhor. ela nunca escolhe a mesma página duas vezes seguidas.</p>
 {%- endif %}
+
+<h3>cuidadas há pouco</h3>
+<ul class="plain recent">
+{%- for item in collections.all | recentlyTended(lang) %}
+<li><a href="{{ item.url }}">[ {{ item.data.title }} ]</a><br class="narrow-only"> <small>{{ item.data.mark or item.data.growth }} · {{ item.data.tended | shortDate(lang) }}</small></li>
+{%- endfor %}
+</ul>
+
+<h3>coleções</h3>
+<p class="links" style="margin-bottom: 22px">
+{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</p>

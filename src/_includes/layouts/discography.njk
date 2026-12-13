@@ -3,33 +3,66 @@ layout: layouts/base.njk
 column: 600
 parent: collections
 ---
-{#- "heard" counts the album playing now, as the design does: 4 of 7 -#}
-{%- set heard = albums.length - (albums | where("status", "not yet") | length) -%}
+{#- A discography is a list of sections (studio albums, EPs, live albums…).
+    A page that lists only `albums` gets one section. "heard" counts the
+    release playing now, as the design does (4 of 7), and is only shown once
+    any release has a status: until then, every status reads "—". -#}
+{%- set secs = sections or [{ kind: "albums", releases: albums }] -%}
+{%- set counts = secs | releaseCounts -%}
+{%- set L = t.code -%}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ t.discographyLine(albums.length, heard, planted, tended) }}</p>
+<p class="meta meta-line">{{ t.discographyLine(secs | releaseParts(lang), counts.heard if counts.marked else null, planted | dateIn(lang), tended | dateIn(lang)) }}</p>
 <hr>
 {{ content | safe }}
-<h3>{{ t.theAlbums }}</h3>
+{%- for s in secs %}
+<h3>{{ t.sectionTitles[s.kind] }}</h3>
 <div class="table-wrap">
 <table class="t">
-<thead><tr><th scope="col" style="width: 10%">{{ t.columns[0] }}</th><th scope="col" style="width: 36%">{{ t.columns[1] }}</th><th scope="col" style="width: 20%">{{ t.columns[2] }}</th><th scope="col" style="width: 34%">{{ t.columns[3] }}</th></tr></thead>
+<thead><tr><th scope="col" style="width: 10%">{{ t.columns[0] }}</th><th scope="col" style="width: 36%">{{ t.releaseColumn[s.kind] }}</th><th scope="col" style="width: 20%">{{ t.columns[2] }}</th><th scope="col" style="width: 34%">{{ t.columns[3] }}</th></tr></thead>
 <tbody>
-{%- for a in albums %}
-<tr><td class="quiet">{{ a.year }}</td><td class="title"><a href="{{ a.url }}">{{ a.title }}</a></td><td>{% if a.status == "listening now" %}<b>{{ t.status[a.status] }}</b>{% else %}{{ t.status[a.status] }}{% endif %}</td><td class="quiet">{{ a.line or "—" }}</td></tr>
+{%- for a in s.releases %}
+{%- set line = (a.line[L] if a.line.en else a.line) %}
+{%- set href = a.url or ("https://musicbrainz.org/release-group/" + a.mbid + "") %}
+<tr><td class="quiet">{{ a.year }}</td><td class="title"><a href="{{ href }}">{{ a.title }}</a></td><td>{% if a.status == "listening now" %}<b>{{ t.status[a.status] }}</b>{% else %}{{ t.status[a.status or ""] }}{% endif %}</td><td class="quiet">{{ line or "—" }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
 </div>
 <ol class="plain roomy albums-list">
-{%- for a in albums %}
-<li><a href="{{ a.url }}">{{ a.title }}</a> <small>{{ a.year }}</small><br><small>{% if a.status == "listening now" %}<b>{{ t.status[a.status] }}</b>{% else %}{{ t.status[a.status] }}{% endif %} · {{ a.line or "—" }}</small></li>
+{%- for a in s.releases %}
+{%- set line = (a.line[L] if a.line.en else a.line) %}
+{%- set href = a.url or ("https://musicbrainz.org/release-group/" + a.mbid + "") %}
+<li><a href="{{ href }}">{{ a.title }}</a> <small>{{ a.year }}</small>{% if a.status %}<br><small>{% if a.status == "listening now" %}<b>{{ t.status[a.status] }}</b>{% else %}{{ t.status[a.status] }}{% endif %} · {{ line or "—" }}</small>{% elif line %}<br><small>{{ line }}</small>{% endif %}</li>
 {%- endfor %}
 </ol>
+{%- endfor %}
 {{ after | safe }}
+{%- if artist and music %}
+{%- set songs = music.map.songsBy(artist) %}
+{%- set records = music.map.recordsBy(artist) %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for slug in music.map.collectionsOf[artist] %}
+{%- set c = music.collections | where("slug", slug) | first %}
+<a href="{{ t.musicUrl }}{{ slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.musicCollection }}</small>
+{%- endfor %}
+{%- if records.length %}
+<a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a>
+<small>{% for r in records %}{{ r.title }}{% if not loop.last %} · {% endif %}{% endfor %}</small>
+{%- endif %}
+{%- if songs.length %}
+<a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a>
+<small>{% for s in songs %}“{{ s.title }}”{% if not loop.last %} · {% endif %}{% endfor %}</small>
+{%- endif %}
+</div>
+<h3>{{ t.elsewhere }}</h3>
+<p class="links"><a href="https://musicbrainz.org/artist/{{ music.map.mbid[artist] }}">[ {{ t.onMusicBrainz(artist) }} ]</a></p>
+{%- endif %}
 {%- if connected %}
 <h3>{{ t.connected }}</h3>
 <div class="links">
-{%- for p in connected %}
+{%- for p in connected | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 {%- endfor %}
 </div>
@@ -44,4 +77,8 @@ parent: collections
 </ul>
 </details>
 {%- endif %}
+{%- if trail %}
+<p class="onward"><a href="{{ t[(trail | last) + 'Url'] }}">{{ t.back(t[trail | last]) }}</a></p>
+{%- else %}
 <p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.allCollections }}</a></p>
+{%- endif %}

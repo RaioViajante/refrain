@@ -1,0 +1,24 @@
+{%- set L = t.code -%}
+{%- set P = music.pages.records -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.records(music.map.counts.records) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+<div class="table-wrap">
+<table class="t">
+<thead><tr><th scope="col" style="width: 10%">{{ t.recordColumns[0] }}</th><th scope="col" style="width: 40%">{{ t.recordColumns[1] }}</th><th scope="col" style="width: 50%">{{ t.recordColumns[2] }}</th></tr></thead>
+<tbody>
+{%- for r in music.map.recordsByYear %}
+{%- set slug = music.map.discographyOf[r.artist] %}
+<tr><td class="quiet">{{ r.year }}</td><td class="title"><a href="https://musicbrainz.org/release-group/{{ r.mbid }}">{{ r.title }}</a><br>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">{{ r.artist }}</a>{% else %}{{ r.artist }}{% endif %}</td><td class="quiet">{{ r.note[L] if r.note else "—" }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+<ol class="plain roomy albums-list">
+{%- for r in music.map.recordsByYear %}
+<li><a href="https://musicbrainz.org/release-group/{{ r.mbid }}">{{ r.title }}</a> <small>{{ r.year }}</small><br><small>{{ r.artist }}{% if r.note %} · {{ r.note[L] }}{% endif %}</small></li>
+{%- endfor %}
+</ol>
+<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>

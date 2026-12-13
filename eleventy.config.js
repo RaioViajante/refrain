@@ -1,6 +1,7 @@
 import { ivyTop, ivyBranch, hashSeed } from "./lib/ivy.js";
 import { wander } from "./lib/wander.js";
 import { plantLinks, holdBrackets } from "./lib/links.js";
+import { archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl } from "./lib/garden.js";
 import { readFileSync } from "node:fs";
 import i18n from "./src/_data/i18n.js";
 import creatureTitles from "./src/_data/creatures.js";
@@ -47,6 +48,32 @@ export default function (eleventyConfig) {
   // where(list, key, value): the items whose key equals value.
   eleventyConfig.addFilter("where", (items, key, value) =>
     (items || []).filter((item) => item[key] === value),
+  );
+
+  // Lists derived from the pages themselves (lib/garden.js): the archive,
+  // the garden's sections, "recently tended", and links between pages.
+  eleventyConfig.addFilter("archiveGroups", archiveGroups);
+  eleventyConfig.addFilter("gardenOfKind", gardenOfKind);
+  eleventyConfig.addFilter("recentlyTended", recentlyTended);
+  eleventyConfig.addFilter("pagesAt", pagesAt);
+  eleventyConfig.addFilter("linkedFrom", linkedFrom);
+  eleventyConfig.addFilter("releaseCounts", releaseCounts);
+  eleventyConfig.addFilter("shortDate", shortDate);
+  eleventyConfig.addFilter("ptDate", ptDate);
+  eleventyConfig.addFilter("localUrl", localUrl);
+
+  // The small mark a page carries in lists: its count, or how grown it is.
+  eleventyConfig.addFilter("pageMark", (url, items) => {
+    const item = (items || []).find((i) => i.url === url);
+    return item ? item.data.mark || item.data.growth || item.data.kind : "";
+  });
+
+  // A date as the page's language writes it: "13 dec 2026", "13 dez 2026".
+  eleventyConfig.addFilter("dateIn", (text, lang) => (lang === "pt-BR" ? ptDate(text) : text));
+
+  // A discography's releases counted by section: ["9 studio albums", "3 EPs"].
+  eleventyConfig.addFilter("releaseParts", (sections, lang) =>
+    releaseCounts(sections).byKind.map(({ kind, n }) => i18n[lang].releases[kind](n)),
   );
 
   // Pages that can be wandered to: every planted page in the garden and in

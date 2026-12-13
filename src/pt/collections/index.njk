@@ -4,4 +4,20 @@ creature: bee
 ---
 <h1>coleções</h1>
 <hr>
-<p style="margin-bottom: 22px">reuniões temáticas, montadas à mão e cuidadas com o tempo. não são listas de favoritos — são mais como gavetas que eu vivo abrindo.</p>
+<p>reuniões temáticas, montadas à mão e cuidadas com o tempo. não são listas de favoritos — são mais como gavetas que eu vivo abrindo.</p>
+<hr>
+<h3>música</h3>
+<div class="links">
+{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small>{{ p.url | pageMark(collections.all) }}</small>
+{%- endfor %}
+</div>
+<h3>discografias</h3>
+<p class="note">todos os lançamentos do recorte, em ordem. sem modo aleatório.</p>
+<div class="links">
+{%- for d in music.discographies %}
+<a href="{{ ('/collections/' + d.slug + '/') | localUrl(lang) }}">[ {{ d.artist }} ]</a>
+<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>

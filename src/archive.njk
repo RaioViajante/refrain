@@ -3,13 +3,10 @@ title: archive
 column: 520
 creature: earthworm
 alphabet: abcdefghijklmnopqrstuvwxyz
-# The index, a to z, of every published page. The letters along the top are
-# drawn from these groups. Add a group like this one when a page is planted:
-#   - letter: s
-#     pages:
-#       - { title: saudade, url: /garden/saudade/, kind: word }
-letters: []
+# The index, a to z, of every published page that names its kind, drawn
+# from the pages themselves when the site is built (lib/garden.js).
 ---
+{%- set letters = collections.all | archiveGroups(lang) -%}
 {%- set present = letters | pluck("letter") -%}
 <h1>archive</h1>
 <hr>
@@ -19,7 +16,7 @@ letters: []
 <hr>
 {%- endif %}
 {%- for group in letters %}
-<h3 id="l-{{ group.letter }}" class="letter">{{ group.letter | upper }}</h3>
+<h3 id="l-{{ 'num' if group.letter == '#' else group.letter }}" class="letter">{{ group.letter | upper }}</h3>
 <ul class="plain">
 {%- for p in group.pages %}
 <li><a href="{{ p.url }}">{{ p.title }}</a> <small>{{ p.kind }}</small></li>
