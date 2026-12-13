@@ -1,8 +1,8 @@
 # Refrain
 
-A digital garden that never quite gets finished: curiosities, discographies, films, books, words, photographs and open questions, all linked to each other. Plain static HTML in English and Brazilian Portuguese, one CSS file, no JavaScript in the browser, no database, no accounts.
+refrain, things worth returning to: a digital garden, always under construction, for keeping, connecting and sharing ideas, discoveries and collections. By [RaioViajante](https://raioviajante.com/). Plain static HTML in English and Brazilian Portuguese, one CSS file, no JavaScript in the browser, no database, no accounts.
 
-It is built with [Eleventy](https://www.11ty.dev/). Pages are written in Markdown or Nunjucks; the build draws the ivy across the top of each page, picks the "random" links, and sends links to pages that are not planted yet to the 404 page.
+It is built with [Eleventy](https://www.11ty.dev/). Pages are written in Markdown or Nunjucks; the build draws the ivy across the top of each page, and picks the "random" links. A link appears only once its page is published (CI fails on any visible link to the 404 page).
 
 ## Run it
 
@@ -32,14 +32,14 @@ src/                     the pages
   _data/i18n.js          the layouts' words, in both languages
   assets/style.css       the one stylesheet
 lib/ivy.js               grows the ivy, from a seed per page
-lib/links.js             links to unplanted pages lead to the 404
+lib/links.js             a safety net: links to missing pages lead to the 404
 lib/wander.js            "take me somewhere random"
 test/                    unit tests, and tests of the built site
 ```
 
 ## Plant a page
 
-A garden page is a Markdown file in `src/garden/`; its file name is its address (`src/garden/saudade.md` → `/garden/saudade/`). Copy `src/garden/slime-moulds.md` and change the front matter:
+A garden page is a Markdown file in `src/garden/`; its file name is its address (`src/garden/saudade.md` → `/garden/saudade/`). Copy `src/garden/slime-moulds.md`, an unpublished example, drop its `permalink: false` and `eleventyExcludeFromCollections` lines (and the comment above them), and change the front matter:
 
 ```yaml
 ---
@@ -56,9 +56,9 @@ history:
 ---
 ```
 
-Every link already pointing at `/garden/saudade/` (the garden, the archive, home) starts working with the next build, and the page joins the ones "random" can pick. Then list it where it belongs, by hand (the garden, the archive, "recently tended" on the home page), and change "last watered" in `src/_data/site.js`.
+The page joins the ones "random" can pick (the random links appear once there is a page to go to). Then list it where it belongs, by hand (the garden, the archive), and change "last watered" in `src/_data/site.js`.
 
-**Every page is published in both languages, in the same pull request** (CI checks it). Plant its Portuguese page at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language; until it exists, to the 404 page.
+**Every page is published in both languages, in the same pull request** (CI checks it). Plant its Portuguese page at the same path under `src/pt/` (`src/pt/garden/saudade.md` → `/pt/garden/saudade/`), linking only to `/pt/` pages. The `en / pt` switch at the top of each page leads to the same page in the other language.
 
 A margin note is `<p class="note">…</p>`, placed just before the paragraph it belongs to.
 

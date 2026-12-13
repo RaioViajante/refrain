@@ -30,6 +30,10 @@ The slug is English, lowercase, with hyphens, and is the same in both languages:
 
 Copy the closest existing page and change its front matter:
 
+Both example pages are unpublished (`permalink: false`, `eleventyExcludeFromCollections: true`, with a comment above them): drop those four lines in the copy.
+
+**With the first real discography or garden page, restore the layout tests** removed on 2026-12-13, when the examples were unpublished: "a discography counts what has been heard" and "the Portuguese pages speak Portuguese around their content too" (in `test/site.test.js` before commit `8970a0b`), pointed at the new page. A comment in the test file marks the place.
+
 - garden page: copy `src/garden/slime-moulds.md`. Its fields are `title`, `here` (short name for the trail), `kind`, `planted`, `tended`, `growth` (`seedling`, `budding` or `evergreen`), `creature`, `references`, `linksTo`, `linkedFrom` and `history`.
 - discography: copy `src/collections/hiroshi-yoshimura.njk`. `albums[].status` is one of `heard`, `listening now` or `not yet`, always in English, because the layout translates it.
 
@@ -38,7 +42,7 @@ Rules:
 - **Dates:** `14 feb 2025` in fields, `09 dec 2026` in history, as the existing pages do.
 - **Creature:** use one of `src/_includes/creatures/`. A new creature needs its SVG (with an English `<title>`) and its Portuguese caption in `src/_data/creatures.js`.
 - **Margin note:** `<p class="note">…</p>`, placed just before the paragraph it belongs to.
-- **Links:** write them as `[ like this ]`, pointing to where the page lives or will live. Never link straight to a 404 page: links to unplanted pages turn into the 404 by themselves, and start working once the page is planted.
+- **Links:** write them as `[ like this ]`, and only to pages that are published, or planted in the same pull request. No visible link may lead to the 404 page (the owner's decision, 2026-12-13); `pnpm check` fails if one does. A related page that is not planted yet is left out, not linked.
 - **Raw HTML in Markdown** stays raw (`<p class="note">`, `<sup><a href="#r1">1</a></sup>`). In YAML, write `&` plainly; Nunjucks escapes it.
 
 ## 3. Write the Portuguese page
@@ -52,11 +56,11 @@ Check each one, in `src/` **and** `src/pt/`:
 - [ ] **The garden** (`garden/index.njk`): under its section, with its growth mark.
 - [ ] **The archive** (`archive.njk`): in its letter group. English groups by the English title, Portuguese by the Portuguese title; both ignore a leading definite article (`the shelf` under s, `a estante` under e), but not an indefinite one. Add a letter group if it is new; the alphabet bar follows by itself.
 - [ ] **Collections** (`collections/index.njk`), for a collection.
-- [ ] **Home** (`index.njk`), "recently tended": newest first, six entries. Drop the oldest.
+- [ ] **Home** (`index.njk`): its "recently tended" and "collections" sections were removed until there were real pages. Ask the owner before bringing them back.
 - [ ] **Related pages**: their `linksTo` and `linkedFrom`, only if the owner asked for the connection.
 - [ ] **"last watered"** in `src/_data/site.js`, for both `en` and `pt-BR`.
 
-Counts written as text ("214 pages", "ten so far", "7 albums · 4 heard" on the collections page) are the owner's words. Change them only if the owner says so.
+Never write a count, history or maintenance date that the published pages do not bear out. Counts written as text are the owner's words: add or change one only if the owner says so.
 
 ## 5. Tending an existing page
 
@@ -65,7 +69,7 @@ Change both languages in the same pull request:
 - the text;
 - `tended`;
 - a new first entry in `history`, plus `timesTended` if the page sets it;
-- the home page's "recently tended" list.
+- the home page's "recently tended" list, if the owner has brought it back.
 
 ## 6. Check and ship
 

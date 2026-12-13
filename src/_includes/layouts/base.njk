@@ -31,7 +31,7 @@
 <hr>
 
 <footer class="foot">
-<p>{{ t.lastWatered }} {{ site.lastWatered[lang] }}<br><a href="/rss.xml">[ rss ]</a> <a href="{{ t.colophonUrl }}">[ {{ t.colophon }} ]</a> <a href="{{ t.archiveUrl }}">[ {{ t.indexOfPages }} ]</a><br><a href="/webring/previous/" aria-label="{{ t.previousSite }}">←</a> {{ t.webRing }} <a href="/webring/next/" aria-label="{{ t.nextSite }}">→</a></p>
+<p>{{ t.lastWatered }} {{ site.lastWatered[lang] }}<br>{% if site.rss %}<a href="/rss.xml">[ rss ]</a> {% endif %}<a href="{{ t.colophonUrl }}">[ {{ t.colophon }} ]</a> <a href="{{ t.archiveUrl }}">[ {{ t.indexOfPages }} ]</a><br>{{ t.tendedBy }} <a href="{{ site.author.url }}">[ {{ site.author.name }} ]</a>{% if site.webRing %}<br><a href="/webring/previous/" aria-label="{{ t.previousSite }}">←</a> {{ t.webRing }} <a href="/webring/next/" aria-label="{{ t.nextSite }}">→</a>{% endif %}</p>
 {% creature creature or "snail", lang %}
 </footer>
 

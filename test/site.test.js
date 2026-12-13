@@ -23,11 +23,30 @@ const DESIGN = [
   "/archive/",
   "/bookmarks/",
   "/collections/",
-  "/collections/hiroshi-yoshimura/",
   "/colophon/",
   "/garden/",
-  "/garden/slime-moulds/",
 ];
+
+/**
+ * A link to another site may go anywhere, as long as it is sound and safe:
+ * an absolute https URL with a host, no credentials, no spaces.
+ * @param {string} href
+ * @returns {string | null} what is wrong with it, or null
+ */
+function unsoundExternalLink(href) {
+  if (/\s/.test(href)) return "contains whitespace";
+  let url;
+  try {
+    url = new URL(href.replace(/&amp;/g, "&"));
+  } catch {
+    return "is not a valid URL";
+  }
+  if (url.protocol !== "https:") return "is not https";
+  if (!url.hostname.includes(".")) return "has no proper host";
+  if (url.username || url.password) return "carries credentials";
+  return null;
+}
+const isExternal = (href) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(href);
 const isPt = (url) => url.startsWith("/pt/");
 const counterpart = (url) => (isPt(url) ? url.slice(3) : `/pt${url}`);
 
@@ -74,7 +93,24 @@ for (const file of pages) {
   test(`${url}: no JavaScript, no cookies, nothing fetched from elsewhere`, () => {
     assert.doesNotMatch(html, /<script\b/i);
     assert.doesNotMatch(html, /\son[a-z]+=/i, "inline event handlers");
-    assert.doesNotMatch(html, /(src|href)="(https?:)?\/\/(?!www\.w3\.org)/i, "external resource");
+    // links (<a>) may lead elsewhere; nothing else may fetch from another origin
+    const external = [...html.matchAll(/<(\w+)\b[^>]*?\b(src|href)="((?:https?:)?\/\/[^"]*)"/gi)]
+      .filter(([, , , target]) => !target.startsWith("http://www.w3.org/"))
+      .map(([, tag, , target]) => ({ tag: tag.toLowerCase(), target }));
+    for (const { tag, target } of external) {
+      assert.equal(tag, "a", `${url}: <${tag}> loads ${target}`);
+    }
+  });
+
+  test(`${url}: links to other sites are sound and safe`, () => {
+    for (const [, attrs, href] of html.matchAll(/<a\b([^>]*?)\bhref="([^"]*)"[^>]*>/g)) {
+      if (!isExternal(href)) continue;
+      const problem = unsoundExternalLink(href);
+      assert.equal(problem, null, `${url}: ${href} ${problem}`);
+    }
+    for (const [tag] of html.matchAll(/<a\b[^>]*\btarget="_blank"[^>]*>/g)) {
+      assert.match(tag, /\brel="[^"]*\bnoopener\b/, `${url}: ${tag} opens a new tab without rel="noopener"`);
+    }
   });
 
   test(`${url}: one title, its language, one h1`, () => {
@@ -106,6 +142,7 @@ for (const file of pages) {
         assert.match(html, new RegExp(`id="${id}"`), `${url}: anchor ${href}`);
         continue;
       }
+      if (isExternal(href)) continue; // checked by "links to other sites are sound and safe"
       assert.ok(href.startsWith("/"), `${url}: unexpected link ${href}`);
       const path = href.split("#")[0];
       const target = path.endsWith("/") ? join(SITE, path, "index.html") : join(SITE, path);
@@ -125,10 +162,12 @@ for (const file of pages) {
         /<a href="([^"]+)">\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]/g,
       ),
     ].map((m) => m[1]);
-    const expected = ["/", "/garden/", "/garden/slime-moulds/", "/404.html"].includes(url.replace(/^\/pt/, "")) ? 1 : 0;
-    assert.equal(randoms.length, expected, `${url}: random links found`);
+    // Shown only where the design has one, and only when there is somewhere to go.
+    const allowed = ["/", "/garden/", "/404.html"].includes(url.replace(/^\/pt/, "")) ? 1 : 0;
+    assert.ok(randoms.length <= allowed, `${url}: random links found`);
     for (const href of randoms) {
       assert.notEqual(href, url);
+      assert.doesNotMatch(href, /404\.html$/, `${url}: random link to the 404 page`);
       assert.equal(href.startsWith("/pt/"), url.startsWith("/pt/"), `${url}: random link ${href}`);
     }
   });
@@ -147,11 +186,11 @@ test("no two pages share the same ivy, and both languages of a page share theirs
 });
 
 for (const [lang, inLang] of [["English", (u) => !isPt(u)], ["Portuguese", isPt]]) {
-  test(`ten pages, ten different creatures, in ${lang}`, () => {
+  test(`every page has its own creature, in ${lang}`, () => {
     const titles = pages
       .filter((f) => inLang(urlOf(f)))
       .map((f) => read(f).match(/<svg class="creature"[^>]*><title>([^<]+)</)[1]);
-    assert.equal(new Set(titles).size, 10);
+    assert.equal(new Set(titles).size, titles.length);
   });
 }
 
@@ -164,36 +203,47 @@ for (const file of ["404.html", "pt/404.html"]) {
   });
 }
 
-test("a planted page links to its pages, and unplanted ones to the 404", () => {
-  const garden = read(join(SITE, "garden/index.html"));
-  assert.match(garden, /<a href="\/garden\/slime-moulds\/">\[&nbsp;slime moulds can solve mazes&nbsp;\]/);
-  assert.match(garden, /<a href="\/404.html">\[&nbsp;saudade&nbsp;\]/);
-  const jardim = read(join(SITE, "pt/garden/index.html"));
-  assert.match(jardim, /<a href="\/pt\/garden\/slime-moulds\/">\[&nbsp;bolores limosos resolvem labirintos&nbsp;\]/);
-  assert.match(jardim, /<a href="\/pt\/404.html">\[&nbsp;saudade&nbsp;\]/);
+// Until a page is planted, nothing links to it: a visitor never follows a
+// link only to land on the 404 page (the owner's decision, 2026-12-13).
+test("no link leads to the 404 page", () => {
+  for (const file of pages) {
+    // the 404 page's own language switch leads to the 404 page in the other language
+    const body = read(file).replace(/<nav aria-label="(?:Language|Idioma)"[\s\S]*?<\/nav>/, "");
+    assert.ok(!/<a\b[^>]*\bhref="(?:\/pt)?\/404\.html"/.test(body), `${urlOf(file)} links to the 404 page`);
+  }
 });
 
-test("the Portuguese pages speak Portuguese around their content too", () => {
-  const html = read(join(SITE, "pt/collections/hiroshi-yoshimura/index.html"));
-  assert.match(html, /coleção · 7 álbuns · 4 ouvidos ·/);
-  assert.match(html, /<b>ouvindo agora<\/b>/);
-  assert.match(html, /regado pela última vez em 9 de dezembro de 2026/);
-  assert.match(html, /<summary>histórico — cuidada 5 vezes<\/summary>/);
-  assert.doesNotMatch(html, />(heard|not yet|listening now)</);
+// The discography and garden-page layouts have no published page yet, so
+// nothing tests them. When the first real collection or garden page is
+// planted, bring back the tests removed on 2026-12-13 (see git history):
+// "a discography counts what has been heard" and "the Portuguese pages speak
+// Portuguese around their content too".
+test("examples that are not published stay out of the site", () => {
+  for (const url of ["/garden/slime-moulds/", "/collections/hiroshi-yoshimura/"]) {
+    assert.ok(!existsSync(join(SITE, url, "index.html")), url);
+    assert.ok(!existsSync(join(SITE, "pt", url, "index.html")), `/pt${url}`);
+  }
 });
 
-test("a discography counts what has been heard", () => {
-  const html = read(join(SITE, "collections/hiroshi-yoshimura/index.html"));
-  assert.match(html, /collection · 7 albums · 4 heard ·/);
-  assert.match(html, /Pier &amp; Loft/);
-  assert.doesNotMatch(html, /&amp;amp;/);
+test("every page credits its author and speaks its language at the foot", () => {
+  const home = read(join(SITE, "index.html"));
+  assert.match(home, /tended by <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
+  const inicio = read(join(SITE, "pt/index.html"));
+  assert.match(inicio, /cuidado por <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
+  assert.match(inicio, /regado pela última vez em \d+ de [a-zç]+ de \d{4}/);
+  for (const html of [home, inicio]) {
+    assert.doesNotMatch(html, /\/rss\.xml|\/webring\//, "footer links with no destination");
+  }
 });
 
 test("the archive's alphabet links only to letters that have pages", () => {
-  const html = read(join(SITE, "archive/index.html"));
-  assert.match(html, /<a href="#l-a">a<\/a>/);
-  assert.match(html, /<span>d<\/span>/);
-  assert.match(html, /<h3 id="l-w" class="letter">W<\/h3>/);
+  for (const file of ["archive/index.html", "pt/archive/index.html"]) {
+    const html = read(join(SITE, file));
+    const groups = [...html.matchAll(/<h3 id="l-([a-z])" class="letter">/g)].map((m) => m[1]);
+    const linked = [...html.matchAll(/<a href="#l-([a-z])">/g)].map((m) => m[1]);
+    assert.deepEqual(linked, groups, file);
+    assert.match(html, /<span>d<\/span>/);
+  }
 });
 
 test("the one stylesheet is there", () => {

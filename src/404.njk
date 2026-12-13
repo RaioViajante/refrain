@@ -6,9 +6,10 @@ wilted: true
 creature: shell
 eleventyExcludeFromCollections: true
 ---
+{%- set somewhere = collections.planted | wander(page.url) -%}
 <h1>404 — nothing grows here (yet)</h1>
 <hr>
-<p>This page doesn’t exist. It might have been composted, renamed, or it’s a seed I haven’t planted.</p>
+<p>this page doesn’t exist. it might have been composted, renamed, or it’s a seed I haven’t planted.</p>
 <figure class="branch">
 {% ivyBranch seedUrl, t.branch, t.branchTitle %}
 </figure>
@@ -16,7 +17,9 @@ eleventyExcludeFromCollections: true
 <h3>perhaps try</h3>
 <div class="links">
 <a href="/">[ go back home ]</a>
-<a href="{{ collections.planted | wander(page.url) }}">[ take me somewhere random ]</a>
+{%- if somewhere != t.notFound %}
+<a href="{{ somewhere }}">[ take me somewhere random ]</a>
+{%- endif %}
 <a href="/archive/">[ look through the archive ]</a>
 </div>
-<p class="meta fine" style="margin: 22px 0 22px">if something used to be here and you miss it, write to me — I may have it in a drawer.</p>
+<p style="margin: 0 0 22px"></p>
