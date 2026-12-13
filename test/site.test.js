@@ -162,8 +162,11 @@ for (const file of pages) {
         /<a href="([^"]+)">\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]/g,
       ),
     ].map((m) => m[1]);
-    // Shown only where the design has one, and only when there is somewhere to go.
-    const allowed = ["/", "/garden/", "/404.html"].includes(url.replace(/^\/pt/, "")) ? 1 : 0;
+    // Shown only where the design has one (the home page, the garden, the 404
+    // page and every page with the garden page's layout), and only when there
+    // is somewhere to go.
+    const plain = url.replace(/^\/pt/, "");
+    const allowed = ["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/music\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0;
     assert.ok(randoms.length <= allowed, `${url}: random links found`);
     for (const href of randoms) {
       assert.notEqual(href, url);
@@ -185,10 +188,12 @@ test("no two pages share the same ivy, and both languages of a page share theirs
   for (const url of DESIGN) assert.equal(ivyOf(`/pt${url}`), ivyOf(url), url);
 });
 
+// The design gives each of its pages a creature of its own. The pages planted
+// since then borrow one of the same ten.
 for (const [lang, inLang] of [["English", (u) => !isPt(u)], ["Portuguese", isPt]]) {
-  test(`every page has its own creature, in ${lang}`, () => {
+  test(`every page of the design has its own creature, in ${lang}`, () => {
     const titles = pages
-      .filter((f) => inLang(urlOf(f)))
+      .filter((f) => inLang(urlOf(f)) && DESIGN.includes(urlOf(f).replace(/^\/pt(?=\/)/, "")))
       .map((f) => read(f).match(/<svg class="creature"[^>]*><title>([^<]+)</)[1]);
     assert.equal(new Set(titles).size, titles.length);
   });
@@ -213,11 +218,6 @@ test("no link leads to the 404 page", () => {
   }
 });
 
-// The discography and garden-page layouts have no published page yet, so
-// nothing tests them. When the first real collection or garden page is
-// planted, bring back the tests removed on 2026-12-13 (see git history):
-// "a discography counts what has been heard" and "the Portuguese pages speak
-// Portuguese around their content too".
 test("examples that are not published stay out of the site", () => {
   for (const url of ["/garden/slime-moulds/", "/collections/hiroshi-yoshimura/"]) {
     assert.ok(!existsSync(join(SITE, url, "index.html")), url);
@@ -236,16 +236,103 @@ test("every page credits its author and speaks its language at the foot", () => 
   }
 });
 
-test("the archive's alphabet links only to letters that have pages", () => {
-  for (const file of ["archive/index.html", "pt/archive/index.html"]) {
+test("the alphabets link only to letters that have pages", () => {
+  for (const file of ["archive/index.html", "pt/archive/index.html", "collections/music/artists-a-to-z/index.html", "pt/collections/music/artists-a-to-z/index.html"]) {
     const html = read(join(SITE, file));
     const groups = [...html.matchAll(/<h3 id="l-([a-z])" class="letter">/g)].map((m) => m[1]);
     const linked = [...html.matchAll(/<a href="#l-([a-z])">/g)].map((m) => m[1]);
     assert.deepEqual(linked, groups, file);
-    assert.match(html, /<span>d<\/span>/);
+    assert.ok(groups.length > 0, `${file} lists nothing`);
+    for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+      if (!groups.includes(letter)) assert.match(html, new RegExp(`<span>${letter}</span>`), `${file}: ${letter}`);
+    }
   }
 });
 
 test("the one stylesheet is there", () => {
   assert.ok(existsSync(join(SITE, "style.css")));
+});
+
+// ---- the music collection: every count and list comes from src/_data/music/
+
+const music = {
+  collections: (await import("../src/_data/music/collections.js")).default,
+  discographies: (await import("../src/_data/music/discographies.js")).default,
+  records: (await import("../src/_data/music/records.js")).default,
+  songs: (await import("../src/_data/music/songs.js")).default,
+};
+const page = (url) => read(join(SITE, url, "index.html"));
+const textOf = (html) => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
+
+test("a discography counts what it holds, and what has been heard only once something has", () => {
+  for (const d of music.discographies) {
+    const counts = Object.fromEntries(d.sections.map((s) => [s.kind, s.releases.length]));
+    const html = page(`/collections/${d.slug}/`);
+    const meta = textOf(html.match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
+    const marked = d.sections.flatMap((s) => s.releases).filter((r) => r.status);
+    assert.match(meta, /^discography · /, d.slug);
+    if (counts.studio) assert.match(meta, new RegExp(` ${counts.studio} studio albums? `), d.slug);
+    if (counts.ep) assert.match(meta, new RegExp(` ${counts.ep} EPs? `), d.slug);
+    if (counts.live) assert.match(meta, new RegExp(` ${counts.live} live albums? `), d.slug);
+    if (!marked.length) assert.doesNotMatch(meta, /heard/, `${d.slug}: nothing has been heard yet`);
+    assert.match(meta, /started \d+ [a-z]{3} \d{4} · last tended \d+ [a-z]{3} \d{4}$/, d.slug);
+    // every release, once in the table and once in the list for phones
+    const rows = [...html.matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    assert.equal(rows, d.sections.reduce((n, s) => n + s.releases.length, 0), d.slug);
+    // no status is invented: an unmarked release reads "—"
+    assert.doesNotMatch(html, />(heard|listening now|not yet)</, d.slug);
+    assert.doesNotMatch(html, /&amp;amp;/, d.slug);
+  }
+});
+
+test("the Portuguese pages speak Portuguese around their content too", () => {
+  for (const d of music.discographies) {
+    const html = page(`/pt/collections/${d.slug}/`);
+    const meta = textOf(html.match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
+    assert.match(meta, /^discografia · /, d.slug);
+    assert.match(meta, /começada em \d+ [a-z]{3} \d{4} · cuidada em \d+ [a-z]{3} \d{4}$/, d.slug);
+    assert.doesNotMatch(meta, /studio|started|tended|heard|dec /, d.slug);
+    assert.doesNotMatch(html, />(heard|listening now|not yet|ouvido|ouvindo agora|ainda não)</, d.slug);
+    assert.match(html, /regado pela última vez em \d+ de [a-zç]+ de \d{4}/);
+  }
+  for (const url of ["/pt/collections/music/", "/pt/collections/music/songs/", "/pt/collections/music/acoustic-days/"]) {
+    assert.doesNotMatch(textOf(page(url)), /\b(\d+ (artists|songs|records)|last tended|planted)\b/, url);
+  }
+});
+
+test("the music page counts what is really there", () => {
+  const artists = new Set(music.collections.flatMap((c) => c.artists.map((a) => a.name)));
+  const meta = textOf(page("/collections/music/").match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
+  assert.equal(
+    meta,
+    `${music.collections.length} collections · ${artists.size} artists · ${music.records.length} records · ${music.songs.length} songs · ${music.discographies.length} discographies`,
+  );
+  for (const c of music.collections) {
+    const html = page(`/collections/music/${c.slug}/`);
+    assert.match(textOf(html), new RegExp(`a music collection · ${c.artists.length} artists ·`), c.slug);
+    for (const a of c.artists) assert.ok(html.includes(`[&nbsp;${a.name.replace(/&/g, "&amp;").replace(/'/g, "&#39;")}&nbsp;]`), `${c.slug}: ${a.name}`);
+  }
+});
+
+test("the artist index names every artist once", () => {
+  const names = [...new Set(music.collections.flatMap((c) => c.artists.map((a) => a.name)))];
+  const html = page("/collections/music/artists-a-to-z/");
+  const items = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]));
+  assert.equal(items.length, names.length);
+  for (const name of names) {
+    const plain = name.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+    assert.equal(items.filter((i) => i.startsWith(`${plain} `) || i.startsWith(`[ ${plain} ]`)).length, 1, name);
+  }
+});
+
+test("the songs and records keep their lines, and the owner's lines word for word", () => {
+  const songs = page("/collections/music/songs/");
+  const own = music.songs.filter((s) => s.owner);
+  assert.equal(own.length, 9);
+  for (const s of own) assert.ok(songs.includes(s.note.en.replace(/'/g, "&#39;")), s.title);
+  assert.equal([...songs.matchAll(/<li>“/g)].length, music.songs.length);
+  const records = page("/collections/music/records/");
+  const years = [...records.matchAll(/<tr><td class="quiet">(\d{4})<\/td>/g)].map((m) => Number(m[1]));
+  assert.equal(years.length, music.records.length);
+  assert.deepEqual(years, [...years].sort((a, b) => a - b), "records in order of year");
 });
