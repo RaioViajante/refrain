@@ -1,7 +1,7 @@
 // What each creature at the foot of a page says when you find it, in Portuguese.
 // The English text is in the drawing itself (src/_includes/creatures/).
 export default {
-  snail: "você achou o caracol. ele mora aqui desde 2019.",
+  snail: "você achou o caracol. ele mora aqui.",
   ladybird: "uma joaninha. ela mantém os pulgões longe das notas.",
   caterpillar: "uma lagarta, lendo devagar. está na página quatro.",
   bee: "uma abelha, levando alguma coisa de uma coleção para outra.",
