@@ -57,9 +57,21 @@
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 {%- endfor %}
 </div>
+<p class="meta fine">{{ P.brLabel[L] }}</p>
+<div class="links">
+{%- for p in P.brConnections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
 <h3>{{ P.headings.garden[L] }}</h3>
 <ul class="plain">
 {%- for p in P.garden | pagesAt(collections.all, lang) %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+<p class="meta fine">{{ P.brLabel[L] }}</p>
+<ul class="plain">
+{%- for p in P.brGarden | pagesAt(collections.all, lang) %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
 {%- endfor %}
 </ul>
