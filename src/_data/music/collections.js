@@ -96,6 +96,8 @@ export default [
   },
   {
     slug: "before-my-time",
+    // the ivy grown from this page's address hung 2 px over its text
+    ivySeed: "/collections/music/before-my-time/~1",
     title: { en: "before my time", pt: "antes do meu tempo" },
     intro: {
       en: "rock from the sixties and seventies, mostly, plus a few people who kept going far longer than that. records that were already old when they reached me and didn’t act like it.",
