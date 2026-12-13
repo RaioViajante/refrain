@@ -360,7 +360,7 @@ export default [
             mbid: "35b71a8a-2430-4994-b397-e9440ea71564"
           },
           {
-            title: "Era uma Vez um Homem e Seu Tempo",
+            title: "Era uma Vez um Homem e o Seu Tempo",
             year: 1979,
             mbid: "5d9c53a4-ac91-4ec6-8297-5fe8c7c97248",
             line: {

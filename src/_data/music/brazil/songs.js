@@ -748,7 +748,7 @@ export default [
     credit: "Nando Reis e Os Infernais",
     title: "Espatódea",
     from: "Sim e Não",
-    year: 2005,
+    year: 2006,
     mbid: "937b65c8-e322-351c-9e7e-1acdd3952e9b",
     note: {
       en: "a title most people have to look up, on a melody nobody needs to. one of the quieter corners of Sim e Não.",
