@@ -18,6 +18,21 @@ creature: bee
 <div class="links">
 {%- for d in music.discographies %}
 <a href="{{ ('/collections/' + d.slug + '/') | localUrl(lang) }}">[ {{ d.artist }} ]</a>
-<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
+<small>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>cinema</h3>
+<div class="links">
+{%- for p in ["/collections/cinema/", "/collections/cinema/worth-revisiting/", "/collections/cinema/watchlist/", "/collections/cinema/a-to-z/"] | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small>{{ p.url | pageMark(collections.all) }}</small>
+{%- endfor %}
+</div>
+<h3>filmografias</h3>
+<p class="note">cada uma diz o que conta. direção, roteiro e produção ficam separados.</p>
+<div class="links">
+{%- for f in cinema.filmographies %}
+<a href="{{ ('/collections/' + f.slug + '/') | localUrl(lang) }}">[ {{ f.person }} ]</a>
+<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ f.sections | filmParts(lang) | join(" · ") }}</small>
 {%- endfor %}
 </div>

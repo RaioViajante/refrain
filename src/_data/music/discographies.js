@@ -176,7 +176,7 @@ const international = [
         { title: "Lost Dogs", year: 2003, mbid: "5bccefdc-a56e-3c3c-ac80-7246da328ee6", line: { en: "where “Yellow Ledbetter” finally got onto an album.", pt: "onde “Yellow Ledbetter” finalmente entrou num disco." } },
       ] },
     ],
-    connected: ["/collections/music/somewhere-in-seattle/","/collections/music/connections/the-seattle-family-tree/","/garden/why-live-versions-can-feel-different/"],
+    connected: ["/collections/music/somewhere-in-seattle/","/collections/music/connections/the-seattle-family-tree/","/garden/why-live-versions-can-feel-different/", "/collections/cinema/into-the-wild/"],
   },
   {
     slug: "alice-in-chains",
@@ -237,7 +237,7 @@ const international = [
         { title: "I Might Be Wrong: Live Recordings", year: 2001, mbid: "e404b349-7cef-398f-ac5e-ce06737341d1" },
       ] },
     ],
-    connected: ["/collections/music/teenage-ruins/","/collections/music/connections/the-sides-of-alternative-rock/"],
+    connected: ["/collections/music/teenage-ruins/","/collections/music/connections/the-sides-of-alternative-rock/", "/collections/cinema/connections/radiohead-and-contemporary-cinema/"],
   },
   {
     slug: "the-beatles",
