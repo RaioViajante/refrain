@@ -447,6 +447,8 @@ test("the cinema pages count what is really there", () => {
   const meta = (url) => textOf(page(url).match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
   assert.equal(meta("/collections/cinema/"), `${cinema.collections.length} collections · ${cinema.works.length} works · ${n.seen} seen · ${cinema.filmographies.length} filmographies`);
   for (const c of cinema.collections) {
+    // every entry is on the page, grouped or not
+    for (const prefix of ["", "/pt"]) assert.equal([...page(`${prefix}/collections/cinema/${c.slug}/`).matchAll(/<li><a href=/g)].length, c.works.length, `${prefix} ${c.slug}: entries shown`);
     assert.match(meta(`/collections/cinema/${c.slug}/`), new RegExp(`^a film collection · ${c.works.length} works? · planted`), c.slug);
     assert.match(meta(`/pt/collections/cinema/${c.slug}/`), new RegExp(`^uma coleção de cinema · ${c.works.length} obras? · plantada`), c.slug);
   }
