@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/cinema/worth-revisiting/`,
+  pageKey: "revisit",
+  column: 600,
+  trail: ["collections", "cinema"],
+  creature: "sparrow",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.cinema?.pages?.revisit?.title?.[data?.t?.code],
+    here: (data) => data?.cinema?.pages?.revisit?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.works?.(data?.cinema?.map?.revisit?.length),
+  },
+}
+---
+{#- A short list with a line per work. The same file lives in src/pt/. -#}
+{% include "cinema/picks.njk" %}
