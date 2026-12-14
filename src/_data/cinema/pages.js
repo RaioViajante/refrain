@@ -168,6 +168,12 @@ export default {
         "id": "ratatouille"
     },
     {
+        "id": "requiem-for-a-dream"
+    },
+    {
+        "id": "society-of-the-snow"
+    },
+    {
         "id": "spirit-stallion-of-the-cimarron"
     },
     {
@@ -183,6 +189,9 @@ export default {
         "id": "the-grand-budapest-hotel"
     },
     {
+        "id": "the-lion-king"
+    },
+    {
         "id": "the-lord-of-the-rings-the-return-of-the-king"
     },
     {
@@ -190,6 +199,9 @@ export default {
     },
     {
         "id": "the-perks-of-being-a-wallflower"
+    },
+    {
+        "id": "the-pianist"
     },
     {
         "id": "the-truman-show"

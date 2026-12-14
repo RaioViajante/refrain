@@ -177,6 +177,10 @@ export default [
         "group": "leaving"
       },
       {
+        "id": "the-lion-king",
+        "group": "childhood"
+      },
+      {
         "id": "pather-panchali",
         "added": true
       },
@@ -863,6 +867,10 @@ export default [
       },
       {
         "id": "the-lighthouse",
+        "group": "home"
+      },
+      {
+        "id": "requiem-for-a-dream",
         "group": "home"
       },
       {
@@ -1871,6 +1879,9 @@ export default [
         "id": "sorry-we-missed-you"
       },
       {
+        "id": "the-pianist"
+      },
+      {
         "id": "salt-of-the-earth",
         "added": true,
         "line": {
@@ -2810,6 +2821,10 @@ export default [
       },
       {
         "id": "jules",
+        "group": "life"
+      },
+      {
+        "id": "society-of-the-snow",
         "group": "life"
       },
       {

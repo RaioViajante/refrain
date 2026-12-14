@@ -10011,6 +10011,23 @@ export default [
     "owner": false
   },
   {
+    "id": "requiem-for-a-dream",
+    "title": "Requiem for a Dream",
+    "year": 2000,
+    "format": "film",
+    "by": [
+      "Darren Aronofsky"
+    ],
+    "wd": "Q487181",
+    "lbx": "requiem-for-a-dream",
+    "note": {
+      "en": "Hubert Selby Jr.’s 1978 novel, adapted by Selby and Darren Aronofsky: four people and their addictions, with Ellen Burstyn, Jared Leto and Jennifer Connelly. Clint Mansell wrote the score.",
+      "pt": "o romance de Hubert Selby Jr., de 1978, adaptado por Selby e Darren Aronofsky: quatro pessoas e seus vícios, com Ellen Burstyn, Jared Leto e Jennifer Connelly. a trilha é de Clint Mansell."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "reservoir-dogs",
     "title": "Reservoir Dogs",
     "pt": "Cães de Aluguel",
@@ -10802,6 +10819,25 @@ export default [
     ],
     "wd": "Q208592",
     "lbx": "sleepy-hollow"
+  },
+  {
+    "id": "society-of-the-snow",
+    "title": "Society of the Snow",
+    "pt": "A Sociedade da Neve",
+    "original": "La sociedad de la nieve",
+    "year": 2023,
+    "format": "film",
+    "by": [
+      "J. A. Bayona"
+    ],
+    "wd": "Q112252419",
+    "lbx": "society-of-the-snow",
+    "note": {
+      "en": "J. A. Bayona on the 1972 Andes flight disaster, from Pablo Vierci’s book, with a cast of Uruguayan and Argentine actors, most of them new to the screen. ordinary young men in the least ordinary of places.",
+      "pt": "J. A. Bayona sobre o acidente aéreo de 1972 nos Andes, a partir do livro de Pablo Vierci, com um elenco de atores uruguaios e argentinos, a maioria estreante. rapazes comuns no lugar menos comum que existe."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "socorro-nobre",
@@ -13023,6 +13059,26 @@ export default [
     "watchlist": true
   },
   {
+    "id": "the-lion-king",
+    "title": "The Lion King",
+    "pt": "O Rei Leão",
+    "year": 1994,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "Roger Allers",
+      "Rob Minkoff"
+    ],
+    "wd": "Q36479",
+    "lbx": "the-lion-king",
+    "note": {
+      "en": "growing up on the savanna, drawn by hand at Disney and directed by Roger Allers and Rob Minkoff. songs by Elton John and Tim Rice, score by Hans Zimmer.",
+      "pt": "crescer na savana, desenhado à mão na Disney e dirigido por Roger Allers e Rob Minkoff. canções de Elton John e Tim Rice, trilha de Hans Zimmer."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "the-lives-of-others",
     "title": "The Lives of Others",
     "pt": "A Vida dos Outros",
@@ -13640,6 +13696,24 @@ export default [
     ],
     "wd": "Q124758337",
     "lbx": "the-phoenician-scheme"
+  },
+  {
+    "id": "the-pianist",
+    "title": "The Pianist",
+    "pt": "O Pianista",
+    "year": 2002,
+    "format": "film",
+    "by": [
+      "Roman Polanski"
+    ],
+    "wd": "Q150804",
+    "lbx": "the-pianist",
+    "note": {
+      "en": "Władysław Szpilman’s memoir, adapted by Ronald Harwood and filmed by Roman Polanski, with Adrien Brody as Szpilman and a score by Wojciech Kilar.",
+      "pt": "as memórias de Władysław Szpilman, adaptadas por Ronald Harwood e filmadas por Roman Polanski, com Adrien Brody como Szpilman e trilha de Wojciech Kilar."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "the-pied-piper-1986",
