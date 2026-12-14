@@ -308,6 +308,12 @@ export default [
         "id": "wolfwalkers"
       },
       {
+        "id": "shrek"
+      },
+      {
+        "id": "puss-in-boots-the-last-wish"
+      },
+      {
         "id": "o-saci",
         "added": true
       },
@@ -1178,7 +1184,7 @@ export default [
     },
     "intro": {
       "en": "not one cinema but several, each with its own history: Kurosawa’s samurai and Kore-eda’s families in Japan, Hong Kong at night through Wong Kar-wai, Taipei apartments, Korean films that change genre halfway through, Thai jungles with ghosts in them. they are grouped by country here, because that is how they were made. Fallen Angels is a good door in.",
-      "pt": "não é um cinema só, são vários, cada um com a sua história: os samurais de Kurosawa e as famílias de Kore-eda no Japão, Hong Kong de madrugada pelos olhos de Wong Kar-wai, apartamentos em Taipé, filmes coreanos que trocam de gênero no meio do caminho, selvas tailandesas com fantasmas dentro. aqui eles ficam separados por país, porque foi assim que foram feitos. Anjos Caídos é uma boa porta de entrada."
+      "pt": "não é um cinema só, são vários, cada um com a sua história: os samurais de Kurosawa e as famílias de Kore-eda no Japão, Hong Kong de madrugada pelos olhos de Wong Kar-wai, apartamentos em Taipé, filmes coreanos que trocam de gênero no meio do caminho, selvas tailandesas com fantasmas dentro. aqui eles ficam separados por país, porque foi assim que foram feitos. Fallen Angels é uma boa porta de entrada."
     },
     "note": {
       "en": "“Asian cinema” only works as a label from far away. up close, Kurosawa’s samurai and Apichatpong’s jungle ghosts share a continent and not much else.",
@@ -1880,6 +1886,15 @@ export default [
       },
       {
         "id": "the-pianist"
+      },
+      {
+        "id": "first-blood"
+      },
+      {
+        "id": "hacksaw-ridge"
+      },
+      {
+        "id": "all-quiet-on-the-western-front-2022"
       },
       {
         "id": "salt-of-the-earth",
@@ -2597,6 +2612,22 @@ export default [
         "group": "heroes"
       },
       {
+        "id": "toy-story",
+        "group": "adventures"
+      },
+      {
+        "id": "die-hard",
+        "group": "heroes"
+      },
+      {
+        "id": "top-gun",
+        "group": "heroes"
+      },
+      {
+        "id": "spider-man-brand-new-day",
+        "group": "heroes"
+      },
+      {
         "id": "jason-and-the-argonauts",
         "group": "worlds",
         "added": true
@@ -2826,6 +2857,18 @@ export default [
       {
         "id": "society-of-the-snow",
         "group": "life"
+      },
+      {
+        "id": "the-shawshank-redemption",
+        "group": "life"
+      },
+      {
+        "id": "finding-nemo",
+        "group": "family"
+      },
+      {
+        "id": "lilo-stitch",
+        "group": "family"
       },
       {
         "id": "umberto-d",
@@ -3671,6 +3714,10 @@ export default [
       {
         "id": "scavengers-reign",
         "group": "animated"
+      },
+      {
+        "id": "o-auto-da-compadecida-1999",
+        "group": "miniseries"
       },
       {
         "id": "dekalog",

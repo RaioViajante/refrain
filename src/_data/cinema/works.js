@@ -264,7 +264,9 @@ export default [
       "en": "Suzana Amaral adapting Clarice Lispector, with Marcélia Cartaxo, who won the Silver Bear for best actress in Berlin.",
       "pt": "Suzana Amaral adaptando Clarice Lispector, com Marcélia Cartaxo, que ganhou o Urso de Prata de melhor atriz em Berlim."
     },
-    "owner": false
+    "owner": false,
+    "shown": 1985,
+    "released": 1986
   },
   {
     "id": "a-idade-da-terra",
@@ -609,7 +611,8 @@ export default [
       "en": "Finn the human and Jake the dog. it started as a short on Nicktoons in 2007 and ran to 283 episodes, getting quietly stranger along the way.",
       "pt": "Finn, o humano, e Jake, o cachorro. começou como um curta na Nicktoons em 2007 e chegou a 283 episódios, ficando discretamente mais estranho no caminho."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "after-hours",
@@ -867,6 +870,26 @@ export default [
     "note": {
       "en": "a zombie outbreak inside a Korean high school, from a webtoon by Joo Dong-geun.",
       "pt": "um surto zumbi dentro de uma escola coreana, a partir de um webtoon de Joo Dong-geun."
+    },
+    "owner": false,
+    "credit": "created",
+    "seen": true
+  },
+  {
+    "id": "all-quiet-on-the-western-front-2022",
+    "title": "All Quiet on the Western Front",
+    "pt": "Nada de Novo no Front",
+    "original": "Im Westen nichts Neues",
+    "year": 2022,
+    "format": "film",
+    "by": [
+      "Edward Berger"
+    ],
+    "wd": "Q108837349",
+    "lbx": "all-quiet-on-the-western-front-2022",
+    "note": {
+      "en": "the third film of Erich Maria Remarque’s 1929 novel, made in Germany by Edward Berger: a young volunteer, Paul Bäumer, and what the last days of the First World War do to the heroism he was sold.",
+      "pt": "a terceira adaptação do romance de Erich Maria Remarque, de 1929, feita na Alemanha por Edward Berger: um jovem voluntário, Paul Bäumer, e o que os últimos dias da Primeira Guerra fazem com o heroísmo que lhe venderam."
     },
     "owner": false,
     "seen": true
@@ -1336,7 +1359,8 @@ export default [
       "en": "Donald Glover’s comedy about the Atlanta rap scene, which turns surreal every so often without asking permission.",
       "pt": "a comédia de Donald Glover sobre a cena de rap de Atlanta, que de vez em quando vira surreal sem pedir licença."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "attack-the-block",
@@ -1371,14 +1395,16 @@ export default [
   {
     "id": "babilonia-2000",
     "title": "Babilônia 2000",
-    "year": 2001,
+    "year": 2000,
     "format": "film",
     "documentary": true,
     "by": [
       "Eduardo Coutinho"
     ],
     "wd": "Q16496009",
-    "lbx": "babilonia-2000"
+    "lbx": "babilonia-2000",
+    "made": 2000,
+    "released": 2001
   },
   {
     "id": "back-to-the-future",
@@ -1462,6 +1488,7 @@ export default [
       "pt": "a Easy Company, do treinamento de paraquedistas ao Dia D e até Berchtesgaden, em dez episódios. a partir do livro de Stephen E. Ambrose."
     },
     "owner": false,
+    "credit": "created",
     "watchlist": true
   },
   {
@@ -1643,7 +1670,8 @@ export default [
       "en": "a web pilot in 2013, then a Kickstarter, then a series. a temp worker and a creature that may be a puppy, or a cat.",
       "pt": "um piloto na internet em 2013, depois um Kickstarter, depois uma série. uma trabalhadora temporária e uma criatura que pode ser um cachorrinho, ou um gato."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "beetlejuice",
@@ -1855,7 +1883,8 @@ export default [
       "en": "a prequel to Breaking Bad, about the lawyer before he was Saul. slower, and it uses the slowness well.",
       "pt": "uma pré-sequência de Breaking Bad, sobre o advogado antes de virar Saul. mais lenta, e usa bem a lentidão."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "bicho-de-sete-cabecas",
@@ -1951,7 +1980,8 @@ export default [
       "en": "an anthology: every episode a different near future, most of them a few minutes away. the first two seasons were on Channel 4.",
       "pt": "uma antologia: cada episódio um futuro próximo diferente, quase todos a poucos minutos daqui. as duas primeiras temporadas passaram no Channel 4."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "black-swan",
@@ -2141,7 +2171,8 @@ export default [
       "en": "a washed-up sitcom horse in Hollywood. the jokes are about animals; the rest is about people.",
       "pt": "um cavalo decadente de sitcom em Hollywood. as piadas são sobre bichos; o resto é sobre gente."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "boogie-nights",
@@ -2252,7 +2283,9 @@ export default [
       "en": "Adirley Queirós grew up in Ceilândia, on the outskirts of Brasília, and turned a real night there, a 1986 police raid on a Black dance where white people were sent home and Black people held, into science fiction set in 2073, when you need a passport to enter the Plano Piloto (the planned centre of the capital). half documentary, half sci-fi; best film at the Festival de Brasília.",
       "pt": "Adirley Queirós cresceu na Ceilândia e transformou uma noite real de lá, a batida policial de 1986 num baile black do Quarentão, em que mandaram os brancos embora e seguraram os pretos, numa ficção científica passada em 2073, quando é preciso passaporte para entrar no Plano Piloto. metade documentário, metade ficção científica; melhor filme no Festival de Brasília."
     },
-    "owner": false
+    "owner": false,
+    "shown": 2014,
+    "released": 2015
   },
   {
     "id": "branded-to-kill",
@@ -2298,7 +2331,8 @@ export default [
       "en": "a chemistry teacher in Albuquerque gets into the methamphetamine trade. the premise fits in one line; the rest takes five seasons.",
       "pt": "um professor de química em Albuquerque entra no tráfico de metanfetamina. a premissa cabe numa linha; o resto leva cinco temporadas."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "bridge-to-terabithia",
@@ -2517,7 +2551,8 @@ export default [
       "Cao Hamburger"
     ],
     "wd": "Q3283447",
-    "tmdb": "tv/35254"
+    "tmdb": "tv/35254",
+    "credit": "created"
   },
   {
     "id": "castelo-ra-tim-bum-o-filme",
@@ -2634,7 +2669,8 @@ export default [
       "en": "five episodes on the 1986 disaster, drawing heavily on the memories of people from Pripyat collected by Svetlana Alexievich.",
       "pt": "cinco episódios sobre o desastre de 1986, apoiados nas lembranças de moradores de Pripyat reunidas por Svetlana Alexievich."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "chicken-run",
@@ -3102,7 +3138,8 @@ export default [
       "en": "children vanish from a small German town, and the explanation needs four families, several decades and a diagram. the first German-language Netflix original series.",
       "pt": "crianças somem de uma cidadezinha alemã, e a explicação precisa de quatro famílias, várias décadas e um diagrama. a primeira série original da Netflix em alemão."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "dark-city",
@@ -3360,6 +3397,24 @@ export default [
     "lbx": "di-cavalcanti-di-glauber"
   },
   {
+    "id": "die-hard",
+    "title": "Die Hard",
+    "pt": "Duro de Matar",
+    "year": 1988,
+    "format": "film",
+    "by": [
+      "John McTiernan"
+    ],
+    "wd": "Q105598",
+    "lbx": "die-hard",
+    "note": {
+      "en": "a New York cop visits his estranged wife at a Christmas Eve party, in a Los Angeles skyscraper that terrorists are about to take over. Bruce Willis and Alan Rickman, from Roderick Thorp’s novel Nothing Lasts Forever.",
+      "pt": "um policial de Nova York visita a mulher, de quem vive separado, numa festa de véspera de Natal, num arranha-céu de Los Angeles que terroristas estão prestes a tomar. Bruce Willis e Alan Rickman, a partir do romance Nothing Lasts Forever, de Roderick Thorp."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "dimensions-of-dialogue",
     "title": "Dimensions of Dialogue",
     "original": "Možnosti dialogu",
@@ -3474,7 +3529,7 @@ export default [
   {
     "id": "dodeska-den",
     "title": "Dodes’ka-den",
-    "pt": "Dodeskaden - O Caminho da Vida",
+    "pt": "Dodeskaden: O Caminho da Vida",
     "year": 1970,
     "format": "film",
     "by": [
@@ -3543,7 +3598,6 @@ export default [
   {
     "id": "dont-look-back",
     "title": "Dont Look Back",
-    "pt": "A Caminho do Leste",
     "year": 1967,
     "format": "film",
     "documentary": true,
@@ -4066,7 +4120,6 @@ export default [
   {
     "id": "fallen-angels",
     "title": "Fallen Angels",
-    "pt": "Anjos Caídos",
     "original": "Duo luo tian shi",
     "year": 1995,
     "format": "film",
@@ -4145,13 +4198,15 @@ export default [
     "id": "fear-and-desire",
     "title": "Fear and Desire",
     "pt": "Medo e Desejo",
-    "year": 1953,
+    "year": 1952,
     "format": "film",
     "by": [
       "Stanley Kubrick"
     ],
     "wd": "Q929157",
-    "lbx": "fear-and-desire"
+    "lbx": "fear-and-desire",
+    "shown": 1952,
+    "released": 1953
   },
   {
     "id": "feel-like-going-home",
@@ -4196,6 +4251,28 @@ export default [
     "lbx": "fighting-friends"
   },
   {
+    "id": "finding-nemo",
+    "title": "Finding Nemo",
+    "pt": "Procurando Nemo",
+    "year": 2003,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "Andrew Stanton"
+    ],
+    "co": [
+      "Lee Unkrich"
+    ],
+    "wd": "Q132863",
+    "lbx": "finding-nemo",
+    "note": {
+      "en": "an overprotective clownfish crosses the ocean to find his son, with a companion who can’t remember anything for long, and learns on the way to let the boy look after himself.",
+      "pt": "um peixe-palhaço superprotetor atravessa o oceano atrás do filho, ao lado de uma companheira que não lembra de nada por muito tempo, e aprende no caminho a deixar o menino se virar sozinho."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "fireworks-should-we-see-it-from-the-side-or-the-bottom",
     "title": "Fireworks, Should We See It from the Side or the Bottom?",
     "year": 1993,
@@ -4205,6 +4282,24 @@ export default [
     ],
     "wd": "Q1054710",
     "lbx": "fireworks-should-we-see-it-from-the-side-or-the-bottom"
+  },
+  {
+    "id": "first-blood",
+    "title": "First Blood",
+    "pt": "Rambo: Programado para Matar",
+    "year": 1982,
+    "format": "film",
+    "by": [
+      "Ted Kotcheff"
+    ],
+    "wd": "Q244963",
+    "lbx": "first-blood",
+    "note": {
+      "en": "a Vietnam veteran passing through a small town clashes with the police and ends up hunted in the woods. from David Morrell’s novel, with Sylvester Stallone as John Rambo.",
+      "pt": "um veterano do Vietnã de passagem por uma cidadezinha se choca com a polícia e acaba caçado na mata. a partir do romance de David Morrell, com Sylvester Stallone como John Rambo."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "first-cow",
@@ -4264,7 +4359,8 @@ export default [
       "en": "Phoebe Waller-Bridge’s one-woman show from Edinburgh turned into television, with the main character talking straight to the camera.",
       "pt": "o monólogo de Phoebe Waller-Bridge em Edimburgo transformado em televisão, com a protagonista falando direto para a câmera."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "flee",
@@ -4427,7 +4523,8 @@ export default [
       "en": "a high school near Detroit in 1980, with both halves of the title. NBC cancelled it before all eighteen episodes had aired.",
       "pt": "uma escola perto de Detroit em 1980, com as duas metades do título. a NBC cancelou antes de todos os dezoito episódios irem ao ar."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "friends-after-3-11",
@@ -4833,7 +4930,8 @@ export default [
       "en": "twins spend the summer with their great-uncle in a small Oregon town full of mysteries. Alex Hirsch grew up on Twin Peaks and The X-Files, and it shows.",
       "pt": "dois gêmeos passam o verão com o tio-avô numa cidadezinha do Oregon cheia de mistérios. Alex Hirsch cresceu vendo Twin Peaks e The X-Files, e dá para notar."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "grizzly-man",
@@ -4897,6 +4995,24 @@ export default [
     ],
     "wd": "Q1196284",
     "lbx": "gunbuster"
+  },
+  {
+    "id": "hacksaw-ridge",
+    "title": "Hacksaw Ridge",
+    "pt": "Até o Último Homem",
+    "year": 2016,
+    "format": "film",
+    "by": [
+      "Mel Gibson"
+    ],
+    "wd": "Q21010856",
+    "lbx": "hacksaw-ridge",
+    "note": {
+      "en": "Desmond Doss, a combat medic who refused to carry a weapon and became the first conscientious objector to receive the Medal of Honor, for Okinawa. Andrew Garfield plays him.",
+      "pt": "Desmond Doss, um socorrista de combate que se recusou a portar arma e foi o primeiro objetor de consciência a receber a Medalha de Honra, por Okinawa. Andrew Garfield faz o papel."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "hana-2006",
@@ -5197,7 +5313,8 @@ export default [
       "en": "Luke Pearson’s blue-haired girl from his graphic novels, with a deerfox. made for children, which is no reason to skip it.",
       "pt": "a menina de cabelo azul das graphic novels de Luke Pearson, com uma raposa-cervo. feita para crianças, o que não é motivo para pular."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "his-and-her-circumstances",
@@ -5304,7 +5421,8 @@ export default [
       "David Lynch"
     ],
     "wd": "Q2259813",
-    "lbx": "hotel-room"
+    "lbx": "hotel-room",
+    "credit": "created"
   },
   {
     "id": "house-1977",
@@ -5344,7 +5462,8 @@ export default [
       "Beau Willimon"
     ],
     "wd": "Q3330940",
-    "tmdb": "tv/1425"
+    "tmdb": "tv/1425",
+    "credit": "created"
   },
   {
     "id": "how-they-get-there",
@@ -5802,14 +5921,16 @@ export default [
     "id": "iracema-uma-transa-amazonica",
     "title": "Iracema: Uma Transa Amazônica",
     "aka": "Iracema",
-    "year": 1975,
+    "year": 1974,
     "format": "film",
     "by": [
       "Jorge Bodanzky",
       "Orlando Senna"
     ],
     "wd": "Q10303531",
-    "lbx": "iracema"
+    "lbx": "iracema",
+    "made": 1974,
+    "released": 1981
   },
   {
     "id": "isle-of-dogs",
@@ -5922,7 +6043,8 @@ export default [
       "Spike Jonze"
     ],
     "wd": "Q465616",
-    "tmdb": "tv/1795"
+    "tmdb": "tv/1795",
+    "credit": "created"
   },
   {
     "id": "jackie-brown",
@@ -6221,7 +6343,9 @@ export default [
       "en": "Charles Burnett’s UCLA thesis film, shot in Watts in 1972 and 1973 about a slaughterhouse worker and his family. the music rights kept it out of release until 2007.",
       "pt": "o filme de conclusão de curso de Charles Burnett na UCLA, rodado em Watts em 1972 e 1973, sobre um funcionário de matadouro e a família dele. os direitos das músicas o deixaram sem lançamento até 2007."
     },
-    "owner": false
+    "owner": false,
+    "shown": 1978,
+    "released": 2007
   },
   {
     "id": "killers-kiss",
@@ -6770,6 +6894,25 @@ export default [
     ],
     "wd": "Q13218260",
     "lbx": "like-father-like-son-2013"
+  },
+  {
+    "id": "lilo-stitch",
+    "title": "Lilo & Stitch",
+    "year": 2002,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "Chris Sanders",
+      "Dean DeBlois"
+    ],
+    "wd": "Q36092",
+    "lbx": "lilo-stitch",
+    "note": {
+      "en": "on Kaua’i, a lonely girl, the teenage sister trying to raise her after their parents died, and the alien she adopts from the shelter, thinking he is a dog.",
+      "pt": "em Kauai, uma menina solitária, a irmã adolescente tentando criá-la depois da morte dos pais, e o alienígena que ela adota no abrigo achando que é um cachorro."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "limite",
@@ -7574,7 +7717,8 @@ export default [
       "Joe Penhall"
     ],
     "wd": "Q25340152",
-    "tmdb": "tv/67744"
+    "tmdb": "tv/67744",
+    "credit": "created"
   },
   {
     "id": "mirror",
@@ -7769,7 +7913,8 @@ export default [
       "en": "Rami Malek as a cybersecurity engineer with social anxiety who hacks the people around him. a series that pays real attention to what is on the screen.",
       "pt": "Rami Malek como um engenheiro de segurança digital com ansiedade social que hackeia as pessoas à sua volta. uma série que presta atenção de verdade no que aparece na tela."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "mr-vampire",
@@ -8376,6 +8521,27 @@ export default [
     "seen": true
   },
   {
+    "id": "o-auto-da-compadecida-1999",
+    "title": "O Auto da Compadecida",
+    "year": 1999,
+    "format": "miniseries",
+    "by": [
+      "Guel Arraes",
+      "Adriana Falcão",
+      "João Falcão"
+    ],
+    "credit": "created",
+    "wd": "Q10338742",
+    "lbx": "o-auto-da-compadecida",
+    "tmdb": "tv/91630",
+    "note": {
+      "en": "the original: four episodes shown by Globo from 5 to 8 January 1999, written by Guel Arraes, Adriana Falcão and João Falcão from Ariano Suassuna’s play. the film came a year later, an hour shorter.",
+      "pt": "o original: quatro capítulos exibidos pela Globo de 5 a 8 de janeiro de 1999, escritos por Guel Arraes, Adriana Falcão e João Falcão a partir da peça de Ariano Suassuna. o filme veio um ano depois, com uma hora a menos."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "o-bandido-da-luz-vermelha",
     "title": "O Bandido da Luz Vermelha",
     "aka": "The Red Light Bandit",
@@ -8492,7 +8658,8 @@ export default [
       "Beto Brant"
     ],
     "wd": "Q10339275",
-    "lbx": "the-trespasser-2001"
+    "lbx": "the-trespasser-2001",
+    "shown": 2001
   },
   {
     "id": "o-lobo-atras-da-porta",
@@ -8665,7 +8832,8 @@ export default [
       "David Lynch"
     ],
     "wd": "Q1089257",
-    "tmdb": "tv/3465"
+    "tmdb": "tv/3465",
+    "credit": "created"
   },
   {
     "id": "on-the-road",
@@ -8879,6 +9047,7 @@ export default [
       "pt": "dez episódios, um outono inteiro."
     },
     "owner": true,
+    "credit": "created",
     "seen": true
   },
   {
@@ -8971,7 +9140,8 @@ export default [
       "en": "uploaded minds and the people they left behind, from short stories by Ken Liu.",
       "pt": "mentes transferidas para computadores e as pessoas que ficaram, a partir de contos de Ken Liu."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "paperhouse",
@@ -9250,6 +9420,8 @@ export default [
     },
     "owner": true,
     "original": "Pāfekuto Burū",
+    "shown": 1997,
+    "released": 1998,
     "seen": true
   },
   {
@@ -9760,6 +9932,28 @@ export default [
     "watchlist": true
   },
   {
+    "id": "puss-in-boots-the-last-wish",
+    "title": "Puss in Boots: The Last Wish",
+    "pt": "Gato de Botas 2: O Último Pedido",
+    "year": 2022,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "Joel Crawford"
+    ],
+    "co": [
+      "Januel Mercado"
+    ],
+    "wd": "Q31271384",
+    "lbx": "puss-in-boots-the-last-wish",
+    "note": {
+      "en": "Puss has just died for the eighth time, and sets off after a mythical last wish to get his lives back. Antonio Banderas and Salma Hayek return, with Wagner Moura in the cast.",
+      "pt": "o Gato de Botas acaba de morrer pela oitava vez e sai atrás de um último desejo mítico para recuperar as vidas que perdeu. Antonio Banderas e Salma Hayek voltam, e o Wagner Moura está no elenco de vozes."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "quay",
     "title": "Quay",
     "year": 2015,
@@ -9885,8 +10079,7 @@ export default [
     "format": "film",
     "animation": "animation",
     "by": [
-      "Brad Bird",
-      "Jan Pinkava"
+      "Brad Bird"
     ],
     "wd": "Q170035",
     "lbx": "ratatouille",
@@ -9895,6 +10088,9 @@ export default [
       "pt": "um argumento surpreendentemente convincente para fazer as coisas só porque você ama fazê-las."
     },
     "owner": true,
+    "co": [
+      "Jan Pinkava"
+    ],
     "seen": true
   },
   {
@@ -10449,7 +10645,8 @@ export default [
       "en": "a crew stranded on a planet where everything is alive and nothing is simple. it grew out of a 2016 short film by the same two creators.",
       "pt": "uma tripulação presa num planeta onde tudo está vivo e nada é simples. nasceu de um curta de 2016 dos mesmos dois criadores."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "school-of-rock",
@@ -10580,7 +10777,8 @@ export default [
       "en": "office workers whose memories have been surgically split between work and home. the office is the scariest part.",
       "pt": "funcionários com a memória dividida cirurgicamente entre trabalho e casa. o escritório é a parte mais assustadora."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "sheep-in-the-box",
@@ -10693,6 +10891,25 @@ export default [
     "owner": false
   },
   {
+    "id": "shrek",
+    "title": "Shrek",
+    "year": 2001,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "Andrew Adamson",
+      "Vicky Jenson"
+    ],
+    "wd": "Q483815",
+    "lbx": "shrek",
+    "note": {
+      "en": "an ogre, a donkey and a swamp overrun by fairy-tale creatures, loosely from William Steig’s 1990 picture book, and a parody of the fairy-tale films that came before it, many of them Disney’s.",
+      "pt": "um ogro, um burro e um pântano invadido por criaturas de conto de fadas, livremente a partir do livro ilustrado de William Steig, de 1990, e uma paródia dos filmes de conto de fadas que vieram antes, muitos deles da Disney."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "shutter-island",
     "title": "Shutter Island",
     "pt": "Ilha do Medo",
@@ -10767,7 +10984,8 @@ export default [
       "en": "the Fisher family runs a funeral home in Los Angeles, so death is in every episode without ever being the point.",
       "pt": "a família Fisher tem uma funerária em Los Angeles, então a morte está em todo episódio sem nunca ser o assunto principal."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "six-men-getting-sick",
@@ -10790,7 +11008,9 @@ export default [
       "Richard Linklater"
     ],
     "wd": "Q1574019",
-    "lbx": "slacker"
+    "lbx": "slacker",
+    "shown": 1990,
+    "released": 1991
   },
   {
     "id": "sleep-dealer",
@@ -10984,6 +11204,24 @@ export default [
     "note": {
       "en": "Sam Raimi and Tobey Maguire, after a Spider-Man film had spent almost twenty-five years stuck on licensing and money.",
       "pt": "Sam Raimi e Tobey Maguire, depois de um filme do Homem-Aranha passar quase vinte e cinco anos travado em direitos e dinheiro."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
+    "id": "spider-man-brand-new-day",
+    "title": "Spider-Man: Brand New Day",
+    "pt": "Homem-Aranha: Um Novo Dia",
+    "year": 2026,
+    "format": "film",
+    "by": [
+      "Destin Daniel Cretton"
+    ],
+    "wd": "Q113244935",
+    "lbx": "spider-man-brand-new-day",
+    "note": {
+      "en": "the fourth Spider-Man film with Tom Holland, and Peter Parker on his own after No Way Home.",
+      "pt": "o quarto filme do Homem-Aranha com Tom Holland, e Peter Parker sozinho depois de Sem Volta para Casa."
     },
     "owner": false,
     "seen": true
@@ -11444,8 +11682,8 @@ export default [
     "wd": "Q1848967",
     "lbx": "entranced-earth",
     "note": {
-      "en": "Eldorado, an invented country that most people read as Brazil in the years around the 1964 coup. premiered at Cannes in 1967 and took the FIPRESCI prize there. the music is credited to Sérgio Ricardo.",
-      "pt": "Eldorado, um país inventado que quase todo mundo lê como o Brasil dos anos em volta do golpe de 1964. estreou em Cannes em 1967 e levou o prêmio da FIPRESCI. a música é creditada a Sérgio Ricardo."
+      "en": "Eldorado, an invented country that most people read as Brazil in the years around the 1964 coup. premiered at Cannes in 1967 and took the FIPRESCI prize there. the music is credited to Sérgio Ricardo. at home the federal censors banned it that year, and let it out only once a priest in it had been given a name.",
+      "pt": "Eldorado, um país inventado que quase todo mundo lê como o Brasil dos anos em volta do golpe de 1964. estreou em Cannes em 1967 e levou o prêmio da FIPRESCI. a música é creditada a Sérgio Ricardo. no Brasil, a censura federal proibiu o filme naquele ano, e só o liberou depois que um padre da história ganhou um nome."
     },
     "owner": false
   },
@@ -12908,7 +13146,8 @@ export default [
       "Tómas Gislason"
     ],
     "wd": "Q1331994",
-    "lbx": "the-kingdom"
+    "lbx": "the-kingdom",
+    "credit": "created"
   },
   {
     "id": "the-kingdom-of-the-fairies",
@@ -13026,7 +13265,8 @@ export default [
       "en": "three years after 2% of the world’s population vanished, a small town tries to carry on. from Tom Perrotta’s novel.",
       "pt": "três anos depois de 2% da população mundial sumir, uma cidadezinha tenta seguir em frente. a partir do romance de Tom Perrotta."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "the-life-aquatic-with-steve-zissou",
@@ -13429,7 +13669,8 @@ export default [
       "en": "real podcast conversations from Duncan Trussell’s show, set inside very strange cartoon worlds. Pendleton Ward’s other series.",
       "pt": "conversas reais do podcast de Duncan Trussell, montadas dentro de mundos de desenho muito estranhos. a outra série de Pendleton Ward."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "the-most-beautiful",
@@ -13986,6 +14227,24 @@ export default [
     "lbx": "the-shape-of-water"
   },
   {
+    "id": "the-shawshank-redemption",
+    "title": "The Shawshank Redemption",
+    "pt": "Um Sonho de Liberdade",
+    "year": 1994,
+    "format": "film",
+    "by": [
+      "Frank Darabont"
+    ],
+    "wd": "Q172241",
+    "lbx": "the-shawshank-redemption",
+    "note": {
+      "en": "Frank Darabont adapting a Stephen King novella: a banker sentenced to life for a murder he says he didn’t commit, and a friendship of two decades inside.",
+      "pt": "Frank Darabont adaptando uma novela de Stephen King: um banqueiro condenado à prisão perpétua por um assassinato que diz não ter cometido, e uma amizade de duas décadas lá dentro."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "the-shining",
     "title": "The Shining",
     "pt": "O Iluminado",
@@ -14036,7 +14295,8 @@ export default [
       "en": "a New Jersey mob boss with panic attacks starts seeing a psychiatrist. six seasons on HBO.",
       "pt": "um chefe da máfia de Nova Jersey com crises de pânico começa a ir a uma psiquiatra. seis temporadas na HBO."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "the-spectacular-now",
@@ -14142,7 +14402,9 @@ export default [
     ],
     "wd": "Q1151164",
     "lbx": "the-tale-of-the-fox",
-    "owner": false
+    "owner": false,
+    "made": 1930,
+    "shown": 1937
   },
   {
     "id": "the-tale-of-the-princess-kaguya",
@@ -14311,7 +14573,8 @@ export default [
       "en": "Rod Serling created it, introduced it on screen and wrote or co-wrote 92 of the 156 episodes. a lot of later television is still living off its ideas.",
       "pt": "Rod Serling criou, apresentava na tela e escreveu ou coescreveu 92 dos 156 episódios. muita televisão depois dela ainda vive das ideias que estão ali."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "the-vanishing-lady",
@@ -14415,7 +14678,8 @@ export default [
       "en": "Baltimore, a new part of the city in each season, and its relationship with the police. created by a former police reporter.",
       "pt": "Baltimore, uma parte nova da cidade a cada temporada, e a relação dela com a polícia. criada por um ex-repórter policial."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "the-witch",
@@ -14762,7 +15026,10 @@ export default [
       "pt": "três pessoas em situação de rua encontram um bebê na véspera de Natal em Tóquio. Kon tirou a ideia de 3 Godfathers, de John Ford, e fez o filme mais pé no chão da carreira."
     },
     "owner": false,
-    "original": "Tōkyō Goddofāzāzu"
+    "original": "Tōkyō Goddofāzāzu",
+    "co": [
+      "Shōgo Furuya"
+    ]
   },
   {
     "id": "tokyo-story",
@@ -14813,6 +15080,24 @@ export default [
     "owner": false
   },
   {
+    "id": "top-gun",
+    "title": "Top Gun",
+    "pt": "Top Gun: Ases Indomáveis",
+    "year": 1986,
+    "format": "film",
+    "by": [
+      "Tony Scott"
+    ],
+    "wd": "Q110138",
+    "lbx": "top-gun",
+    "note": {
+      "en": "fighter pilots at the Navy’s school in San Diego, with Tom Cruise as Maverick. it grew out of a magazine article and was the highest-grossing film of 1986.",
+      "pt": "pilotos de caça na escola da Marinha em San Diego, com Tom Cruise como Maverick. nasceu de uma reportagem de revista e foi a maior bilheteria de 1986."
+    },
+    "owner": false,
+    "seen": true
+  },
+  {
     "id": "torrance-rises",
     "title": "Torrance Rises",
     "year": 1999,
@@ -14839,6 +15124,25 @@ export default [
       "pt": "Djibril Diop Mambéty, Senegal: dois jovens em Dacar sonhando com Paris, e uma moto enfeitada com uma caveira de boi com chifres. passou em Cannes em 1973 e foi restaurado em 2008 pela World Cinema Foundation."
     },
     "owner": false
+  },
+  {
+    "id": "toy-story",
+    "title": "Toy Story",
+    "pt": "Toy Story: Um Mundo de Aventuras",
+    "year": 1995,
+    "format": "film",
+    "animation": "animation",
+    "by": [
+      "John Lasseter"
+    ],
+    "wd": "Q171048",
+    "lbx": "toy-story",
+    "note": {
+      "en": "the first feature made entirely with computer animation, and Pixar’s first film: a cowboy doll who feels replaced by a space ranger. Tom Hanks and Tim Allen do the voices.",
+      "pt": "o primeiro longa feito inteiramente com animação por computador, e o primeiro filme da Pixar: um boneco caubói que se sente trocado por um patrulheiro espacial. no original, as vozes são de Tom Hanks e Tim Allen."
+    },
+    "owner": false,
+    "seen": true
   },
   {
     "id": "transformers-2007",
@@ -14924,7 +15228,8 @@ export default [
       "en": "an anthology: every season a new case and new detectives. the first one is set in Louisiana.",
       "pt": "uma antologia: cada temporada um caso novo e detetives novos. a primeira se passa na Louisiana."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "true-romance",
@@ -14993,7 +15298,8 @@ export default [
       "en": "an FBI agent, a small town in the Pacific Northwest and the murder of a teenager called Laura Palmer. ABC cancelled it after two seasons; it came back in 2017. music by Angelo Badalamenti.",
       "pt": "um agente do FBI, uma cidadezinha no noroeste dos Estados Unidos e o assassinato de uma adolescente chamada Laura Palmer. a ABC cancelou depois de duas temporadas; voltou em 2017. música de Angelo Badalamenti."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "twin-peaks-fire-walk-with-me",
@@ -15017,7 +15323,8 @@ export default [
       "David Lynch"
     ],
     "wd": "Q23971551",
-    "lbx": "twin-peaks-the-return"
+    "lbx": "twin-peaks-the-return",
+    "credit": "created"
   },
   {
     "id": "ultimas-conversas",
@@ -15190,7 +15497,8 @@ export default [
       "en": "Amazon’s first adult animated original and its first in rotoscope, from Raphael Bob-Waksberg and Kate Purdy.",
       "pt": "a primeira série animada adulta original da Amazon, e a primeira em rotoscopia, de Raphael Bob-Waksberg e Kate Purdy."
     },
-    "owner": false
+    "owner": false,
+    "credit": "created"
   },
   {
     "id": "up",
@@ -15524,7 +15832,8 @@ export default [
       "Miles Millar"
     ],
     "wd": "Q105553568",
-    "tmdb": "tv/119051"
+    "tmdb": "tv/119051",
+    "credit": "created"
   },
   {
     "id": "wendy-and-lucy",
@@ -15832,7 +16141,7 @@ export default [
   {
     "id": "yojimbo",
     "title": "Yojimbo",
-    "pt": "Yojimbo - O Guarda-Costas",
+    "pt": "Yojimbo: O Guarda-Costas",
     "year": 1961,
     "format": "film",
     "by": [

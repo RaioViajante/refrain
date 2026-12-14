@@ -1595,7 +1595,7 @@ export default [
     ],
     "note": {
       "en": "he once said Chungking Express and Fallen Angels are one film that should be three hours long. a double bill is allowed.",
-      "pt": "ele disse uma vez que Amores Expressos e Anjos Caídos são um filme só, que deveria ter três horas. sessão dupla está liberada."
+      "pt": "ele disse uma vez que Amores Expressos e Fallen Angels são um filme só, que deveria ter três horas. sessão dupla está liberada."
     },
     "scope": {
       "en": "the ten features he directed, the series Blossoms Shanghai, two short films and the anthology Eros, for his segment. the screenplays he wrote for other directors in the 1980s, the films he only produced, the commercials (apart from one short film made as a commercial) and the music videos are left out.",
