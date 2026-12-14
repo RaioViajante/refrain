@@ -38,7 +38,7 @@ aí complicou. a Pixar trouxe Bob Peterson como codiretor em 2004, a direção d
 
 ### Brad Bird
 
-Bird veio da animação desenhada à mão: adolescente, mandou um curta para a Disney, depois estudou na CalArts junto com John Lasseter, Henry Selick e [Tim Burton](/pt/collections/tim-burton/), passou anos em *The Simpsons* e dirigiu *The Iron Giant* (1999), um fracasso de bilheteria que encontrou seu público depois, em vídeo.<sup><a href="#r4">4</a></sup> na Pixar fez *Os Incríveis* (2004), que lhe deu o primeiro Oscar de longa de animação. *Ratatouille* deu o segundo.<sup><a href="#r4">4</a></sup> os filmes dele têm em comum um interesse por gente com um dom fora do comum e um mundo que preferia que ela ficasse quieta.
+Bird veio da animação desenhada à mão: adolescente, mandou um curta para a Disney, depois estudou na CalArts junto com John Lasseter, Henry Selick e [Tim Burton](/pt/collections/tim-burton/), passou anos em *The Simpsons* e dirigiu *O Gigante de Ferro* (1999), um fracasso de bilheteria que encontrou seu público depois, em vídeo.<sup><a href="#r4">4</a></sup> na Pixar fez *Os Incríveis* (2004), que lhe deu o primeiro Oscar de longa de animação. *Ratatouille* deu o segundo.<sup><a href="#r4">4</a></sup> os filmes dele têm em comum um interesse por gente com um dom fora do comum e um mundo que preferia que ela ficasse quieta.
 
 ### pesquisa, ou comer em Paris
 

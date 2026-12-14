@@ -57,7 +57,7 @@ o estilo estrito durou pouco, mas se espalhou.<sup><a href="#r1">1</a></sup> qua
 
 e os ecos continuam:
 
-- *Metrópolis* moldou o jeito como os filmes imaginam as cidades do futuro, *Blade Runner - O Caçador de Androides* (1982) entre elas, e o robô dele talvez tenha inspirado o C-3PO de *Star Wars*.<sup><a href="#r4">4</a></sup>
+- *Metrópolis* moldou o jeito como os filmes imaginam as cidades do futuro, *Blade Runner: O Caçador de Androides* (1982) entre elas, e o robô dele talvez tenha inspirado o C-3PO de *Guerra nas Estrelas*.<sup><a href="#r4">4</a></sup>
 - *M - O Vampiro de Düsseldorf* (1931), de Fritz Lang, é um antepassado de filmes como *Zodíaco*, de [David Fincher](/pt/collections/david-fincher/).<sup><a href="#r4">4</a></sup>
 - Werner Herzog homenageou *Nosferatu* com o seu próprio, *Nosferatu - O Vampiro da Noite*, em 1979,<sup><a href="#r1">1</a></sup> e [Robert Eggers](/pt/collections/robert-eggers/) também fez o seu *Nosferatu*.<sup><a href="#r5">5</a></sup>
 - na animação, *As Aventuras do Príncipe Achmed*, de Lotte Reiniger, saiu dos mesmos anos de Weimar.<sup><a href="#r4">4</a></sup> o lugar dele é em [outro tipo de animação](/pt/collections/cinema/another-kind-of-animation/).

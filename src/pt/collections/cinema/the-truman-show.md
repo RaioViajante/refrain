@@ -33,7 +33,7 @@ o filme de Peter Weir a partir de um roteiro de Andrew Niccol, lançado em junho
 
 a primeira versão de Niccol era mais sombria, mais um thriller de ficção científica, e se passava em Nova York.<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup> ele diz que o roteiro passou por pelo menos dezesseis tratamentos.<sup><a href="#r2">2</a></sup> o acordo com a Paramount previa, no começo, que o próprio Niccol dirigisse, mas o estúdio achou o orçamento estimado, de 80 milhões de dólares, alto demais para um diretor estreante.<sup><a href="#r1">1</a></sup> Brian De Palma chegou a estar ligado ao projeto; segundo Niccol, De Palma não via Carrey no papel, e Weir via.<sup><a href="#r2">2</a></sup>
 
-ainda dá para ler, aqui e ali, que a ideia saiu de um episódio de *The Twilight Zone*.<sup><a href="#r3">3</a></sup> perguntado sobre isso, Niccol disse que não, e acrescentou que não dá para acreditar em tudo o que se lê.<sup><a href="#r2">2</a></sup>
+ainda dá para ler, aqui e ali, que a ideia saiu de um episódio de *Além da Imaginação*.<sup><a href="#r3">3</a></sup> perguntado sobre isso, Niccol disse que não, e acrescentou que não dá para acreditar em tudo o que se lê.<sup><a href="#r2">2</a></sup>
 
 ### Peter Weir
 

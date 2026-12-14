@@ -62,7 +62,7 @@ num ensaio para a *Sight and Sound*, em 1993, Peter Wollen colocou o filme numa 
 
 ### depois
 
-passou *E.T.* e virou a maior bilheteria da história, até *Titanic*.<sup><a href="#r1">1</a></sup> em 2018, a Biblioteca do Congresso o incluiu no National Film Registry.<sup><a href="#r1">1</a></sup> vieram continuações, a começar por *The Lost World: Jurassic Park* (1997), também dirigido por Spielberg, e *Jurassic Park III* (2001), de Joe Johnston.
+passou *E.T.* e virou a maior bilheteria da história, até *Titanic*.<sup><a href="#r1">1</a></sup> em 2018, a Biblioteca do Congresso o incluiu no National Film Registry.<sup><a href="#r1">1</a></sup> vieram continuações, a começar por *O Mundo Perdido: Jurassic Park* (1997), também dirigido por Spielberg, e *Jurassic Park III* (2001), de Joe Johnston.
 
 ele mora em [o nerd interior](/pt/collections/cinema/the-inner-nerd/), que é o lugar dele.
 

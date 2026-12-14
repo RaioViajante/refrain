@@ -81,7 +81,7 @@ o livro nasceu de uma coisa que aconteceu de verdade com a família Paterson. es
 
 ### outras obras para onde ele leva
 
-- no Refrain: [*Where the Wild Things Are*](/pt/collections/cinema/where-the-wild-things-are/), outro filme que leva a sério o país imaginário de uma criança e deixa que ele dê medo; [*Conta Comigo*](/pt/collections/cinema/stand-by-me/), outra amizade que transforma o menino que a conta; e [dores do crescimento](/pt/collections/cinema/growing-pains/), o caminho que esses filmes dividem.
+- no Refrain: [*Onde Vivem os Monstros*](/pt/collections/cinema/where-the-wild-things-are/), outro filme que leva a sério o país imaginário de uma criança e deixa que ele dê medo; [*Conta Comigo*](/pt/collections/cinema/stand-by-me/), outra amizade que transforma o menino que a conta; e [dores do crescimento](/pt/collections/cinema/growing-pains/), o caminho que esses filmes dividem.
 - no jardim: [por que histórias sobre a infância importam para adultos também?](/pt/garden/why-childhood-stories-matter-to-adults/) e [por que adaptações não precisam ser fiéis?](/pt/garden/why-adaptations-dont-need-to-be-faithful/)
 - mais longe: os livros de Nárnia, claro; e *The Great Gilly Hopkins*, de Paterson, que ela diz ter nascido dos primeiros meses como mãe de acolhimento.<sup><a href="#r6">6</a></sup>
 

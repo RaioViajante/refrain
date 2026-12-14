@@ -69,7 +69,7 @@ Ennio Morricone (1928–2020) escreveu mais de quatrocentas trilhas para cinema 
 
 Morricone e Sergio Leone tinham sido colegas de classe no primário, e se reencontraram em *Por um Punhado de Dólares*. Leone não gostou das primeiras coisas que Morricone mandou. o que ele gostou foi de “Un pugno di… west”, a releitura que Morricone fez de “Pastures of Plenty”, de Woody Guthrie, para o cantor folk Peter Tevis, e pediu o mesmo ritmo de galope, estalos de chicote e sinos.<sup><a href="#r2">2</a></sup> Morricone juntou guitarras elétricas, vozes em coro e o assobio de Alessandro Alessandroni,<sup><a href="#r2">2</a></sup> em parte porque o orçamento não dava para uma orquestra inteira.<sup><a href="#r1">1</a></sup>
 
-o filme pegou o enredo de *Yojimbo* (1961), de [Akira Kurosawa](/pt/collections/akira-kurosawa/),<sup><a href="#r3">3</a></sup> tão de perto que a Toho processou, e ganhou.<sup><a href="#r4">4</a></sup> então o mais italiano dos faroestes é, por baixo, um filme de samurai num deserto filmado na Espanha.<sup><a href="#r3">3</a></sup>
+o filme pegou o enredo de *Yojimbo: O Guarda-Costas* (1961), de [Akira Kurosawa](/pt/collections/akira-kurosawa/),<sup><a href="#r3">3</a></sup> tão de perto que a Toho processou, e ganhou.<sup><a href="#r4">4</a></sup> então o mais italiano dos faroestes é, por baixo, um filme de samurai num deserto filmado na Espanha.<sup><a href="#r3">3</a></sup>
 
 ### um instrumento para cada rosto
 

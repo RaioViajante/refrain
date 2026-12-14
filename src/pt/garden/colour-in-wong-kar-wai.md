@@ -37,9 +37,9 @@ o BFI faz o neon remontar ao mentor de Wong, Patrick Tam,<sup><a href="#r1">1</a
 
 ### noite e dia
 
-*Amores Expressos* (1994) e [*Anjos Caídos*](/pt/collections/cinema/fallen-angels/) (1995) são um par. *Anjos Caídos* começou como uma terceira história de *Amores Expressos*, cortada por ser sombria demais para um filme mais leve; Wong depois chamou os dois de “o lado claro e o lado escuro de Hong Kong”.<sup><a href="#r3">3</a></sup>
+*Amores Expressos* (1994) e [*Fallen Angels*](/pt/collections/cinema/fallen-angels/) (1995) são um par. *Fallen Angels* começou como uma terceira história de *Amores Expressos*, cortada por ser sombria demais para um filme mais leve; Wong depois chamou os dois de “o lado claro e o lado escuro de Hong Kong”.<sup><a href="#r3">3</a></sup>
 
-*Anjos Caídos* é o escuro: filmado sobretudo à noite, com lentes grande-angulares extremas coladas nos rostos, cores escuras contra o neon forte, inserts granulados em preto e branco e vários tipos de negativo.<sup><a href="#r3">3</a></sup> a grande-angular faz todo mundo parecer perto demais e muito longe ao mesmo tempo, que é mais ou menos o assunto do filme.
+*Fallen Angels* é o escuro: filmado sobretudo à noite, com lentes grande-angulares extremas coladas nos rostos, cores escuras contra o neon forte, inserts granulados em preto e branco e vários tipos de negativo.<sup><a href="#r3">3</a></sup> a grande-angular faz todo mundo parecer perto demais e muito longe ao mesmo tempo, que é mais ou menos o assunto do filme.
 
 ### uma cor que chega
 

@@ -87,7 +87,7 @@ o site do próprio King resume a novela como quatro meninos que encontram, entre
 
 - no Refrain: [dores do crescimento](/pt/collections/cinema/growing-pains/); [*Ponte para Terabítia*](/pt/collections/cinema/bridge-to-terabithia/), outra amizade que transforma o menino que a conta; e as notas do jardim [o que é uma história de amadurecimento?](/pt/garden/what-is-a-coming-of-age-story/) e [por que algumas histórias inventadas parecem lembranças?](/pt/garden/why-some-fiction-feels-like-memory/)
 - mais longe, os cinco companheiros que o BFI sugere: *The Sandlot*, *Now and Then* (muitas vezes chamado de *Conta Comigo* feminino), *Over the Edge*, *12 and Holding* e *Little Fugitive* (1953), apontado como uma das influências decisivas da [Nouvelle Vague](/pt/garden/the-french-new-wave/).<sup><a href="#r11">11</a></sup>
-- o Telegraph viu a influência dele em *Attack the Block* e *Super 8*;<sup><a href="#r7">7</a></sup> a Rolling Stone, em *Stranger Things*.<sup><a href="#r9">9</a></sup>
+- o Telegraph viu a influência dele em *Ataque ao Prédio* e *Super 8*;<sup><a href="#r7">7</a></sup> a Rolling Stone, em *Stranger Things*.<sup><a href="#r9">9</a></sup>
 - Reiner depois fundou, com sócios, uma produtora e a batizou de Castle Rock, por causa da cidade.<sup><a href="#r7">7</a></sup><sup><a href="#r4">4</a></sup>
 
 ### observações
