@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+column: 600
+---
+{#- A filmography: sections (features, shorts, television…) of works named
+    by their id in src/_data/cinema/works.js. A row's status is the work's:
+    seen or on the watchlist, from the owner's Letterboxd export, or "—". -#}
+{%- set L = t.code -%}
+{%- set seen = cinema.map.seenIn(sections) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.filmographyLine(sections | filmParts(lang), seen, planted | dateIn(lang), tended | dateIn(lang)) }}</p>
+<hr>
+{{ content | safe }}
+{%- for s in sections %}
+<h3>{{ t.filmSectionTitles[s.kind] }}</h3>
+<div class="table-wrap">
+<table class="t">
+<thead><tr><th scope="col" style="width: 10%">{{ t.filmColumns[0] }}</th><th scope="col" style="width: 36%">{{ t.filmColumns[1] }}</th><th scope="col" style="width: 20%">{{ t.filmColumns[2] }}</th><th scope="col" style="width: 34%">{{ t.filmColumns[3] }}</th></tr></thead>
+<tbody>
+{%- for e in s.works %}
+{%- set w = cinema.map.byId[e.id] %}
+{%- set st = cinema.map.statusOf(w) %}
+<tr><td class="quiet">{{ w.year }}</td><td class="title"><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) | keepTail | safe }}</a></td><td>{% if st == "seen" %}<b>{{ t.workStatus[st] }}</b>{% else %}{{ t.workStatus[st] }}{% endif %}</td><td class="quiet">{{ (e.line[L] | prose | safe) if e.line else "—" }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+<ol class="plain roomy albums-list">
+{%- for e in s.works %}
+{%- set w = cinema.map.byId[e.id] %}
+{%- set st = cinema.map.statusOf(w) %}
+<li><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) }}</a> <small>{{ w.year }}</small>{% if st or e.line %}<br><small>{% if st %}<b>{{ t.workStatus[st] }}</b>{% if e.line %} · {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line }}</small>{% endif %}</li>
+{%- endfor %}
+</ol>
+{%- endfor %}
+{%- if references %}
+<h3>{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- set around = cinema.map.aroundFilmography(sections) %}
+{%- if around.specials.length or around.collections.length %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for id in around.specials %}
+{%- set w = cinema.map.byId[id] %}
+<a href="{{ t.cinemaUrl }}{{ id }}/">[ {{ cinema.map.nameOf(w, L) }} ]</a>
+<small>{{ t.workKind(w) }}</small>
+{%- endfor %}
+{%- for slug in around.collections %}
+{%- set c = cinema.collections | where("slug", slug) | first %}
+<a href="{{ t.cinemaUrl }}{{ slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.filmCollection }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if elsewhere %}
+<h3>{{ t.elsewhere }}</h3>
+<p class="links"><a href="{{ elsewhere }}">[ {{ t.onLetterboxd(person) if "letterboxd.com" in elsewhere else t.onTmdb(person) }} ]</a></p>
+{%- endif %}
+{%- if connected %}
+<h3>{{ t.connected }}</h3>
+<div class="links">
+{%- for p in connected | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+{%- endif %}
+<p class="onward"><a href="{{ t.cinemaUrl }}">{{ t.back(t.cinema) }}</a></p>

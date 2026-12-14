@@ -1,0 +1,57 @@
+{%- set L = t.code -%}
+{%- set P = cinema.pages.index -%}
+{%- set n = cinema.map.counts -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.collectionsCount(n.collections) }} · {{ t.works(n.works) }} · {{ t.seenCount(n.seen) }} · {{ t.filmographies(n.filmographies) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+<h3>{{ P.headings.collections[L] }}</h3>
+<div class="links">
+{%- for c in cinema.collections %}
+<a href="{{ t.cinemaUrl }}{{ c.slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.works(c.works.length) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.specials[L] }}</h3>
+<div class="links">
+{%- for id in cinema.pages.specials %}
+{%- set w = cinema.map.byId[id] %}
+<a href="{{ t.cinemaUrl }}{{ id }}/">[ {{ cinema.map.nameOf(w, L) }} ]</a>
+<small>{{ w.year }} · {{ t.workKind(w) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.lists[L] }}</h3>
+<div class="links">
+<a href="{{ t.cinemaUrl }}worth-revisiting/">[ {{ cinema.pages.revisit.title[L] }} ]</a>
+<small>{{ t.works(cinema.map.revisit.length) }}</small>
+<a href="{{ t.cinemaUrl }}watchlist/">[ {{ cinema.pages.watchlist.title[L] }} ]</a>
+<small>{{ t.works(cinema.map.watchlist.length) }}</small>
+<a href="{{ t.cinemaUrl }}a-to-z/">[ {{ cinema.pages.aToZ.title[L] }} ]</a>
+<small>{{ t.works(n.works) }}</small>
+</div>
+<h3>{{ P.headings.filmographies[L] }}</h3>
+<p class="note">{{ P.filmographiesNote[L] }}</p>
+<div class="links">
+{%- for f in cinema.filmographies %}
+<a href="{{ ('/collections/' + f.slug + '/') | localUrl(lang) }}">[ {{ f.person }} ]</a>
+<small>{{ f.sections | filmParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+{%- if cinema.pages.connections.length %}
+<h3>{{ P.headings.connections[L] }}</h3>
+<div class="links">
+{%- for p in cinema.pages.connections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if cinema.pages.garden.length %}
+<h3>{{ P.headings.garden[L] }}</h3>
+<ul class="plain">
+{%- for p in cinema.pages.garden | pagesAt(collections.all, lang) %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+<p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.allCollections }}</a></p>

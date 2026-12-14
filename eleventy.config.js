@@ -76,6 +76,24 @@ export default function (eleventyConfig) {
     releaseCounts(sections).byKind.map(({ kind, n }) => i18n[lang].releases[kind](n)),
   );
 
+  // A filmography's works counted by section: ["12 features", "3 shorts"].
+  // Data text for the cinema pages: plain text is escaped, HTML written in
+  // the data (references) is kept, and *titles* become italics.
+  eleventyConfig.addFilter("prose", (text) => {
+    if (!text) return "";
+    const s = /<[a-z]/i.test(text) ? String(text) : String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    return s.replace(/(^|[\s(“‘—–/])\*([^*\s][^*]*?)\*(?=$|[\s.,;:!?)”’—–/])/g, "$1<em>$2</em>");
+  });
+  // A long title in a narrow column keeps its last two words together, so a
+  // link never ends with a word or two alone on a line.
+  eleventyConfig.addFilter("keepTail", (text) => {
+    const s = String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    return s.replace(/ (\S+)$/, "&nbsp;$1");
+  });
+  eleventyConfig.addFilter("filmParts", (sections, lang) =>
+    (sections || []).map((s) => i18n[lang].filmSections[s.kind](s.works.length)),
+  );
+
   // Pages that can be wandered to: every planted page in the garden and in
   // collections.
   eleventyConfig.addCollection("planted", (api) =>

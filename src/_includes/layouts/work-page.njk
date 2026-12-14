@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+column: 520
+trail: [collections, cinema]
+---
+{#- A page about one work, named by `work` (its id in src/_data/cinema/works.js).
+    The facts line, "around here" and "elsewhere" come from the data; the
+    rest is the page's own text. -#}
+{%- set L = t.code -%}
+{%- set w = cinema.map.byId[work] -%}
+{%- set st = cinema.map.statusOf(w) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.workKind(w) }} · {{ w.year }} · {{ t.directedBy(w.by | join(", ")) }}{% if st %} · {{ t.workStatus[st] }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
+<hr>
+<div class="prose">
+{{ content | safe }}
+</div>
+<hr style="margin-top: 22px">
+{%- if references %}
+<h3>{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- set inColl = cinema.map.collectionsOf[w.id] or [] %}
+{%- set inFilm = cinema.map.filmographiesOf[w.id] or [] %}
+{%- if inColl.length or inFilm.length %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for slug in inColl %}
+{%- set c = cinema.collections | where("slug", slug) | first %}
+<a href="{{ t.cinemaUrl }}{{ slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.filmCollection }}</small>
+{%- endfor %}
+{%- for slug in inFilm %}
+{%- set f = cinema.filmographies | where("slug", slug) | first %}
+<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">[ {{ f.person }} ]</a>
+<small>{{ t.filmographyMark }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if w.lbx or w.tmdb %}
+<h3>{{ t.elsewhere }}</h3>
+<p class="links">{% if w.lbx %}<a href="https://letterboxd.com/film/{{ w.lbx }}/">[ {{ t.onLetterboxd(cinema.map.nameOf(w, L)) }} ]</a>{% else %}<a href="https://www.themoviedb.org/{{ w.tmdb }}">[ {{ t.onTmdb(cinema.map.nameOf(w, L)) }} ]</a>{% endif %}</p>
+{%- endif %}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- if linksOut.length or linksIn.length %}
+<h3>{{ t.connected }}</h3>
+{%- if linksOut.length %}
+<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
+<ul class="plain">
+{%- for p in linksOut %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if linksIn.length %}
+<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
+<ul class="plain">
+{%- for p in linksIn %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endif %}
+<p class="onward"><a href="{{ t.cinemaUrl }}">{{ t.back(t.cinema) }}</a></p>

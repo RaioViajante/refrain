@@ -70,7 +70,41 @@ export default {
     scopeLabel: "what counts here:",
     aroundHere: "around here",
     releaseColumn: { albums: "album", studio: "album", live: "album", ep: "EP", collab: "album", other: "release" },
-    kinds: { collection: "collection", list: "list", discography: "discography", connection: "connection" },
+    kinds: { collection: "collection", list: "list", discography: "discography", connection: "connection", filmCollection: "film collection", filmography: "filmography", film: "film page" },
+    cinema: "cinema",
+    cinemaUrl: "/collections/cinema/",
+    filmCollection: "a film collection",
+    works: (n) => `${n} ${n === 1 ? "work" : "works"}`,
+    seenCount: (n) => `${n} seen`,
+    onWatchlistCount: (n) => `${n} on the watchlist`,
+    filmographies: (n) => `${n} ${n === 1 ? "filmography" : "filmographies"}`,
+    filmographyMark: "filmography",
+    filmographyLine: (parts, seen, started, tended) =>
+      ["filmography", ...parts, ...(seen ? [`${seen} seen`] : []), `started ${started}`, `last tended ${tended}`].join(" · "),
+    filmSections: {
+      features: (n) => `${n} ${n === 1 ? "feature" : "features"}`,
+      shorts: (n) => `${n} ${n === 1 ? "short" : "shorts"}`,
+      series: (n) => `${n} ${n === 1 ? "series" : "series"}`,
+      documentaries: (n) => `${n} ${n === 1 ? "documentary" : "documentaries"}`,
+      writer: (n) => `${n} as writer`,
+      producer: (n) => `${n} as producer`,
+      other: (n) => `${n} other ${n === 1 ? "work" : "works"}`,
+    },
+    filmSectionTitles: { features: "feature films", shorts: "short films", series: "television", documentaries: "documentaries", writer: "as writer", producer: "as producer", other: "other work" },
+    filmColumns: ["year", "title", "status", "a line"],
+    workStatus: { seen: "seen", watchlist: "on the watchlist", "": "—" },
+    workKind: (w) => {
+      const anim = w.animation === "anime" ? "anime " : w.animation ? "animated " : "";
+      if (w.documentary && w.format === "film") return `${anim}documentary`;
+      if (w.documentary && w.format === "short") return `${anim}short documentary`;
+      return anim + ({ film: "film", short: "short film", series: "series", miniseries: "miniseries" }[w.format] || w.format);
+    },
+    directedBy: (names) => `by ${names}`,
+    onLetterboxd: (name) => `${name} on Letterboxd`,
+    onTmdb: (name) => `${name} on TMDB`,
+    suggested: "a suggestion",
+    alsoIn: "also in",
+
 
     creature: "A small creature",
     snail: "A small snail",
@@ -148,7 +182,43 @@ export default {
     scopeLabel: "o que entra aqui:",
     aroundHere: "por aqui",
     releaseColumn: { albums: "álbum", studio: "álbum", live: "álbum", ep: "EP", collab: "álbum", other: "lançamento" },
-    kinds: { collection: "coleção", list: "lista", discography: "discografia", connection: "conexão" },
+    kinds: { collection: "coleção", list: "lista", discography: "discografia", connection: "conexão", filmCollection: "coleção de cinema", filmography: "filmografia", film: "página de filme" },
+    cinema: "cinema",
+    cinemaUrl: "/pt/collections/cinema/",
+    filmCollection: "uma coleção de cinema",
+    works: (n) => `${n} ${n === 1 ? "obra" : "obras"}`,
+    seenCount: (n) => `${n} ${n === 1 ? "vista" : "vistas"}`,
+    onWatchlistCount: (n) => `${n} na watchlist`,
+    filmographies: (n) => `${n} ${n === 1 ? "filmografia" : "filmografias"}`,
+    filmographyMark: "filmografia",
+    filmographyLine: (parts, seen, started, tended) =>
+      ["filmografia", ...parts, ...(seen ? [`${seen} ${seen === 1 ? "vista" : "vistas"}`] : []), `começada em ${started}`, `cuidada em ${tended}`].join(" · "),
+    filmSections: {
+      features: (n) => `${n} ${n === 1 ? "longa" : "longas"}`,
+      shorts: (n) => `${n} ${n === 1 ? "curta" : "curtas"}`,
+      series: (n) => `${n} ${n === 1 ? "série" : "séries"}`,
+      documentaries: (n) => `${n} ${n === 1 ? "documentário" : "documentários"}`,
+      writer: (n) => `${n} como roteirista`,
+      producer: (n) => `${n} como produtor`,
+      other: (n) => `${n} ${n === 1 ? "outro trabalho" : "outros trabalhos"}`,
+    },
+    filmSectionTitles: { features: "longas-metragens", shorts: "curtas-metragens", series: "televisão", documentaries: "documentários", writer: "como roteirista", producer: "como produtor", other: "outros trabalhos" },
+    filmColumns: ["ano", "título", "situação", "uma linha"],
+    workStatus: { seen: "visto", watchlist: "na watchlist", "": "—" },
+    workKind: (w) => {
+      const base = w.documentary
+        ? { film: "documentário", short: "curta documental" }[w.format]
+        : { film: "filme", short: "curta", series: "série", miniseries: "minissérie" }[w.format];
+      if (w.animation === "anime") return w.format === "film" || w.format === "short" ? `${base} de anime` : `${base} de anime`;
+      if (w.animation) return { filme: "filme de animação", curta: "curta de animação", série: "série animada", minissérie: "minissérie animada", documentário: "documentário animado", "curta documental": "curta documental animado" }[base] || base;
+      return base || w.format;
+    },
+    directedBy: (names) => `de ${names}`,
+    onLetterboxd: (name) => `${name} no Letterboxd`,
+    onTmdb: (name) => `${name} no TMDB`,
+    suggested: "uma sugestão",
+    alsoIn: "também em",
+
 
     creature: "Um pequeno bicho",
     snail: "Um pequeno caracol",
