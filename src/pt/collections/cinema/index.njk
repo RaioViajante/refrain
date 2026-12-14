@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/cinema/`,
+  column: 600,
+  trail: ["collections"],
+  creature: "moth",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  recentOrder: 1,
+  eleventyComputed: {
+    title: (data) => data?.cinema?.pages?.index?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.filmCollection,
+    mark: (data) => data?.t?.collectionsCount?.(data?.cinema?.map?.counts?.collections),
+    linksTo: (data) => [...data?.cinema?.pages?.connections, ...data?.cinema?.pages?.garden],
+  },
+}
+---
+{#- The cinema page. The same file lives in src/pt/. -#}
+{% include "cinema/index.njk" %}

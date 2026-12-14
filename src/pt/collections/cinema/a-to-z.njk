@@ -1,0 +1,22 @@
+---js
+{
+  pagination: { data: "eras", size: 1, alias: "part" },
+  eras: [0, 1, 2, 3],
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/cinema/a-to-z/${data?.cinema?.map?.parts?.en?.[data?.part]?.url ?? ""}`,
+  column: 520,
+  trail: ["collections", "cinema"],
+  creature: "earthworm",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  alphabet: "abcdefghijklmnopqrstuvwxyz",
+  eleventyComputed: {
+    // the first page is the one the other pages name; the others say their era
+    title: (data) => `${data?.cinema?.pages?.aToZ?.title?.[data?.t?.code]}${data?.part ? `: ${data?.cinema?.map?.parts?.[data?.t?.code]?.[data?.part]?.label}` : ""}`,
+    here: (data) => data?.cinema?.pages?.aToZ?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.works?.(data?.cinema?.map?.counts?.works),
+  },
+}
+---
+{#- Every work in the cinema pages, a to z, in four pages by era. The same file lives in src/pt/. -#}
+{% include "cinema/a-to-z.njk" %}

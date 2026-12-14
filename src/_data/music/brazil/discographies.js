@@ -1162,7 +1162,7 @@ export default [
       "/garden/metaphor-in-protest-songs/",
       "/collections/caetano-veloso/",
       "/collections/milton-nascimento/"
-    ],
+    , "/collections/cinema/connections/brazilian-music-in-brazilian-cinema/"],
     src: [
       "https://pt.wikipedia.org/wiki/Chico_Buarque",
       "https://en.wikipedia.org/wiki/Chico_Buarque",
@@ -1510,7 +1510,7 @@ export default [
       "/collections/gilberto-gil/",
       "/collections/os-mutantes/",
       "/collections/chico-buarque/"
-    ],
+    , "/collections/cinema/connections/tropicalia-cinema-novo-and-the-counterculture/"],
     src: [
       "https://pt.wikipedia.org/wiki/Caetano_Veloso",
       "https://en.wikipedia.org/wiki/Caetano_Veloso",
@@ -1858,7 +1858,7 @@ export default [
       "/collections/nando-reis/",
       "/collections/the-beatles/",
       "/collections/pink-floyd/"
-    ],
+    , "/collections/cinema/connections/tropicalia-cinema-novo-and-the-counterculture/"],
     src: [
       "https://pt.wikipedia.org/wiki/Gilberto_Gil",
       "https://pt.wikipedia.org/wiki/Discografia_de_Gilberto_Gil",

@@ -14,7 +14,7 @@ const international = [
       en: "a good drawer to open with a guitar nearby. a lot of these songs are kind enough to be learnable.",
       pt: "uma boa gaveta para abrir com um violão por perto. muitas dessas músicas são gentis o bastante para dar para aprender.",
     },
-    see: ["/collections/music/connections/folk-and-indie-rock/", "/garden/acoustic-and-classical-guitar/"],
+    see: ["/collections/music/connections/folk-and-indie-rock/", "/garden/acoustic-and-classical-guitar/", "/collections/cinema/connections/nick-drake-on-screen/"],
     artists: [
       { name: "Bon Iver", line: { en: "started as one person, a cabin in Wisconsin and a winter. the cabin gets told a lot; the falsetto is what stuck.", pt: "começou como uma pessoa, uma cabana em Wisconsin e um inverno. a cabana é sempre contada; o que ficou foi o falsete." } },
       { name: "Nick Drake", line: { en: "three albums, barely noticed while he was alive. found by a lot more people decades later.", pt: "três discos, quase ignorados enquanto ele estava vivo. encontrados por muito mais gente décadas depois." } },
@@ -64,7 +64,7 @@ const international = [
       en: "Car Seat Headrest and Alex G both put whole albums online, made alone, years before anyone was paying attention.",
       pt: "Car Seat Headrest e Alex G puseram discos inteiros na internet, feitos sozinhos, anos antes de alguém prestar atenção.",
     },
-    see: ["/garden/the-appeal-of-lo-fi-recordings/", "/collections/music/connections/the-sides-of-alternative-rock/"],
+    see: ["/garden/the-appeal-of-lo-fi-recordings/", "/collections/music/connections/the-sides-of-alternative-rock/", "/collections/cinema/connections/elliott-smith-and-good-will-hunting/", "/collections/cinema/connections/radiohead-and-contemporary-cinema/"],
     artists: [
       { name: "Car Seat Headrest", line: { en: "Will Toledo uploaded around a dozen releases to Bandcamp before Matador signed him in 2015.", pt: "Will Toledo subiu uns doze lançamentos no Bandcamp antes de assinar com a Matador, em 2015." } },
       { name: "Alex G", line: { en: "Alex Giannascoli, from Philadelphia. home recordings first; later, guitar on Frank Ocean’s Endless and Blonde.", pt: "Alex Giannascoli, da Filadélfia. primeiro gravações caseiras; depois, guitarra em Endless e Blonde, do Frank Ocean." } },
@@ -108,7 +108,7 @@ const international = [
       en: "no particular order. the Beatles are here because it would be strange if they weren’t.",
       pt: "sem ordem especial. os Beatles estão aqui porque seria estranho se não estivessem.",
     },
-    see: ["/garden/why-some-albums-are-better-heard-in-order/"],
+    see: ["/garden/why-some-albums-are-better-heard-in-order/", "/collections/cinema/connections/ryuichi-sakamoto-and-the-film-score/", "/collections/cinema/connections/music-documentaries/"],
     artists: [
       { name: "The Beatles", line: { en: "about eight years of records, and most bands are still catching up.", pt: "uns oito anos de discos, e a maioria das bandas ainda está tentando alcançar." } },
       { name: "Pink Floyd", line: { en: "two bands in one: the Syd Barrett version and everything after. both deserve the time.", pt: "duas bandas em uma: a versão de Syd Barrett e tudo o que veio depois. as duas merecem o tempo." } },
@@ -155,7 +155,7 @@ const international = [
       en: "the oldest record in here is from 1970, from Birmingham, England, where a lot of this started.",
       pt: "o disco mais velho daqui é de 1970, de Birmingham, na Inglaterra, onde muito disso começou.",
     },
-    see: ["/collections/music/connections/from-black-sabbath-to-modern-metal/", "/garden/what-makes-a-power-chord-work/"],
+    see: ["/collections/music/connections/from-black-sabbath-to-modern-metal/", "/garden/what-makes-a-power-chord-work/", "/collections/cinema/connections/ennio-morricone-and-the-western/"],
     artists: [
       { name: "Black Sabbath", line: { en: "Tony Iommi lost two fingertips in a sheet-metal factory, played on with homemade thimbles and lighter strings, and a genre followed the sound.", pt: "Tony Iommi perdeu a ponta de dois dedos numa fábrica de chapas de metal, continuou tocando com dedeiras caseiras e cordas mais leves, e um gênero inteiro seguiu aquele som." } },
       { name: "Judas Priest", line: { en: "two lead guitars, Rob Halford’s range and the leather look, which the rest of metal then adopted wholesale.", pt: "duas guitarras solo, o alcance de Rob Halford e o visual de couro, que o resto do metal adotou por atacado." } },

@@ -166,7 +166,7 @@ for (const file of pages) {
     // page and every page with the garden page's layout), and only when there
     // is somewhere to go.
     const plain = url.replace(/^\/pt/, "");
-    const allowed = ["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/music\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0;
+    const allowed = ["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0;
     assert.ok(randoms.length <= allowed, `${url}: random links found`);
     for (const href of randoms) {
       assert.notEqual(href, url);
@@ -387,4 +387,159 @@ test("the music page splits its collections, lists and discographies by area, wi
   assert.equal(map.countsIn.intl.collections + map.countsIn.br.collections, music.collections.length);
   assert.equal(map.countsIn.intl.records + map.countsIn.br.records, music.records.length);
   assert.equal(map.countsIn.intl.songs + map.countsIn.br.songs, music.songs.length);
+});
+
+// ---- cinema: every count, list and mark comes from src/_data/cinema/
+
+const cinema = {
+  works: (await import("../src/_data/cinema/works.js")).default,
+  collections: (await import("../src/_data/cinema/collections.js")).default,
+  filmographies: (await import("../src/_data/cinema/filmographies.js")).default,
+  pages: (await import("../src/_data/cinema/pages.js")).default,
+  map: (await import("../src/_data/cinema/map.js")).default,
+};
+const cinemaPages = pages.map(urlOf).filter((u) => /^(\/pt)?\/collections\/(cinema\/|[^/]+\/$)/.test(u) && !/\/collections\/(music\/|hiroshi)/.test(u))
+  .filter((u) => u.includes("/cinema/") || cinema.filmographies.some((f) => u.endsWith(`/collections/${f.slug}/`)));
+
+test("the cinema data holds together: one entry per work, every reference resolves", () => {
+  const ids = cinema.works.map((w) => w.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate work ids");
+  assert.equal(new Set(cinema.works.map((w) => w.wd)).size, ids.length, "two entries for one Wikidata item");
+  for (const w of cinema.works) {
+    assert.match(w.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, w.id);
+    assert.ok(["film", "short", "series", "miniseries"].includes(w.format), w.id);
+    assert.ok(Number.isInteger(w.year) && w.year >= 1888 && w.year <= 2026, `${w.id}: ${w.year}`);
+    assert.ok(w.by?.length, `${w.id}: by`);
+    assert.ok(w.lbx || /^(tv|movie)\/\d+$/.test(w.tmdb), `${w.id}: no Letterboxd or TMDB id`);
+    assert.ok(!(w.seen && w.watchlist), `${w.id}: seen and on the watchlist`);
+    assert.equal(w.rating, undefined, `${w.id}: a rating must never be stored`);
+    if (w.note) assert.ok(w.note.en && w.note.pt, `${w.id}: note in both languages`);
+    // credits: "by" is the director unless the work says its people created it; a co-director apart
+    assert.ok(w.credit === undefined || w.credit === "created", `${w.id}: credit ${w.credit}`);
+    if (w.co) assert.ok(w.co.length && w.co.every((n) => !w.by.includes(n)), `${w.id}: co-director also in by`);
+    // dates: made, first shown and in cinemas, in that order; the year is the first showing, or the making when no showing is known
+    const ds = [w.made, w.shown, w.released].filter((y) => y !== undefined);
+    assert.deepEqual(ds, [...ds].sort((a, b) => a - b), `${w.id}: dates out of order`);
+    if (w.shown) assert.equal(w.year, w.shown, `${w.id}: the year is the first showing`);
+    else if (w.made) assert.equal(w.year, w.made, `${w.id}: the year is the making`);
+    if (w.released) assert.ok(w.released > w.year, `${w.id}: a release in the same year needs no date`);
+  }
+  for (const c of cinema.collections) for (const e of c.works) assert.ok(cinema.map.byId[e.id], `${c.slug}: ${e.id}`);
+  for (const f of cinema.filmographies) for (const s of f.sections) for (const e of s.works) assert.ok(cinema.map.byId[e.id], `${f.slug}: ${e.id}`);
+  for (const id of cinema.pages.specials) assert.ok(cinema.map.byId[id], id);
+});
+
+test("credits and dates read the same in collections, filmographies and film pages", () => {
+  const byId = cinema.map.byId;
+  // created, not directed; a co-director named as one; production apart from release
+  assert.match(page("/collections/cinema/stories-in-episodes/"), /Over the Garden Wall(?: |&nbsp;)\]<\/a> <small>2014 · created by Patrick McHale/);
+  assert.match(page("/pt/collections/cinema/stories-in-episodes/"), /O Segredo Além do Jardim(?: |&nbsp;)\]<\/a> <small>2014 · criação de Patrick McHale/);
+  assert.match(page("/collections/cinema/over-the-garden-wall/"), /miniseries · 2014 · created by Patrick McHale/);
+  assert.match(page("/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · by Satoshi Kon, co-directed by Shōgo Furuya/);
+  assert.match(page("/pt/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · de Satoshi Kon, codireção de Shōgo Furuya/);
+  assert.match(page("/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>premiered 1985, in cinemas 1986 · by Suzana Amaral/);
+  assert.match(page("/pt/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>estreou em 1985, nos cinemas em 1986 · de Suzana Amaral/);
+  assert.match(page("/collections/eduardo-coutinho/"), /made 2000, in cinemas 2001\./);
+  assert.match(page("/pt/collections/eduardo-coutinho/"), /feito em 2000, nos cinemas em 2001\./);
+  assert.equal(byId["babilonia-2000"].year, 2000);
+  assert.deepEqual(byId["tokyo-godfathers"].by, ["Satoshi Kon"]);
+});
+
+test("every cinema page is built in both languages, at addresses apart from the music pages", () => {
+  const urls = new Set(pages.map(urlOf));
+  const expected = ["/collections/cinema/", ...cinema.map.parts.en.map((p) => `/collections/cinema/a-to-z/${p.url}`), "/collections/cinema/worth-revisiting/", "/collections/cinema/watchlist/",
+    ...cinema.collections.map((c) => `/collections/cinema/${c.slug}/`),
+    ...cinema.pages.specials.map((id) => `/collections/cinema/${id}/`),
+    ...cinema.filmographies.map((f) => `/collections/${f.slug}/`),
+    ...cinema.pages.connections, ...cinema.pages.garden];
+  for (const u of expected) {
+    assert.ok(urls.has(u), u);
+    assert.ok(urls.has(`/pt${u}`), `/pt${u}`);
+  }
+  const musicSlugs = new Set(music.discographies.map((d) => d.slug));
+  for (const f of cinema.filmographies) assert.ok(!musicSlugs.has(f.slug), `${f.slug} is also a discography`);
+  // a cinema collection with a music collection's name keeps its own trail
+  for (const c of cinema.collections.filter((c) => music.collections.some((m) => m.slug === c.slug))) {
+    assert.match(page(`/collections/cinema/${c.slug}/`), /<a href="\/collections\/cinema\/">cinema<\/a> \//, c.slug);
+    assert.match(page(`/pt/collections/cinema/${c.slug}/`), /<a href="\/pt\/collections\/cinema\/">cinema<\/a> \//, c.slug);
+  }
+});
+
+test("the cinema pages count what is really there", () => {
+  const n = cinema.map.counts;
+  assert.equal(n.works, cinema.works.length);
+  assert.equal(n.seen, cinema.works.filter((w) => w.seen).length);
+  const meta = (url) => textOf(page(url).match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
+  assert.equal(meta("/collections/cinema/"), `${cinema.collections.length} collections · ${cinema.works.length} works · ${n.seen} seen · ${cinema.filmographies.length} filmographies`);
+  for (const c of cinema.collections) {
+    // every entry is on the page, grouped or not
+    for (const prefix of ["", "/pt"]) assert.equal([...page(`${prefix}/collections/cinema/${c.slug}/`).matchAll(/<li><a href=/g)].length, c.works.length, `${prefix} ${c.slug}: entries shown`);
+    assert.match(meta(`/collections/cinema/${c.slug}/`), new RegExp(`^a film collection · ${c.works.length} works? · planted`), c.slug);
+    assert.match(meta(`/pt/collections/cinema/${c.slug}/`), new RegExp(`^uma coleção de cinema · ${c.works.length} obras? · plantada`), c.slug);
+  }
+  for (const f of cinema.filmographies) {
+    const html = page(`/collections/${f.slug}/`);
+    const rows = [...html.matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    assert.equal(rows, f.sections.reduce((k, s) => k + s.works.length, 0), f.slug);
+    const seen = f.sections.flatMap((s) => s.works).filter((e) => cinema.map.byId[e.id].seen).length;
+    if (seen) assert.match(meta(`/collections/${f.slug}/`), new RegExp(` ${seen} seen · `), f.slug);
+    else assert.doesNotMatch(meta(`/collections/${f.slug}/`), / seen /, f.slug);
+  }
+  // the a-to-z names every work once, in each language, across its pages
+  for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
+    const html = cinema.map.parts[code].map((p) => page(`${prefix}/collections/cinema/a-to-z/${p.url}`)).join("");
+    assert.equal([...html.matchAll(/<li><a href=/g)].length, cinema.works.length, `${prefix} a-to-z`);
+    for (const w of cinema.works) assert.ok(html.includes(`>${esc(cinema.map.nameOf(w, code)).replace(/"/g, "&quot;")}</a>`), `${prefix} ${w.id}`);
+  }
+});
+
+test("a work is marked seen only where the export says so, and no rating ever shows", () => {
+  for (const url of cinemaPages) {
+    const html = page(url);
+    const text = textOf(html);
+    assert.doesNotMatch(text, /★|☆|\b\d(\.5)?\s*\/\s*5\b|\b(rated|rating|avaliação|nota) \d(\.5)?\s*(stars?|estrelas?|\/)/i, url);
+    assert.doesNotMatch(html, /boxd\.it|letterboxd\.com\/(?!film\/|director\/)/i, `${url}: a Letterboxd link to anything but a film or a director (a profile, a diary, a list)`);
+  }
+  for (const c of cinema.collections) {
+    const html = page(`/collections/cinema/${c.slug}/`);
+    const marks = [...html.matchAll(/<b>seen<\/b>/g)].length;
+    assert.equal(marks, c.works.filter((e) => cinema.map.byId[e.id].seen).length, c.slug);
+    const wl = [...html.matchAll(/<b>on the watchlist<\/b>/g)].length;
+    assert.equal(wl, c.works.filter((e) => cinema.map.byId[e.id].watchlist).length, c.slug);
+  }
+});
+
+test("the owner's cinema lines appear word for word", () => {
+  const OWNER = {
+    "bridge-to-terabithia": "a children's film that understands childhood better than most films made for adults.",
+    "dead-poets-society": "there are worse things a film could do than make someone curious about poetry.",
+    "stand-by-me": "nothing particularly extraordinary happens, until you realize how extraordinary it all was.",
+    "the-perks-of-being-a-wallflower": "a film about belonging without quite knowing where you belong.",
+    "where-the-wild-things-are": "childhood isn't always gentle. i'm glad this film understands that.",
+    "over-the-garden-wall": "ten episodes, an entire autumn.",
+    "donnie-darko": "understanding everything would probably make it less interesting.",
+    "fallen-angels": "loneliness has rarely looked this good.",
+    "all-about-lily-chou-chou": "the internet, adolescence and music, tangled together before any of us quite understood what that meant.",
+    whiplash: "an excellent film about a rather terrible idea of excellence.",
+    "perfect-blue": "increasingly uncomfortable to watch in an age where everyone has an online identity.",
+    "there-will-be-blood": "an impressive amount of human unpleasantness in one very good film.",
+    ratatouille: "a surprisingly convincing argument for making things simply because you love making them.",
+    "jurassic-park": "dinosaurs. sometimes that's a perfectly sufficient reason.",
+    "deus-e-o-diabo-na-terra-do-sol": "a film that makes the landscape feel as important as the people inhabiting it.",
+    "neon-genesis-evangelion": "came for the giant robots. there were a few other things involved, apparently.",
+  };
+  for (const [id, line] of Object.entries(OWNER)) {
+    const w = cinema.map.byId[id];
+    assert.ok(w, id);
+    assert.equal(w.note?.en, line, id);
+    assert.ok(w.owner, `${id}: marked as the owner's`);
+    const where = cinema.map.collectionsOf[id] || [];
+    assert.ok(where.length, `${id}: in a collection`);
+    assert.ok(where.some((slug) => page(`/collections/cinema/${slug}/`).includes(esc(line))), `${id}: shown in a collection`);
+    // a film page's margin note is Markdown, which leaves apostrophes as they are
+    if (cinema.pages.specials.includes(id)) {
+      const html = page(`/collections/cinema/${id}/`);
+      assert.ok([esc(line), line].some((l) => html.includes(`<p class="note">${l}</p>`)), `${id}: its page's margin note`);
+    }
+  }
 });

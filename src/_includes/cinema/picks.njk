@@ -1,0 +1,16 @@
+{#- A short list of works with a line each: `pageKey` is "revisit" or
+    "watchlist", in cinema.pages and cinema.map. -#}
+{%- set L = t.code -%}
+{%- set P = cinema.pages[pageKey] -%}
+{%- set items = cinema.map[pageKey] -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.works(items.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+<ul class="plain roomy">
+{%- for e in items %}
+{% include "cinema/work.njk" %}
+{%- endfor %}
+</ul>
+<p class="onward"><a href="{{ t.cinemaUrl }}">{{ t.back(t.cinema) }}</a></p>

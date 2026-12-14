@@ -1,0 +1,32 @@
+---js
+{
+  layout: "layouts/filmography.njk",
+  pagination: { data: "cinema.filmographies", size: 1, alias: "f", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/${data?.f?.slug}/`,
+  trail: ["collections", "cinema"],
+  eleventyComputed: {
+    title: (data) => `${data?.f?.person}, ${data?.t?.code === "en" ? "a filmography" : "uma filmografia"}`,
+    here: (data) => data?.f?.person,
+    person: (data) => data?.f?.person,
+    creature: (data) => data?.f?.creature,
+    planted: (data) => data?.f?.started,
+    tended: (data) => data?.f?.tended,
+    sections: (data) => data?.f?.sections,
+    connected: (data) => data?.f?.connected,
+    elsewhere: (data) => data?.f?.elsewhere,
+    ivySeed: (data) => data?.f?.ivySeed,
+    references: (data) => data?.f?.references,
+    linksTo: (data) => data?.f?.connected,
+    kind: (data) => data?.t?.kinds?.filmography,
+    mark: (data) => data?.t?.filmographyMark,
+  },
+}
+---
+{#- One page per filmography in src/_data/cinema/filmographies.js. The same file lives in src/pt/: the language comes from the folder. -#}
+{%- set L = t.code -%}
+<p class="note">{{ f.note[L] | prose | safe }}</p>
+<p>{{ f.intro[L] | prose | safe }}</p>
+{%- for m in f.more %}
+<p>{{ m[L] | prose | safe }}</p>
+{%- endfor %}
+<p class="fine">{{ t.scopeLabel }} {{ f.scope[L] | prose | safe }}</p>

@@ -418,7 +418,7 @@ export default [
       "/garden/the-electric-guitar-in-tropicalia/",
       "/garden/tom-zes-experiments/",
       "/collections/caetano-veloso/"
-    ],
+    , "/collections/cinema/connections/tropicalia-cinema-novo-and-the-counterculture/"],
     groups: [
       {
         key: "core",
@@ -3290,7 +3290,7 @@ export default [
       "/garden/regional-music-and-identity/",
       "/collections/music/connections/rap-samba-soul-and-brazilian-identity/",
       "/collections/music/connections/manguebeat-and-its-influences/"
-    ],
+    , "/collections/cinema/connections/brazilian-music-in-brazilian-cinema/"],
     groups: [
       {
         key: "samba",
@@ -3565,7 +3565,7 @@ export default [
       "/collections/music/connections/music-under-the-military-dictatorship/",
       "/garden/censorship-under-the-dictatorship/",
       "/garden/metaphor-in-protest-songs/"
-    ],
+    , "/collections/cinema/connections/sergio-ricardo-and-glauber-rocha/"],
     groups: [
       {
         key: "during",

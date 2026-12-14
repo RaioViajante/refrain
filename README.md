@@ -33,6 +33,8 @@ src/                     the pages
   _data/i18n.js          the layouts' words, in both languages
   _data/music/           the music area's data: collections, records, songs, discographies
   _includes/music/       the music pages' markup
+  _data/cinema/          the cinema area's data: works, collections, filmographies, page texts
+  _includes/cinema/      the cinema pages' markup
   assets/style.css       the one stylesheet
 lib/ivy.js               grows the ivy, from a seed per page
 lib/garden.js            the lists derived from the pages: garden, archive, recently tended, linked from
@@ -72,6 +74,10 @@ The music area (`/collections/music/` and the discographies at `/collections/<ar
 
 It has two areas, international and Brazilian. The Brazilian entries live in `src/_data/music/brazil/` and are joined to the others; each collection there has `area: "br"`, and `map.js` splits the music page, the records and the songs by area (the Brazilian records and songs have their own pages, `/collections/music/brazilian-records/` and `/collections/music/brazilian-songs/`). A record or song may carry a `credit` (a shared billing) and a `url` (Bandcamp or an official page, when MusicBrainz doesn't list it); an artist's entry in `artists.js` may be such a URL instead of an id. A discography may also carry `more` paragraphs, `references` and `collab` releases.
 
+
+## The cinema area
+
+The cinema area (`/collections/cinema/`, its collections at `/collections/cinema/<slug>/`, sixteen film pages beside them, connection pages at `/collections/cinema/connections/`, and the filmographies at `/collections/<person>/`) is generated from `src/_data/cinema/`. `works.js` holds every work once (Wikidata item, Letterboxd or TMDB id, English and Brazilian titles, its line as `{ en, pt }`); `collections.js` and `filmographies.js` name works by id; `pages.js` holds the page texts and the lists; `map.js` derives the counts, the a-to-z (four pages by era, so that each stays small and both languages list the same works) and every cross-link. A work's “seen” and “on the watchlist” marks are set from the owner's Letterboxd export when the data is assembled, and nothing else from that export is kept. Filmographies keep directing, writing and producing in separate sections, and each says in its scope what it counts. A work's `by` names its directors, unless `credit: "created"` says they created it (a series, mostly); `co` names co-directors apart. `year` is the first public showing when one is documented, otherwise the year it was made; where making, first showing and release in cinemas fall in different years, `made`, `shown` and `released` say so, and the pages show them.
 ## The earlier applications
 
 Two earlier Refrain applications are archived, read-only, in [`archive/`](archive/): the mixtape archive (v4) and the music diary (v3), each with its own `ARCHIVE.md`, final tag and branch. Their hosting and databases were deleted on 2026-12-10, and so, afterwards and on the owner's instruction, were the database backups: their content no longer exists. Only their code remains.
