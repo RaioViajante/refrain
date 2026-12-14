@@ -18,6 +18,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Glauber_Rocha">[ Glauber Rocha ]</a>, Wikipedia
   - id: r5
     text: <a href="https://en.wikipedia.org/wiki/Helena_Solberg">[ Helena Solberg ]</a>, Wikipedia
+  - id: r6
+    text: '<a href="https://www.bcc.org.br/assuntos/terra-em-transe">[ Terra em transe ]</a>, Banco de Conteúdos Culturais (press clippings from 1967)'
+  - id: r7
+    text: '<a href="https://periodicos.ufms.br/index.php/RevTH/article/view/19456">[ A censura em transe: “Deus e o Diabo na Terra do Sol” e “Terra em Transe” nos pareceres de censura do SCDP ]</a>, Ítalo Nelli Borges, Trilhas da História, UFMS, 2023'
+  - id: r8
+    text: '<a href="https://www.gov.br/memoriasreveladas/pt-br/assuntos/noticias/censurado-no-brasil-ha-56-anos-201cterra-em-transe201d-em-cartaz-na-mubi-segue-atual">[ Censurado no Brasil há 56 anos, “Terra em Transe”, em cartaz na MUBI, segue atual ]</a>, Memórias Reveladas, Arquivo Nacional, 2023'
 linksTo:
   - /collections/glauber-rocha/
   - /collections/cinema/deus-e-o-diabo-na-terra-do-sol/
@@ -60,6 +66,8 @@ Johnson e Stam o dividem em três.<sup><a href="#r2">2</a></sup> <sup><a href="#
 [Glauber Rocha](/pt/collections/glauber-rocha/), que disse certa vez “eu sou o Cinema Novo”,<sup><a href="#r4">4</a></sup> Nelson Pereira dos Santos, Joaquim Pedro de Andrade, Carlos (Cacá) Diegues, Leon Hirszman, Ruy Guerra, Paulo César Saraceni e Arnaldo Jabor.<sup><a href="#r3">3</a></sup>
 
 os filmes viajaram. *Deus e o Diabo na Terra do Sol* concorreu à Palma de Ouro; *Terra em Transe* ganhou o prêmio da crítica em Cannes em 1967; e Glauber ganhou o prêmio de direção em Cannes em 1969 por *O Dragão da Maldade contra o Santo Guerreiro*.<sup><a href="#r4">4</a></sup>
+
+em casa foi diferente. *Terra em Transe* foi proibido pela censura federal em 1967, um ano antes do AI-5,<sup><a href="#r8">8</a></sup> e só foi liberado com a condição de que um padre do filme ganhasse um nome; os jornais da época noticiaram a proibição e a liberação.<sup><a href="#r6">6</a></sup> os pareceres dos censores sobre ele, e sobre *Deus e o Diabo na Terra do Sol*, sobreviveram e foram estudados como registro de como o regime lia esses filmes.<sup><a href="#r7">7</a></sup>
 
 ### dez filmes, pela conta do BFI
 

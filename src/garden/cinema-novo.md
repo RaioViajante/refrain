@@ -18,6 +18,12 @@ references:
     text: <a href="https://en.wikipedia.org/wiki/Glauber_Rocha">[ Glauber Rocha ]</a>, Wikipedia
   - id: r5
     text: <a href="https://en.wikipedia.org/wiki/Helena_Solberg">[ Helena Solberg ]</a>, Wikipedia
+  - id: r6
+    text: '<a href="https://www.bcc.org.br/assuntos/terra-em-transe">[ Terra em transe ]</a>, Banco de Conteúdos Culturais (press clippings from 1967)'
+  - id: r7
+    text: '<a href="https://periodicos.ufms.br/index.php/RevTH/article/view/19456">[ A censura em transe: “Deus e o Diabo na Terra do Sol” e “Terra em Transe” nos pareceres de censura do SCDP ]</a>, Ítalo Nelli Borges, Trilhas da História, UFMS, 2023'
+  - id: r8
+    text: '<a href="https://www.gov.br/memoriasreveladas/pt-br/assuntos/noticias/censurado-no-brasil-ha-56-anos-201cterra-em-transe201d-em-cartaz-na-mubi-segue-atual">[ Censurado no Brasil há 56 anos, “Terra em Transe”, em cartaz na MUBI, segue atual ]</a>, Memórias Reveladas, Arquivo Nacional, 2023'
 linksTo:
   - /collections/glauber-rocha/
   - /collections/cinema/deus-e-o-diabo-na-terra-do-sol/
@@ -60,6 +66,8 @@ Johnson and Stam split it in three.<sup><a href="#r2">2</a></sup> <sup><a href="
 [Glauber Rocha](/collections/glauber-rocha/), who once said “I am the Cinema Novo”,<sup><a href="#r4">4</a></sup> Nelson Pereira dos Santos, Joaquim Pedro de Andrade, Carlos (Cacá) Diegues, Leon Hirszman, Ruy Guerra, Paulo César Saraceni and Arnaldo Jabor.<sup><a href="#r3">3</a></sup>
 
 the films travelled. *Deus e o Diabo na Terra do Sol* was nominated for the Palme d’Or; *Terra em Transe* won the critics’ prize at Cannes in 1967; and Glauber won best director at Cannes in 1969 for *O Dragão da Maldade contra o Santo Guerreiro*.<sup><a href="#r4">4</a></sup>
+
+at home it went differently. *Terra em Transe* was banned by the federal censors in 1967, a year before the AI-5,<sup><a href="#r8">8</a></sup> and was let out only on condition that a priest in it be given a name; the newspapers of the time covered the ban and the release.<sup><a href="#r6">6</a></sup> the censors’ written opinions on it, and on *Deus e o Diabo na Terra do Sol*, survive, and have been studied as a record of how the regime read these films.<sup><a href="#r7">7</a></sup>
 
 ### ten films, by the BFI’s count
 
