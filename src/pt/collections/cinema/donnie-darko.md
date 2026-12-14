@@ -51,7 +51,7 @@ existem duas versões, e elas não são exatamente o mesmo filme.
 
 a versão de cinema tem 113 minutos porque Kelly precisava ficar abaixo das duas horas.<sup><a href="#r3">3</a></sup> a versão do diretor recupera a maior parte das cenas cortadas, acrescenta planos novos e efeitos digitais, empurra “The Killing Moon” para mais adiante no filme e sobrepõe às imagens páginas de *The Philosophy of Time Travel*, o livro fictício que Donnie lê.<sup><a href="#r3">3</a></sup> Kelly disse que as páginas estavam ali para o filme funcionar num nível mais lógico e fluido, mais perto do filme de ficção científica que ele sempre quis fazer, e que deviam ser lidas como um exercício de interpretação, não como verdade oficial.<sup><a href="#r3">3</a></sup>
 
-as primeiras críticas foram calorosas. as mais tardias, nem tanto: vários críticos acharam que a nova versão explicava demais e perdia a ambiguidade, e não gostaram da nova música de abertura.<sup><a href="#r3">3</a></sup> a nota da margem lá em cima já meio que escolheu.
+as primeiras críticas foram calorosas. as mais tardias, nem tanto: vários críticos acharam que a nova versão explicava demais e perdia a ambiguidade, e não gostaram da nova música de abertura.<sup><a href="#r3">3</a></sup>
 
 ### as canções
 

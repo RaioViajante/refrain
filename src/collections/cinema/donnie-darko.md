@@ -51,7 +51,7 @@ there are two versions, and they aren’t quite the same film.
 
 the theatrical cut is 113 minutes because Kelly had to keep it under two hours.<sup><a href="#r3">3</a></sup> the director’s cut restores most of the deleted scenes, adds new shots and digital effects, moves “The Killing Moon” to later in the film, and superimposes pages of *The Philosophy of Time Travel*, the fictional book Donnie reads, over the images.<sup><a href="#r3">3</a></sup> Kelly said the pages were there to help the film “operate on a more logical, fluid level”, closer to the science-fiction film he had always meant it to be, and that they should be read “as an exercise in interpretation”, not as canon.<sup><a href="#r3">3</a></sup>
 
-the first reviews were warm. later ones were less so: several critics felt the new cut explained too much and lost the ambiguity, and disliked the new opening song.<sup><a href="#r3">3</a></sup> the margin note above has more or less already chosen.
+the first reviews were warm. later ones were less so: several critics felt the new cut explained too much and lost the ambiguity, and disliked the new opening song.<sup><a href="#r3">3</a></sup>
 
 ### the songs
 
