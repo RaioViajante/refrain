@@ -99,7 +99,10 @@ export default {
       if (w.documentary && w.format === "short") return `${anim}short documentary`;
       return anim + ({ film: "film", short: "short film", series: "series", miniseries: "miniseries" }[w.format] || w.format);
     },
-    directedBy: (names) => `by ${names}`,
+    // who made it: "by" a director, or "created by" the people a series is credited to; a co-director after
+    credit: (w) => `${w.credit === "created" ? "created by" : "by"} ${w.by.join(", ")}${w.co ? `, co-directed by ${w.co.join(", ")}` : ""}`,
+    // when it was made, first shown and released in cinemas, where those differ; otherwise the year
+    dates: (w) => [w.made && `made ${w.made}`, w.shown && `premiered ${w.shown}`, w.released && `in cinemas ${w.released}`].filter(Boolean).join(", "),
     onLetterboxd: (name) => `${name} on Letterboxd`,
     onTmdb: (name) => `${name} on TMDB`,
     suggested: "a suggestion",
@@ -213,7 +216,8 @@ export default {
       if (w.animation) return { filme: "filme de animação", curta: "curta de animação", série: "série animada", minissérie: "minissérie animada", documentário: "documentário animado", "curta documental": "curta documental animado" }[base] || base;
       return base || w.format;
     },
-    directedBy: (names) => `de ${names}`,
+    credit: (w) => `${w.credit === "created" ? "criação de" : "de"} ${w.by.join(", ")}${w.co ? `, codireção de ${w.co.join(", ")}` : ""}`,
+    dates: (w) => [w.made && `feito em ${w.made}`, w.shown && `estreou em ${w.shown}`, w.released && `nos cinemas em ${w.released}`].filter(Boolean).join(", "),
     onLetterboxd: (name) => `${name} no Letterboxd`,
     onTmdb: (name) => `${name} no TMDB`,
     suggested: "uma sugestão",

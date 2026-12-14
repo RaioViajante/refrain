@@ -20,7 +20,7 @@ column: 600
 {%- for e in s.works %}
 {%- set w = cinema.map.byId[e.id] %}
 {%- set st = cinema.map.statusOf(w) %}
-<tr><td class="quiet">{{ w.year }}</td><td class="title"><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) | keepTail | safe }}</a></td><td>{% if st == "seen" %}<b>{{ t.workStatus[st] }}</b>{% else %}{{ t.workStatus[st] }}{% endif %}</td><td class="quiet">{{ (e.line[L] | prose | safe) if e.line else "—" }}</td></tr>
+<tr><td class="quiet">{{ w.year }}</td><td class="title"><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) | keepTail | safe }}</a></td><td>{% if st == "seen" %}<b>{{ t.workStatus[st] }}</b>{% else %}{{ t.workStatus[st] }}{% endif %}</td><td class="quiet">{% if t.dates(w) %}{{ t.dates(w) }}.{% if e.line %} {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line else ("" if t.dates(w) else "—") }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -29,7 +29,7 @@ column: 600
 {%- for e in s.works %}
 {%- set w = cinema.map.byId[e.id] %}
 {%- set st = cinema.map.statusOf(w) %}
-<li><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) }}</a> <small>{{ w.year }}</small>{% if st or e.line %}<br><small>{% if st %}<b>{{ t.workStatus[st] }}</b>{% if e.line %} · {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line }}</small>{% endif %}</li>
+<li><a href="{{ cinema.map.hrefOf(w, lang) }}">{{ cinema.map.nameOf(w, L) }}</a> <small>{{ w.year }}</small>{% if st or e.line or t.dates(w) %}<br><small>{% if st %}<b>{{ t.workStatus[st] }}</b>{% if e.line or t.dates(w) %} · {% endif %}{% endif %}{% if t.dates(w) %}{{ t.dates(w) }}.{% if e.line %} {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line }}</small>{% endif %}</li>
 {%- endfor %}
 </ol>
 {%- endfor %}

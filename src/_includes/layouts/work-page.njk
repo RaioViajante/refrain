@@ -10,7 +10,7 @@ trail: [collections, cinema]
 {%- set w = cinema.map.byId[work] -%}
 {%- set st = cinema.map.statusOf(w) -%}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ t.workKind(w) }} · {{ w.year }} · {{ t.directedBy(w.by | join(", ")) }}{% if st %} · {{ t.workStatus[st] }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
+<p class="meta meta-line">{{ t.workKind(w) }} · {{ t.dates(w) or w.year }} · {{ t.credit(w) }}{% if st %} · {{ t.workStatus[st] }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
 <hr>
 <div class="prose">
 {{ content | safe }}

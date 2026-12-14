@@ -3,4 +3,4 @@
 {%- set w = e.w -%}
 {%- set st = cinema.map.statusOf(w) -%}
 {%- set line = e.line[t.code] if e.line else (w.note[t.code] if w.note else "") -%}
-<li><a href="{{ cinema.map.hrefOf(w, lang) }}">[ {{ cinema.map.nameOf(w, t.code) }} ]</a> <small>{{ w.year }} · {{ t.directedBy(w.by | join(", ")) }}{% if w.format != "film" or w.animation or w.documentary %} · {{ t.workKind(w) }}{% endif %}{% if st %} · <b>{{ t.workStatus[st] }}</b>{% endif %}</small>{% if line %}<br><small>{{ line | prose | safe }}</small>{% endif %}</li>
+<li><a href="{{ cinema.map.hrefOf(w, lang) }}">[ {{ cinema.map.nameOf(w, t.code) }} ]</a> <small>{{ t.dates(w) or w.year }} · {{ t.credit(w) }}{% if w.format != "film" or w.animation or w.documentary %} · {{ t.workKind(w) }}{% endif %}{% if st %} · <b>{{ t.workStatus[st] }}</b>{% endif %}</small>{% if line %}<br><small>{{ line | prose | safe }}</small>{% endif %}</li>
