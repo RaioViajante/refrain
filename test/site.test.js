@@ -325,14 +325,66 @@ test("the artist index names every artist once", () => {
   }
 });
 
+const map = (await import("../src/_data/music/map.js")).default;
+const esc = (text) => text.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;");
+
 test("the songs and records keep their lines, and the owner's lines word for word", () => {
-  const songs = page("/collections/music/songs/");
-  const own = music.songs.filter((s) => s.owner);
-  assert.equal(own.length, 9);
-  for (const s of own) assert.ok(songs.includes(s.note.en.replace(/'/g, "&#39;")), s.title);
-  assert.equal([...songs.matchAll(/<li>“/g)].length, music.songs.length);
-  const records = page("/collections/music/records/");
-  const years = [...records.matchAll(/<tr><td class="quiet">(\d{4})<\/td>/g)].map((m) => Number(m[1]));
-  assert.equal(years.length, music.records.length);
-  assert.deepEqual(years, [...years].sort((a, b) => a - b), "records in order of year");
+  for (const [area, songsAt, recordsAt] of [["intl", "songs", "records"], ["br", "brazilian-songs", "brazilian-records"]]) {
+    const songs = music.songs.filter((s) => map.areaOf(s.artist) === area);
+    const records = map.recordsByYearIn[area];
+    for (const [prefix, lang] of [["", "en"], ["/pt", "pt"]]) {
+      const songsPage = page(`${prefix}/collections/music/${songsAt}/`);
+      assert.equal([...songsPage.matchAll(/<li>“/g)].length, songs.length, `${prefix} ${songsAt}`);
+      // the owner's lines, in the language the owner wrote them in
+      for (const s of songs.filter((s) => s.owner)) {
+        if ((s.owner === true ? "en" : s.owner) === lang) assert.ok(songsPage.includes(esc(s.note[lang])), s.title);
+      }
+      const recordsPage = page(`${prefix}/collections/music/${recordsAt}/`);
+      const years = [...recordsPage.matchAll(/<tr><td class="quiet">(\d{4})<\/td>/g)].map((m) => Number(m[1]));
+      assert.equal(years.length, records.length, `${prefix} ${recordsAt}`);
+      assert.deepEqual(years, [...years].sort((a, b) => a - b), "records in order of year");
+      for (const r of records.filter((r) => r.owner === lang)) assert.ok(recordsPage.includes(esc(r.note[lang])), r.title);
+    }
+  }
+  // the nine lines the owner gave for the international songs
+  assert.equal(music.songs.filter((s) => s.owner === true).length, 9);
+});
+
+test("the owner's Portuguese lines appear word for word on every Brazilian page that shows them", () => {
+  const OWNER = [
+    "é interessante ouvir o emo ganhar sotaques e referências que não dependem mais de uma cidade americana.",
+    "talvez uma das poucas músicas que ficam mais interessantes conforme a gente muda de ideia.",
+    "uma apresentação pessoal que acaba dizendo muito mais sobre um país inteiro.",
+    "uma música inteira construída ao redor de detalhes aparentemente pequenos.",
+    "um disco que parece desconfiar de praticamente todas as respostas prontas.",
+    "uma boa demonstração de que tradição e experimentação não precisam ser opostas.",
+    "impressionante como uma composição tão delicada consegue ser tão dura.",
+    "um daqueles discos que tornam difícil explicar a música brasileira usando apenas um gênero.",
+  ];
+  const lines = [];
+  for (const c of music.collections) for (const a of c.artists) if (a.owner === "pt") lines.push([a.line.pt, `/pt/collections/music/${c.slug}/`]);
+  for (const d of music.discographies) for (const s of d.sections) for (const r of s.releases) if (r.owner === "pt") lines.push([r.line.pt, `/pt/collections/${d.slug}/`]);
+  for (const r of music.records) if (r.owner === "pt") lines.push([r.note.pt, "/pt/collections/music/brazilian-records/"]);
+  for (const s of music.songs) if (s.owner === "pt") lines.push([s.note.pt, "/pt/collections/music/brazilian-songs/"]);
+  for (const text of OWNER) assert.ok(lines.some(([line]) => line === text), `missing: ${text}`);
+  for (const [line, url] of lines) assert.ok(page(url).includes(esc(line)), `${url}: ${line}`);
+});
+
+test("the music page splits its collections, lists and discographies by area, with real counts", () => {
+  for (const [prefix, words] of [["", ["Brazilian collections", "Brazilian discographies"]], ["/pt", ["coleções brasileiras", "discografias brasileiras"]]]) {
+    const html = page(`${prefix}/collections/music/`);
+    for (const w of words) assert.ok(html.includes(`<h3>${w}</h3>`), w);
+    for (const c of music.collections) assert.ok(html.includes(`${prefix}/collections/music/${c.slug}/`), c.slug);
+    for (const d of music.discographies) assert.ok(html.includes(`${prefix}/collections/${d.slug}/`), d.slug);
+    for (const area of ["intl", "br"]) {
+      const n = map.countsIn[area];
+      assert.ok(n.collections > 0 && n.records > 0 && n.songs > 0 && n.discographies > 0, area);
+      const list = area === "br" ? "brazilian-records/" : "records/";
+      assert.match(html, new RegExp(`collections/music/${list}">\\[[^\\]]+\\]</a>\\s*<small>${n.records} `), `${prefix} ${area} records`);
+    }
+  }
+  // every collection, record and song is in exactly one area
+  assert.equal(map.countsIn.intl.collections + map.countsIn.br.collections, music.collections.length);
+  assert.equal(map.countsIn.intl.records + map.countsIn.br.records, music.records.length);
+  assert.equal(map.countsIn.intl.songs + map.countsIn.br.songs, music.songs.length);
 });

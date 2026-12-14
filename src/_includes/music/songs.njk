@@ -1,19 +1,22 @@
+{#- Songs, gathered by collection, for one area: `area` is "intl" or "br",
+    and `pageKey` names its words in music.pages. -#}
 {%- set L = t.code -%}
-{%- set P = music.pages.songs -%}
+{%- set P = music.pages[pageKey] -%}
+{%- set other = "brSongs" if area == "intl" else "songs" -%}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ t.songs(music.map.counts.songs) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<p class="meta meta-line">{{ t.songs(music.map.countsIn[area].songs) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
 <hr>
 <p class="note">{{ P.note[L] }}</p>
 <p>{{ P.intro[L] }}</p>
-{%- for c in music.collections %}
+{%- for c in music.map.collectionsIn[area] %}
 {%- set songs = music.map.songsIn[c.slug] %}
 {%- if songs.length %}
 <h3>{{ c.title[L] }}</h3>
 <ul class="plain roomy">
 {%- for s in songs %}
-<li>“{{ s.title }}”, {{ s.artist }}<br><small>{{ t.from }} <a href="https://musicbrainz.org/release-group/{{ s.mbid }}">{{ s.from }}</a>, {{ s.year }}</small>{% if s.note %}<br><small>{{ s.note[L] }}</small>{% endif %}</li>
+<li>“{{ s.title }}”, {{ s.credit or s.artist }}<br><small>{{ t.from }} <a href="{{ s.url or ('https://musicbrainz.org/release-group/' + s.mbid) }}">{{ s.from }}</a>, {{ s.year }}</small>{% if s.note %}<br><small>{{ s.note[L] }}</small>{% endif %}</li>
 {%- endfor %}
 </ul>
 {%- endif %}
 {%- endfor %}
-<p class="onward"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a></p>
+<p class="onward split"><a href="{{ t.musicUrl }}">{{ t.back(t.music) }}</a> <a href="{{ t.musicUrl }}{{ 'brazilian-songs/' if other == 'brSongs' else 'songs/' }}">[ {{ music.pages[other].title[L] }} ]</a></p>

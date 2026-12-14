@@ -2,7 +2,8 @@
 // release and the MusicBrainz release group, checked on 13 dec 2026.
 // Nothing here says what has been heard: a release only gets `status`
 // ("heard", "listening now" or "not yet") when the owner gives it one.
-export default [
+import brazil from "./brazil/discographies.js";
+const international = [
   {
     slug: "car-seat-headrest",
     artist: "Car Seat Headrest",
@@ -380,3 +381,6 @@ export default [
     connected: ["/collections/music/acoustic-days/"],
   },
 ];
+
+// the Brazilian entries live in ./brazil/; collections there are marked area: "br"
+export default [...international, ...brazil];

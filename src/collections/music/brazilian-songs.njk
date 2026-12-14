@@ -1,0 +1,21 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/brazilian-songs/`,
+  area: "br",
+  recentOrder: 3,
+  pageKey: "brSongs",
+  column: 600,
+  trail: ["collections", "music"],
+  creature: "moth",
+  planted: "13 dec 2026",
+  tended: "13 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.music?.pages?.brSongs?.title?.[data?.t?.code],
+    here: (data) => data?.music?.pages?.brSongs?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.songs?.(data?.music?.map?.countsIn?.br?.songs),
+  },
+}
+---
+{#- Brazilian songs worth keeping. The same file lives in src/pt/. -#}
+{% include "music/songs.njk" %}

@@ -37,9 +37,19 @@ parent: collections
 </ol>
 {%- endfor %}
 {{ after | safe }}
+{%- if references %}
+<h3>{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
 {%- if artist and music %}
 {%- set songs = music.map.songsBy(artist) %}
 {%- set records = music.map.recordsBy(artist) %}
+{%- set br = music.map.areaOf(artist) == "br" %}
+{%- set elsewhere = music.map.artistUrl(artist) %}
 <h3>{{ t.aroundHere }}</h3>
 <div class="links">
 {%- for slug in music.map.collectionsOf[artist] %}
@@ -48,16 +58,16 @@ parent: collections
 <small>{{ t.musicCollection }}</small>
 {%- endfor %}
 {%- if records.length %}
-<a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a>
+<a href="{{ t.musicUrl }}{{ 'brazilian-records/' if br else 'records/' }}">[ {{ music.pages['brRecords' if br else 'records'].title[L] }} ]</a>
 <small>{% for r in records %}{{ r.title }}{% if not loop.last %} · {% endif %}{% endfor %}</small>
 {%- endif %}
 {%- if songs.length %}
-<a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a>
+<a href="{{ t.musicUrl }}{{ 'brazilian-songs/' if br else 'songs/' }}">[ {{ music.pages['brSongs' if br else 'songs'].title[L] }} ]</a>
 <small>{% for s in songs %}“{{ s.title }}”{% if not loop.last %} · {% endif %}{% endfor %}</small>
 {%- endif %}
 </div>
 <h3>{{ t.elsewhere }}</h3>
-<p class="links"><a href="https://musicbrainz.org/artist/{{ music.map.mbid[artist] }}">[ {{ t.onMusicBrainz(artist) }} ]</a></p>
+<p class="links"><a href="{{ elsewhere }}">[ {{ t.onMusicBrainz(artist) if "musicbrainz.org" in elsewhere else (t.onBandcamp(artist) if "bandcamp.com" in elsewhere else (t.inCravoAlbin(artist) if "dicionariompb.com.br" in elsewhere else t.ownPage(artist))) }} ]</a></p>
 {%- endif %}
 {%- if connected %}
 <h3>{{ t.connected }}</h3>

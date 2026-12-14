@@ -13,6 +13,8 @@
     tended: (data) => data?.d?.tended,
     sections: (data) => data?.d?.sections,
     connected: (data) => data?.d?.connected,
+    ivySeed: (data) => data?.d?.ivySeed,
+    references: (data) => data?.d?.references,
     linksTo: (data) => data?.d?.connected,
     kind: (data) => data?.t?.kinds?.discography,
     mark: (data) => data?.t?.discographyMark,
@@ -22,5 +24,8 @@
 {#- One page per discography in src/_data/music/discographies.js. The same file lives in src/pt/: the language comes from the folder. -#}
 {%- set L = t.code -%}
 <p class="note">{{ d.note[L] }}</p>
-<p>{{ d.intro[L] }}</p>
+<p>{{ d.intro[L] | safe }}</p>
+{%- for m in d.more %}
+<p>{{ m[L] | safe }}</p>
+{%- endfor %}
 <p class="fine">{{ t.scopeLabel }} {{ d.scope[L] }}</p>

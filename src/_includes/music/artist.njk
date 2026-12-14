@@ -1,3 +1,4 @@
-{#- One artist in a list: to its discography here, or to MusicBrainz. -#}
+{#- One artist in a list: to its discography here, or to MusicBrainz (or
+    the artist's own page, when MusicBrainz doesn't list them). -#}
 {%- set slug = music.map.discographyOf[a.name] -%}
-<li>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">[ {{ a.name }} ]</a> <small>{{ t.discographyMark }}</small>{% else %}<a href="https://musicbrainz.org/artist/{{ music.map.mbid[a.name] }}">[ {{ a.name }} ]</a>{% endif %}{% if a.line %}<br><small>{{ a.line[t.code] }}</small>{% endif %}</li>
+<li>{% if slug %}<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">[ {{ a.name }} ]</a> <small>{{ t.discographyMark }}</small>{% else %}<a href="{{ music.map.artistUrl(a.name) }}">[ {{ a.name }} ]</a>{% endif %}{% if a.line %}<br><small>{{ a.line[t.code] }}</small>{% endif %}</li>

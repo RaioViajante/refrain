@@ -6,39 +6,72 @@
 <hr>
 <p class="note">{{ P.note[L] }}</p>
 <p>{{ P.intro[L] }}</p>
-<h3>{{ P.headings.collections[L] }}</h3>
+{%- for area in music.map.areas %}
+{%- if music.map.collectionsIn[area].length %}
+<h3>{{ P.headings[("brCollections" if area == "br" else "collections")][L] }}</h3>
+{%- if area == "br" %}
+<p class="note">{{ P.brNote[L] }}</p>
+{%- endif %}
 <div class="links">
-{%- for c in music.collections %}
+{%- for c in music.map.collectionsIn[area] %}
 <a href="{{ t.musicUrl }}{{ c.slug }}/">[ {{ c.title[L] }} ]</a>
 <small>{{ t.artists(c.artists.length) }}{% if music.map.songsIn[c.slug].length %} · {{ t.songs(music.map.songsIn[c.slug].length) }}{% endif %}</small>
 {%- endfor %}
 </div>
+{%- endif %}
+{%- endfor %}
 <h3>{{ P.headings.lists[L] }}</h3>
 <div class="links">
 <a href="{{ t.musicUrl }}records/">[ {{ music.pages.records.title[L] }} ]</a>
-<small>{{ t.records(n.records) }}</small>
+<small>{{ t.records(music.map.countsIn.intl.records) }}</small>
 <a href="{{ t.musicUrl }}songs/">[ {{ music.pages.songs.title[L] }} ]</a>
-<small>{{ t.songs(n.songs) }}</small>
+<small>{{ t.songs(music.map.countsIn.intl.songs) }}</small>
+{%- if music.map.countsIn.br.records %}
+<a href="{{ t.musicUrl }}brazilian-records/">[ {{ music.pages.brRecords.title[L] }} ]</a>
+<small>{{ t.records(music.map.countsIn.br.records) }}</small>
+{%- endif %}
+{%- if music.map.countsIn.br.songs %}
+<a href="{{ t.musicUrl }}brazilian-songs/">[ {{ music.pages.brSongs.title[L] }} ]</a>
+<small>{{ t.songs(music.map.countsIn.br.songs) }}</small>
+{%- endif %}
 <a href="{{ t.musicUrl }}artists-a-to-z/">[ {{ music.pages.artists.title[L] }} ]</a>
 <small>{{ t.artists(n.artists) }}</small>
 </div>
-<h3>{{ P.headings.discographies[L] }}</h3>
+{%- for area in music.map.areas %}
+{%- if music.map.discographiesIn[area].length %}
+<h3>{{ P.headings[("brDiscographies" if area == "br" else "discographies")][L] }}</h3>
+{%- if loop.first %}
 <p class="note">{{ P.discographiesNote[L] }}</p>
+{%- endif %}
 <div class="links">
-{%- for d in music.discographies %}
+{%- for d in music.map.discographiesIn[area] %}
 <a href="{{ ('/collections/' + d.slug + '/') | localUrl(lang) }}">[ {{ d.artist }} ]</a>
 <small>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
 {%- endfor %}
 </div>
+{%- endif %}
+{%- endfor %}
 <h3>{{ P.headings.connections[L] }}</h3>
 <div class="links">
 {%- for p in P.connections | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 {%- endfor %}
 </div>
+<p class="meta fine">{{ P.brLabel[L] }}</p>
+<div class="links">
+{%- for p in P.brConnections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
 <h3>{{ P.headings.garden[L] }}</h3>
 <ul class="plain">
 {%- for p in P.garden | pagesAt(collections.all, lang) %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+<p class="meta fine">{{ P.brLabel[L] }}</p>
+<ul class="plain">
+{%- for p in P.brGarden | pagesAt(collections.all, lang) %}
 <li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
 {%- endfor %}
 </ul>

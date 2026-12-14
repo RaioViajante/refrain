@@ -8,7 +8,7 @@ creature: bee
 <hr>
 <h3>music</h3>
 <div class="links">
-{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
+{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/brazilian-records/", "/collections/music/brazilian-songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 <small>{{ p.url | pageMark(collections.all) }}</small>
 {%- endfor %}

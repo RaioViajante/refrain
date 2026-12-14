@@ -1,6 +1,7 @@
 // Every artist in the music collections, with their MusicBrainz identifier
 // (looked up and checked by hand on 13 dec 2026). Names are as the artists write them.
-export default {
+import brazil from "./brazil/artists.js";
+const international = {
   "3 Doors Down": "2386cd66-e923-4e8e-bf14-2eebe2e9b973",
   "A Perfect Circle": "078a9376-3c04-4280-b7d7-b20e158f345d",
   "a-ha": "7364dea6-ca9a-48e3-be01-b44ad0d19897",
@@ -279,3 +280,8 @@ export default {
   "Zach Bryan": "51e90731-08c0-4f60-89b6-5b78e5844de8",
   "ZZ Top": "a81259a0-a2f5-464b-866e-71220f2739f1",
 };
+
+for (const name of Object.keys(brazil)) if (name in international && international[name] !== brazil[name]) throw new Error(`two ids for ${name}`);
+
+// the Brazilian artists live in ./brazil/artists.js
+export default { ...international, ...brazil };

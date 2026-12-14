@@ -1,6 +1,7 @@
 // Records worth returning to. Years are first releases and links lead to
 // MusicBrainz release groups, both checked on 13 dec 2026.
-export default [
+import brazil from "./brazil/records.js";
+const international = [
   { artist: "The Beatles", title: "Abbey Road", year: 1969, mbid: "9162580e-5df4-32de-80cc-f45a8d8a9b1d", note: { en: "the second side’s medley is the reason to play it in order. “Her Majesty” turns up after the silence at the end, uncredited on the first pressings.", pt: "o medley do lado b é o motivo para ouvir em ordem. “Her Majesty” aparece depois do silêncio no fim, sem crédito nas primeiras prensagens." } },
   { artist: "Pink Floyd", title: "Wish You Were Here", year: 1975, mbid: "1a272023-10d3-38ee-bab3-317b55fcc21d", note: { en: "an album about Syd Barrett, who turned up at the studio while they were making it and wasn’t recognised at first.", pt: "um disco sobre Syd Barrett, que apareceu no estúdio durante a gravação e no começo não foi reconhecido." } },
   { artist: "Led Zeppelin", title: "[Led Zeppelin IV]", year: 1971, mbid: "2e61da88-39e9-3473-81d2-c964cb394952", note: { en: "the drums on “When the Levee Breaks” were recorded at the bottom of a stairwell at Headley Grange. you can hear the stairs.", pt: "a bateria de “When the Levee Breaks” foi gravada no pé de uma escadaria em Headley Grange. dá para ouvir a escada." } },
@@ -47,3 +48,6 @@ export default [
   { artist: "Zach Bryan", title: "American Heartbreak", year: 2022, mbid: "7f1f0e41-2831-4902-8c60-8c705b1b3bf3", note: { en: "thirty-four songs. editing was not on the agenda.", pt: "trinta e quatro músicas. editar não estava nos planos." } },
   { artist: "The Microphones", title: "the Glow, pt. 2", year: 2001, mbid: "f478fad9-a746-3625-9f14-bc4a74918c0e", note: { en: "recorded mostly at the Dub Narcotic studio in Olympia, and it sounds like weather.", pt: "gravado quase todo no estúdio Dub Narcotic, em Olympia, e soa como o tempo lá fora." } },
 ];
+
+// the Brazilian entries live in ./brazil/; collections there are marked area: "br"
+export default [...international, ...brazil];
