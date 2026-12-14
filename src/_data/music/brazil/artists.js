@@ -65,7 +65,7 @@ export default {
   "Charlie Brown Jr.": "29b550f2-04a3-4733-b6f5-4e347fac7e11",
   "Chico Buarque": "3a5d1cc7-627e-48ea-aba3-fdd20d782c33",
   "Chico César": "49b6e333-f56f-4da9-944c-15a6deee8ada",
-  "Chico Science & Nação Zumbi": "e3954b21-0d05-45ea-a057-e8cc4c9b1ab5",
+  "Chico Science & Nação Zumbi": "https://dicionariompb.com.br/artista/chico-science/",
   China: "https://pt.wikipedia.org/wiki/China_(cantor)",
   "Chococorn and the Sugarcanes": "c3f7caf1-06f4-4d51-8e69-1c77ec147005",
   "Cícero": "fe83acee-f465-4cd5-a6b0-9b1f946a335d",

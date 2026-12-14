@@ -31,7 +31,7 @@ linksTo:
 [shoegaze](/garden/what-is-shoegaze/) never really belonged to one country after the nineties, and in the last ten years or so Brazil has grown a scene of its own. a starting map, with only what I could check:
 
 - **gorduratrans**: a duo from Rio de Janeiro, Felipe Aguiar and Luiz Felipe Marinho, together since 2015. Monkeybuzz described *Paroxismos* (2017) as shoegaze, noise and post-emo; *Zera* followed in 2022. they are also tied to the *rock triste* scene, a movement within Brazilian independent music.<sup><a href="#r1">1</a></sup>
-- **terraplana**: from Curitiba, formed in 2017. *Olhar Pra Trás* (2023) and *Natural* (2025) came out on Balaclava Records. in 2023 they opened for Slowdive in São Paulo, and in 2025 *Natural* was Stereogum’s album of the week.<sup><a href="#r2">2</a></sup> <sup><a href="#r3">3</a></sup>
+- **terraplana**: from Curitiba, formed in 2017. *olhar pra trás* (2023) and *Natural* (2025) came out on Balaclava Records. in 2023 they opened for Slowdive in São Paulo, and in 2025 *Natural* was Stereogum’s album of the week.<sup><a href="#r2">2</a></sup> <sup><a href="#r3">3</a></sup>
 - **Eva’s Silo**: a trio from Brasília, with an EP in 2016 on a São Paulo label whose page lists Gorduratrans, JNKTR, Loomer and Céus de Abril as the new generation of Brazilian shoegaze.<sup><a href="#r4">4</a></sup>
 - **the emo side**: Bandcamp Daily describes a newer generation of Brazilian emo mixing the genre with shoegaze, dream pop and math rock.<sup><a href="#r5">5</a></sup>
 

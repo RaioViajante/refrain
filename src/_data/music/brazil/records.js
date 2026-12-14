@@ -811,6 +811,7 @@ export default [
     title: "Da Lama ao Caos",
     year: 1994,
     mbid: "b09ea0ac-051f-3d7d-b54b-432d1ad5cde6",
+    url: "https://discografia.discosdobrasil.com.br/discos/da-lama-ao-caos",
     note: {
       en: "the band wanted Arto Lindsay or Bill Laswell; Sony suggested Liminha, and some of the percussionists had to borrow João Barone’s drumsticks. it sold about 10,000 copies at first. in 2022 an O Globo poll of 25 specialists named it the best Brazilian album of the previous forty years.",
       pt: "a banda queria Arto Lindsay ou Bill Laswell; a Sony sugeriu Liminha, e alguns percussionistas tiveram de pegar emprestadas as baquetas de João Barone. vendeu umas 10 mil cópias no começo. em 2022, uma enquete do O Globo com 25 especialistas o elegeu o melhor disco brasileiro dos quarenta anos anteriores."
@@ -824,6 +825,7 @@ export default [
     title: "Afrociberdelia",
     year: 1996,
     mbid: "a83c56de-e880-346d-aee0-321dd119af7c",
+    url: "https://discografia.discosdobrasil.com.br/discos/afrociberdelia",
     note: {
       en: "afro, cybernetics and psychedelia in one invented word. produced by Eduardo BiD, with Gilberto Gil and Marcelo D2 on “Macô”. the last album with Chico Science, who died less than a year later.",
       pt: "afro, cibernética e psicodelia numa palavra inventada. produção de Eduardo BiD, com Gilberto Gil e Marcelo D2 em “Macô”. o último disco com Chico Science, que morreu menos de um ano depois."

@@ -294,24 +294,24 @@ export default [
         pt: "as músicas carregam muita leitura. menino, cantava em feira e improvisava como repentista; depois passou três anos com frades capuchinhos em Guaramiranga, estudando latim, italiano e canto gregoriano, e mais quatro anos de medicina em Fortaleza, que largou em 1971 pela música.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r3\">3</a></sup> dá para ouvir: versos compridos, citações, um gosto por palavras grandes ditas com a cara séria, e uma desconfiança de tudo isso que vem de quem cresceu longe das capitais."
       },
       {
-        en: "he came up with the Pessoal do Ceará, the young artists from Ceará who reached the national scene in the early seventies: Fagner, Ednardo, Amelinha, Rodger Rogério, Téti and others.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup> oddly, he is not on the 1972 record that gave the group its name; he and Fagner already had solo plans.<sup><a href=\"#r4\">4</a></sup> thirty years later he made up for it, with Ednardo and Amelinha, on a record simply called <i>Pessoal do Ceará</i>.<sup><a href=\"#r5\">5</a></sup>",
-        pt: "ele surgiu com o Pessoal do Ceará, os jovens artistas cearenses que chegaram à cena nacional no começo dos anos setenta: Fagner, Ednardo, Amelinha, Rodger Rogério, Téti e outros.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup> curiosamente, ele não está no disco de 1972 que deu nome ao grupo; ele e Fagner já tinham projetos solo encaminhados.<sup><a href=\"#r4\">4</a></sup> trinta anos depois compensou, com Ednardo e Amelinha, num disco chamado simplesmente <i>Pessoal do Ceará</i>.<sup><a href=\"#r5\">5</a></sup>"
+        en: "he came up with the Pessoal do Ceará, the young artists from Ceará who reached the national scene in the early seventies: Fagner, Ednardo, Amelinha, Rodger Rogério, Téti and others.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup> oddly, he is not on the 1973 record that gave the group its name;<sup><a href=\"#r5\">5</a></sup> he and Fagner already had solo plans.<sup><a href=\"#r4\">4</a></sup> thirty years later he made up for it, with Ednardo and Amelinha, on a record simply called <i>Pessoal do Ceará</i>.<sup><a href=\"#r6\">6</a></sup>",
+        pt: "ele surgiu com o Pessoal do Ceará, os jovens artistas cearenses que chegaram à cena nacional no começo dos anos setenta: Fagner, Ednardo, Amelinha, Rodger Rogério, Téti e outros.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup> curiosamente, ele não está no disco de 1973 que deu nome ao grupo;<sup><a href=\"#r5\">5</a></sup> ele e Fagner já tinham projetos solo encaminhados.<sup><a href=\"#r4\">4</a></sup> trinta anos depois compensou, com Ednardo e Amelinha, num disco chamado simplesmente <i>Pessoal do Ceará</i>.<sup><a href=\"#r6\">6</a></sup>"
       },
       {
         en: "several of his best-known songs reached people first in someone else’s voice. Elis Regina sang “Como Nossos Pais” and “Velha Roupa Colorida” in her 1975 show <i>Falso Brilhante</i>, before he recorded them on <i>Alucinação</i>.<sup><a href=\"#r1\">1</a></sup> when that album came out, Folha de S.Paulo praised its long narrative lyrics, in the manner of Bob Dylan, and its mix of blues, country, baião and rock; in O Globo, Sérgio Cabral thought it all old news and Nelson Motta disagreed with him.<sup><a href=\"#r2\">2</a></sup> it sold thirty thousand copies in a month.<sup><a href=\"#r2\">2</a></sup>",
         pt: "várias das músicas mais conhecidas dele chegaram às pessoas primeiro na voz de outra pessoa. Elis Regina cantou “Como Nossos Pais” e “Velha Roupa Colorida” no espetáculo <i>Falso Brilhante</i>, em 1975, antes de ele gravá-las em <i>Alucinação</i>.<sup><a href=\"#r1\">1</a></sup> quando o disco saiu, a Folha de S.Paulo elogiou as letras longas e narrativas, ao estilo de Bob Dylan, e a mistura de blues, country, baião e rock; no Globo, Sérgio Cabral achou tudo velho e Nelson Motta discordou dele.<sup><a href=\"#r2\">2</a></sup> vendeu trinta mil cópias em um mês.<sup><a href=\"#r2\">2</a></sup>"
       },
       {
-        en: "the records after that follow the labels. in the second half of 1976 he was invited to be one of the first artists of WEA in Brazil, where he made five albums; in 1983 he founded his own label, Paraíso Discos, and in 1997 became a partner in Camerati.<sup><a href=\"#r1\">1</a></sup> the nineties brought a record of other people’s songs, <i>Vício Elegante</i>, and <i>Auto-Retrato</i>, a double album of his own songs newly arranged.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r5\">5</a></sup>",
-        pt: "os discos seguintes acompanham as gravadoras. no segundo semestre de 1976 ele foi convidado para ser um dos primeiros artistas da WEA no Brasil, onde fez cinco discos; em 1983 fundou o próprio selo, a Paraíso Discos, e em 1997 virou sócio da Camerati.<sup><a href=\"#r1\">1</a></sup> os anos noventa trouxeram um disco com músicas de outros compositores, <i>Vício Elegante</i>, e <i>Auto-Retrato</i>, um álbum duplo com as próprias músicas em arranjos novos.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r5\">5</a></sup>"
+        en: "the records after that follow the labels. in the second half of 1976 he was invited to be one of the first artists of WEA in Brazil, where he made five albums; in 1983 he founded his own label, Paraíso Discos, and in 1997 became a partner in Camerati.<sup><a href=\"#r1\">1</a></sup> the nineties brought a record of other people’s songs, <i>Vício Elegante</i>, and <i>Auto-Retrato</i>, a double album of his own songs newly arranged.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r6\">6</a></sup>",
+        pt: "os discos seguintes acompanham as gravadoras. no segundo semestre de 1976 ele foi convidado para ser um dos primeiros artistas da WEA no Brasil, onde fez cinco discos; em 1983 fundou o próprio selo, a Paraíso Discos, e em 1997 virou sócio da Camerati.<sup><a href=\"#r1\">1</a></sup> os anos noventa trouxeram um disco com músicas de outros compositores, <i>Vício Elegante</i>, e <i>Auto-Retrato</i>, um álbum duplo com as próprias músicas em arranjos novos.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r6\">6</a></sup>"
       },
       {
         en: "from 2007 on he lived away from São Paulo, moving between towns in Rio Grande do Sul and Uruguay with his partner, Edna Assunção de Araújo. the press called it a disappearance; after his death, journalists pointed to debts and lawsuits.<sup><a href=\"#r1\">1</a></sup> in 2009 he told Fantástico that he had not disappeared and was preparing new songs and Spanish versions of the old ones.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r3\">3</a></sup> how much of that silence was choice is not for a discography to decide.",
         pt: "a partir de 2007 ele viveu longe de São Paulo, passando por cidades do Rio Grande do Sul e do Uruguai com a companheira, Edna Assunção de Araújo. a imprensa chamou de sumiço; depois da morte dele, jornalistas apontaram dívidas e processos.<sup><a href=\"#r1\">1</a></sup> em 2009 ele disse ao Fantástico que não tinha sumido e que preparava músicas inéditas e versões em espanhol das antigas.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r3\">3</a></sup> quanto desse silêncio foi escolha não cabe a uma discografia decidir."
       },
       {
-        en: "he was missed before he was gone. in January 2017 a carnival block in Belo Horizonte called itself “Volta, Belchior” (“come back, Belchior”), everyone in his moustache; a 2014 tribute had independent artists re-record <i>Alucinação</i> from start to finish; and in 2026, for its fiftieth birthday, Canal Brasil turned the album’s name into a miniseries about his life.<sup><a href=\"#r1\">1</a></sup> after his death, <i>Alucinação</i> became the most played of his records.<sup><a href=\"#r5\">5</a></sup>",
-        pt: "sentiram a falta dele antes de ele ir embora. em janeiro de 2017 um bloco de carnaval de Belo Horizonte se chamou “Volta, Belchior”, todo mundo de bigode; um tributo de 2014 juntou artistas independentes para regravar <i>Alucinação</i> do começo ao fim; e em 2026, nos cinquenta anos do disco, o Canal Brasil transformou o nome dele numa minissérie sobre a vida do cantor.<sup><a href=\"#r1\">1</a></sup> depois da morte dele, <i>Alucinação</i> virou o disco mais ouvido da obra.<sup><a href=\"#r5\">5</a></sup>"
+        en: "he was missed before he was gone. in January 2017 a carnival block in Belo Horizonte called itself “Volta, Belchior” (“come back, Belchior”), everyone in his moustache; a 2014 tribute had independent artists re-record <i>Alucinação</i> from start to finish; and in 2026, for its fiftieth birthday, Canal Brasil turned the album’s name into a miniseries about his life.<sup><a href=\"#r1\">1</a></sup> after his death, <i>Alucinação</i> became the most played of his records.<sup><a href=\"#r6\">6</a></sup>",
+        pt: "sentiram a falta dele antes de ele ir embora. em janeiro de 2017 um bloco de carnaval de Belo Horizonte se chamou “Volta, Belchior”, todo mundo de bigode; um tributo de 2014 juntou artistas independentes para regravar <i>Alucinação</i> do começo ao fim; e em 2026, nos cinquenta anos do disco, o Canal Brasil transformou o nome dele numa minissérie sobre a vida do cantor.<sup><a href=\"#r1\">1</a></sup> depois da morte dele, <i>Alucinação</i> virou o disco mais ouvido da obra.<sup><a href=\"#r6\">6</a></sup>"
       }
     ],
     note: {
@@ -507,6 +507,10 @@ export default [
       },
       {
         id: "r5",
+        text: "<a href=\"https://dicionariompb.com.br/artista/rodger/\">[ Rodger ]</a>, Dicionário Cravo Albin"
+      },
+      {
+        id: "r6",
         text: "<a href=\"https://dicionariompb.com.br/artista/belchior/\">[ Belchior ]</a>, Dicionário Cravo Albin"
       }
     ],
@@ -2706,8 +2710,8 @@ export default [
         pt: "boa parte do som era feita em casa, literalmente: o irmão deles, Cláudio César Dias Baptista, construiu muitos dos instrumentos e efeitos da banda, entre eles a “guitarra de ouro” de Sérgio.<sup><a href=\"#r2\">2</a></sup> microfonia, distorção e truques de estúdio fizeram o resto, numa época em que a guitarra elétrica ainda não era muito bem-vinda na música brasileira.<sup><a href=\"#r1\">1</a></sup>"
       },
       {
-        en: "they were rediscovered abroad in the nineties. Kurt Cobain wrote to Arnaldo in 1993 asking for a reunion, Beck named a single after Tropicália, and bands in the United States and Europe started citing them.<sup><a href=\"#r2\">2</a></sup> two archive albums appeared around the same time,<sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup> and the 2006 return began at a Tropicália exhibition at London’s Barbican.<sup><a href=\"#r2\">2</a></sup>",
-        pt: "foram redescobertos lá fora nos anos noventa. Kurt Cobain escreveu para Arnaldo em 1993 pedindo uma volta, Beck batizou um single de “Tropicália”, e bandas dos Estados Unidos e da Europa passaram a citá-los.<sup><a href=\"#r2\">2</a></sup> dois discos de arquivo apareceram mais ou menos na mesma época,<sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup> e a volta de 2006 começou numa exposição sobre a Tropicália no Barbican, em Londres.<sup><a href=\"#r2\">2</a></sup>"
+        en: "they were rediscovered abroad in the nineties. Kurt Cobain wrote to Arnaldo in 1993 asking for a reunion, Beck named a single after Tropicália, and bands in the United States and Europe started citing them.<sup><a href=\"#r2\">2</a></sup> the archive albums surfaced too: O A e o Z, out on LP in 1986, reached CD in 1992, and Tecnicolor came out in 1999,<sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup><sup><a href=\"#r5\">5</a></sup><sup><a href=\"#r6\">6</a></sup> and the 2006 return began at a Tropicália exhibition at London’s Barbican.<sup><a href=\"#r2\">2</a></sup>",
+        pt: "foram redescobertos lá fora nos anos noventa. Kurt Cobain escreveu para Arnaldo em 1993 pedindo uma volta, Beck batizou um single de “Tropicália”, e bandas dos Estados Unidos e da Europa passaram a citá-los.<sup><a href=\"#r2\">2</a></sup> os discos de arquivo também apareceram: O A e o Z, lançado em LP em 1986, chegou ao CD em 1992, e Tecnicolor saiu em 1999,<sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup><sup><a href=\"#r5\">5</a></sup><sup><a href=\"#r6\">6</a></sup> e a volta de 2006 começou numa exposição sobre a Tropicália no Barbican, em Londres.<sup><a href=\"#r2\">2</a></sup>"
       }
     ],
     note: {
@@ -2774,16 +2778,16 @@ export default [
           },
           {
             title: "O A e o Z",
-            year: 1992,
+            year: 1986,
             mbid: "5baebed3-fcab-30ec-8eda-1eccf5921b22",
             line: {
-              en: "recorded in 1973, judged not commercial by the label, and released on CD almost twenty years later.",
-              pt: "gravado em 1973, considerado pouco comercial pela gravadora, e lançado em CD quase vinte anos depois."
+              en: "recorded in 1973, judged not commercial by the label, and only released in 1986, on LP.",
+              pt: "gravado em 1973, considerado pouco comercial pela gravadora, e só lançado em 1986, em LP."
             }
           },
           {
             title: "Tecnicolor",
-            year: 2000,
+            year: 1999,
             mbid: "4dcdef5b-7e09-3235-87ff-e41d43337e0a",
             line: {
               en: "recorded in Paris in 1970, sung in four languages, with artwork by Sean Lennon.",
@@ -2873,6 +2877,14 @@ export default [
       {
         id: "r4",
         text: "<a href=\"https://pt.wikipedia.org/wiki/Tecnicolor\">[ Tecnicolor ]</a>, Wikipédia"
+      },
+      {
+        id: "r5",
+        text: "<a href=\"https://discografia.discosdobrasil.com.br/discos/a-e-o-z\">[ “A” e o “Z” ]</a>, Discografia Brasileira"
+      },
+      {
+        id: "r6",
+        text: "<a href=\"https://discografia.discosdobrasil.com.br/discos/tecnicolor\">[ Tecnicolor ]</a>, Discografia Brasileira"
       }
     ],
     connected: [
@@ -2888,6 +2900,8 @@ export default [
       "https://en.wikipedia.org/wiki/Os_Mutantes",
       "https://pt.wikipedia.org/wiki/O_A_e_o_Z",
       "https://pt.wikipedia.org/wiki/Tecnicolor",
+      "https://discografia.discosdobrasil.com.br/discos/a-e-o-z",
+      "https://discografia.discosdobrasil.com.br/discos/tecnicolor",
       "https://musicbrainz.org/artist/a3212186-5da5-4e84-a935-6952b3e14921",
       "https://musicbrainz.org/release-group/f8630f31-cff7-3a7d-a67a-053bf5b869dd"
     ]
@@ -3660,8 +3674,8 @@ export default [
     started: "13 dec 2026",
     tended: "13 dec 2026",
     intro: {
-      en: "the band came together in Recife at the start of the nineties, when Loustal, a post-punk band with Chico Science singing, joined forces with Lamento Negro, a samba-reggae bloco (a carnival percussion group). with Mundo Livre S/A they started manguebeat, the Recife movement that plugged the rhythms of Pernambuco into rock, funk and hip hop; its 1991 manifesto, Caranguejos com Cérebro (crabs with brains), was written by Chico Science and Fred Zero Quatro. they made two albums, <i>Da Lama ao Caos</i> in 1994 and <i>Afrociberdelia</i> in 1996. Chico Science died in a car accident on 2 February 1997, aged 30, and the band carried on as Nação Zumbi, with Jorge Du Peixe singing.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup>",
-      pt: "a banda se formou no Recife no começo dos anos noventa, quando o Loustal, uma banda de pós-punk com Chico Science no vocal, se juntou ao Lamento Negro, um bloco de samba-reggae. com o Mundo Livre S/A eles criaram o manguebeat, o movimento do Recife que ligou os ritmos de Pernambuco no rock, no funk e no hip hop; o manifesto de 1991, Caranguejos com Cérebro, foi escrito por Chico Science e Fred Zero Quatro. gravaram dois discos, <i>Da Lama ao Caos</i> em 1994 e <i>Afrociberdelia</i> em 1996. Chico Science morreu num acidente de carro em 2 de fevereiro de 1997, aos 30 anos, e a banda seguiu como Nação Zumbi, com Jorge Du Peixe no vocal.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup>"
+      en: "the band came together in Recife at the start of the nineties, when Loustal, a post-punk band with Chico Science singing, joined forces with Lamento Negro, a samba-reggae bloco (a carnival percussion group) from Olinda.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup> with Mundo Livre S/A they started manguebeat, the Recife movement that plugged the rhythms of Pernambuco into rock, funk and hip hop. its manifesto, Caranguejos com Cérebro (crabs with brains), is credited to Fred Zero Quatro and Renato L., and some accounts give Chico Science a hand in it; Fred dates it to 1992, other sources to 1991.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup> they made two albums on Chaos, a Sony label: <i>Da Lama ao Caos</i> in 1994 and <i>Afrociberdelia</i> in 1996.<sup><a href=\"#r5\">5</a></sup><sup><a href=\"#r6\">6</a></sup> Chico Science died in a car accident on 2 February 1997, aged 30, and the band carried on as Nação Zumbi, with Jorge Du Peixe singing.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r7\">7</a></sup><sup><a href=\"#r8\">8</a></sup>",
+      pt: "a banda se formou no Recife no começo dos anos noventa, quando o Loustal, uma banda de pós-punk com Chico Science no vocal, se juntou ao Lamento Negro, um bloco de samba-reggae de Olinda.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup> com o Mundo Livre S/A eles criaram o manguebeat, o movimento do Recife que ligou os ritmos de Pernambuco no rock, no funk e no hip hop. o manifesto, Caranguejos com Cérebro, é creditado a Fred Zero Quatro e Renato L., e alguns relatos dão a Chico Science uma participação nele; Fred o data de 1992, outras fontes de 1991.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup><sup><a href=\"#r3\">3</a></sup><sup><a href=\"#r4\">4</a></sup> gravaram dois discos pela Chaos, um selo da Sony: <i>Da Lama ao Caos</i> em 1994 e <i>Afrociberdelia</i> em 1996.<sup><a href=\"#r5\">5</a></sup><sup><a href=\"#r6\">6</a></sup> Chico Science morreu num acidente de carro em 2 de fevereiro de 1997, aos 30 anos, e a banda seguiu como Nação Zumbi, com Jorge Du Peixe no vocal.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r7\">7</a></sup><sup><a href=\"#r8\">8</a></sup>"
     },
     more: [
       {
@@ -3669,12 +3683,12 @@ export default [
         pt: "o símbolo do movimento era uma antena parabólica fincada na lama: antenas e mangue, tecnologia e Recife, numa imagem só. a banda também se identifica com o afrofuturismo, a cultura africana cruzada com a ficção científica, o que combina com um disco chamado <i>Afrociberdelia</i>.<sup><a href=\"#r1\">1</a></sup>"
       },
       {
-        en: "both albums went gold, and both are in Rolling Stone Brasil’s list of the hundred greatest Brazilian albums, at 13 and 18. <i>Afrociberdelia</i> came second in Scream & Yell’s poll of the best Brazilian albums of the nineties.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup>",
-        pt: "os dois discos ganharam disco de ouro, e os dois estão na lista dos cem maiores discos brasileiros da Rolling Stone Brasil, em 13º e 18º. <i>Afrociberdelia</i> ficou em segundo na eleição do Scream & Yell dos melhores discos nacionais dos anos noventa.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r4\">4</a></sup>"
+        en: "both albums went gold, and both are in Rolling Stone Brasil’s list of the hundred greatest Brazilian albums, at 13 and 18. <i>Afrociberdelia</i> came second in Scream & Yell’s poll of the best Brazilian albums of the nineties.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r9\">9</a></sup>",
+        pt: "os dois discos ganharam disco de ouro, e os dois estão na lista dos cem maiores discos brasileiros da Rolling Stone Brasil, em 13º e 18º. <i>Afrociberdelia</i> ficou em segundo na eleição do Scream & Yell dos melhores discos nacionais dos anos noventa.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r9\">9</a></sup>"
       },
       {
-        en: "after 1997 Nação Zumbi never had the same commercial success, but kept a devoted audience at home and abroad, and in 2006 played on Later… with Jools Holland. the drums, the alfaias and the guitar of Lúcio Maia stayed; what changed was the voice, and with it the angle.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup>",
-        pt: "depois de 1997 a Nação Zumbi não teve o mesmo sucesso comercial, mas manteve um público fiel no Brasil e fora, e em 2006 tocou no Later… with Jools Holland. a bateria, as alfaias e a guitarra de Lúcio Maia ficaram; o que mudou foi a voz, e com ela o ângulo.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r2\">2</a></sup>"
+        en: "after 1997 Nação Zumbi never had the same commercial success, but kept a devoted audience at home and abroad, and in 2006 played on Later… with Jools Holland. the drums, the alfaias and the guitar of Lúcio Maia stayed; what changed was the voice, and with it the angle.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r7\">7</a></sup>",
+        pt: "depois de 1997 a Nação Zumbi não teve o mesmo sucesso comercial, mas manteve um público fiel no Brasil e fora, e em 2006 tocou no Later… with Jools Holland. a bateria, as alfaias e a guitarra de Lúcio Maia ficaram; o que mudou foi a voz, e com ela o ângulo.<sup><a href=\"#r1\">1</a></sup><sup><a href=\"#r7\">7</a></sup>"
       }
     ],
     note: {
@@ -3693,6 +3707,7 @@ export default [
             title: "Da Lama ao Caos",
             year: 1994,
             mbid: "b09ea0ac-051f-3d7d-b54b-432d1ad5cde6",
+            url: "https://discografia.discosdobrasil.com.br/discos/da-lama-ao-caos",
             line: {
               en: "produced by Liminha, the label’s choice; Chico had wanted Arto Lindsay or Bill Laswell. the percussionists had no drumsticks of their own and borrowed João Barone’s.",
               pt: "produzido por Liminha, escolha da gravadora; Chico queria Arto Lindsay ou Bill Laswell. os percussionistas não tinham baquetas próprias e usaram as de João Barone."
@@ -3702,6 +3717,7 @@ export default [
             title: "Afrociberdelia",
             year: 1996,
             mbid: "a83c56de-e880-346d-aee0-321dd119af7c",
+            url: "https://discografia.discosdobrasil.com.br/discos/afrociberdelia",
             line: {
               en: "Eduardo BiD’s first job as producer, and Pupillo’s first on drums. Gilberto Gil and Marcelo D2 are on “Macô”; “Maracatu Atômico”, Jorge Mautner’s song, was the label’s idea.",
               pt: "o primeiro trabalho de Eduardo BiD como produtor, e o primeiro de Pupillo na bateria. Gilberto Gil e Marcelo D2 estão em “Macô”; “Maracatu Atômico”, de Jorge Mautner, foi ideia da gravadora."
@@ -3783,14 +3799,34 @@ export default [
       },
       {
         id: "r2",
-        text: "<a href=\"https://en.wikipedia.org/wiki/Na%C3%A7%C3%A3o_Zumbi\">[ Nação Zumbi ]</a>, Wikipedia"
+        text: "<a href=\"https://dicionariompb.com.br/artista/chico-science/\">[ Chico Science ]</a>, Dicionário Cravo Albin"
       },
       {
         id: "r3",
-        text: "<a href=\"https://pt.wikipedia.org/wiki/Da_Lama_ao_Caos\">[ Da Lama ao Caos ]</a>, Wikipédia"
+        text: "<a href=\"https://dicionariompb.com.br/grupo/nacao-zumbi/\">[ Nação Zumbi ]</a>, Dicionário Cravo Albin"
       },
       {
         id: "r4",
+        text: "<a href=\"https://outraspalavras.net/outrasmidias/trinta-anos-de-manguebeat-por-fred-zero-quatro/\">[ Trinta anos de Manguebeat, por Fred Zero Quatro ]</a>, Outras Palavras"
+      },
+      {
+        id: "r5",
+        text: "<a href=\"https://discografia.discosdobrasil.com.br/discos/da-lama-ao-caos\">[ Da Lama ao Caos ]</a>, Discografia Brasileira"
+      },
+      {
+        id: "r6",
+        text: "<a href=\"https://discografia.discosdobrasil.com.br/discos/afrociberdelia\">[ Afrociberdelia ]</a>, Discografia Brasileira"
+      },
+      {
+        id: "r7",
+        text: "<a href=\"https://en.wikipedia.org/wiki/Na%C3%A7%C3%A3o_Zumbi\">[ Nação Zumbi ]</a>, Wikipedia"
+      },
+      {
+        id: "r8",
+        text: "<a href=\"https://pt.wikipedia.org/wiki/Da_Lama_ao_Caos\">[ Da Lama ao Caos ]</a>, Wikipédia"
+      },
+      {
+        id: "r9",
         text: "<a href=\"https://pt.wikipedia.org/wiki/Afrociberdelia\">[ Afrociberdelia ]</a>, Wikipédia"
       }
     ],
@@ -3806,6 +3842,11 @@ export default [
       "https://en.wikipedia.org/wiki/Na%C3%A7%C3%A3o_Zumbi",
       "https://pt.wikipedia.org/wiki/Da_Lama_ao_Caos",
       "https://pt.wikipedia.org/wiki/Afrociberdelia",
+      "https://dicionariompb.com.br/artista/chico-science/",
+      "https://dicionariompb.com.br/grupo/nacao-zumbi/",
+      "https://outraspalavras.net/outrasmidias/trinta-anos-de-manguebeat-por-fred-zero-quatro/",
+      "https://discografia.discosdobrasil.com.br/discos/da-lama-ao-caos",
+      "https://discografia.discosdobrasil.com.br/discos/afrociberdelia",
       "https://musicbrainz.org/ws/2/release-group?artist=e3954b21-0d05-45ea-a057-e8cc4c9b1ab5",
       "https://musicbrainz.org/ws/2/release?release-group=a83c56de-e880-346d-aee0-321dd119af7c&inc=recordings",
       "https://musicbrainz.org/ws/2/release?release-group=252d1961-4f9d-4b1a-9ae9-35d9bd187d11&inc=recordings"

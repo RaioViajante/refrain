@@ -699,8 +699,8 @@ export default [
       pt: "uma esquina do bairro Santa Tereza, em Belo Horizonte, e as pessoas que viviam aparecendo por lá. o Clube da Esquina foi menos uma banda do que uma roda de amigos de Minas Gerais compondo, arranjando e tocando nos discos uns dos outros. este caminho segue a esquina em si, os letristas e arranjadores em volta dela e alguns vizinhos que respiram o mesmo ar."
     },
     note: {
-      en: "the corner is real: Divinópolis and Paraisópolis streets. when Lô Borges died in November 2025, people left flowers there.",
-      pt: "a esquina existe: ruas Divinópolis e Paraisópolis. quando Lô Borges morreu, em novembro de 2025, as pessoas deixaram flores lá."
+      en: "the corner is real: Divinópolis and Paraisópolis streets. when Lô Borges died, on 2 November 2025, people left flowers there.",
+      pt: "a esquina existe: ruas Divinópolis e Paraisópolis. quando Lô Borges morreu, em 2 de novembro de 2025, as pessoas deixaram flores lá."
     },
     see: [
       "/collections/music/connections/clube-da-esquina/",
@@ -4193,11 +4193,12 @@ export default [
         name: "Fred 04",
         group: "mangue",
         line: {
-          en: "the journalist Fred Montenegro, one of the authors of the 1991 manifesto. he also coined “manguebit”, mixing up bit and beat on purpose.",
-          pt: "o jornalista Fred Montenegro, um dos autores do manifesto de 1991. também inventou “manguebit”, confundindo bit e beat de propósito."
+          en: "the journalist Fred Montenegro, one of the authors of the manifesto, which he dates to 1992 (some sources say 1991). he also coined “manguebit”, mixing up bit and beat on purpose.",
+          pt: "o jornalista Fred Montenegro, um dos autores do manifesto, que ele data de 1992 (algumas fontes dizem 1991). também inventou “manguebit”, confundindo bit e beat de propósito."
         },
         src: [
-          "https://pt.wikipedia.org/wiki/Manguebeat"
+          "https://pt.wikipedia.org/wiki/Manguebeat",
+          "https://outraspalavras.net/outrasmidias/trinta-anos-de-manguebeat-por-fred-zero-quatro/"
         ]
       },
       {

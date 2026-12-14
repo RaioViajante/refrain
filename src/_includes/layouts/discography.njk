@@ -67,7 +67,7 @@ parent: collections
 {%- endif %}
 </div>
 <h3>{{ t.elsewhere }}</h3>
-<p class="links"><a href="{{ elsewhere }}">[ {{ t.onMusicBrainz(artist) if "musicbrainz.org" in elsewhere else (t.onBandcamp(artist) if "bandcamp.com" in elsewhere else t.ownPage(artist)) }} ]</a></p>
+<p class="links"><a href="{{ elsewhere }}">[ {{ t.onMusicBrainz(artist) if "musicbrainz.org" in elsewhere else (t.onBandcamp(artist) if "bandcamp.com" in elsewhere else (t.inCravoAlbin(artist) if "dicionariompb.com.br" in elsewhere else t.ownPage(artist))) }} ]</a></p>
 {%- endif %}
 {%- if connected %}
 <h3>{{ t.connected }}</h3>

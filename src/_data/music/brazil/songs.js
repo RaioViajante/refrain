@@ -1254,7 +1254,7 @@ export default [
   },
   {
     artist: "Adorável Clichê",
-    title: "Sobre cair de bicicleta",
+    title: "Sobre Cair de Bicicleta",
     from: "O Que Existe Dentro de Mim",
     year: 2018,
     mbid: "f199aec8-431d-445d-b27d-d1c7eb98f895",
@@ -1804,6 +1804,7 @@ export default [
     from: "Da Lama ao Caos",
     year: 1994,
     mbid: "b09ea0ac-051f-3d7d-b54b-432d1ad5cde6",
+    url: "https://discografia.discosdobrasil.com.br/discos/da-lama-ao-caos",
     owner: "pt",
     note: {
       en: "a good demonstration that tradition and experimentation don’t have to be opposites.",
@@ -1820,6 +1821,7 @@ export default [
     from: "Afrociberdelia",
     year: 1996,
     mbid: "a83c56de-e880-346d-aee0-321dd119af7c",
+    url: "https://discografia.discosdobrasil.com.br/discos/afrociberdelia",
     note: {
       en: "played live since before the first album, released on the second. Mundo Livre S/A’s “Manguebit” was written as an answer to it, so the reply reached a record first.",
       pt: "tocada ao vivo desde antes do primeiro disco, lançada no segundo. “Manguebit”, do Mundo Livre S/A, foi composta como resposta a ela, então a resposta chegou ao disco primeiro."
@@ -1835,6 +1837,7 @@ export default [
     from: "Afrociberdelia",
     year: 1996,
     mbid: "a83c56de-e880-346d-aee0-321dd119af7c",
+    url: "https://discografia.discosdobrasil.com.br/discos/afrociberdelia",
     note: {
       en: "a 1974 song by Jorge Mautner and Nelson Jacobina, recorded apart from the rest of the album, at a studio in São Paulo. it has since been covered by Caetano Veloso, Emicida and Fatboy Slim, which is a strange and wonderful list.",
       pt: "uma música de 1974 de Jorge Mautner e Nelson Jacobina, gravada à parte do resto do disco, num estúdio em São Paulo. depois foi regravada por Caetano Veloso, Emicida e Fatboy Slim, o que é uma lista estranha e maravilhosa."

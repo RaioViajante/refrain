@@ -11,6 +11,8 @@ references:
   - id: r1
     text: <a href="https://pt.wikipedia.org/wiki/Manguebeat">[ Manguebeat ]</a>, Wikipedia
   - id: r2
+    text: <a href="https://outraspalavras.net/outrasmidias/trinta-anos-de-manguebeat-por-fred-zero-quatro/">[ Trinta anos de Manguebeat, por Fred Zero Quatro ]</a>, Outras Palavras
+  - id: r3
     text: <a href="https://en.wikipedia.org/wiki/Mangue_bit">[ Mangue bit ]</a>, Wikipedia
 linksTo:
   - /collections/music/antenas-e-mangue/
@@ -26,8 +28,8 @@ os ingredientes, mais ou menos:
 
 - **um ranking.** em 1990, um estudo da ONU colocou o Recife como a quarta pior cidade do mundo para se viver.<sup><a href="#r1">1</a></sup>
 - **um livro.** *Homens e Caranguejos*, de Josué de Castro, que compara os caranguejos da lama com as pessoas que vivem de vender a carne deles, é tido como a base conceitual do movimento,<sup><a href="#r1">1</a></sup> mesmo que o jornalista José Teles diga que Chico Science só foi ler Castro pouco antes de morrer.<sup><a href="#r1">1</a></sup>
-- **um manifesto.** *Caranguejos com Cérebro*, escrito em 1991 por Fred 04 e DJ Renato L,<sup><a href="#r2">2</a></sup> e impresso no encarte de *Da Lama ao Caos* (1994), o primeiro disco de Chico Science & Nação Zumbi.<sup><a href="#r1">1</a></sup>
-- **um símbolo.** uma antena enfiada na lama, recebendo sinais de todo lugar.<sup><a href="#r2">2</a></sup> o movimento costuma ser representado por um caranguejo, mas a imagem do manifesto é a antena.<sup><a href="#r1">1</a></sup>
+- **um manifesto.** *Caranguejos com Cérebro*, de Fred 04 e DJ Renato L. Fred o data de 1992,<sup><a href="#r2">2</a></sup> embora algumas fontes o situem em 1991.<sup><a href="#r3">3</a></sup> foi impresso no encarte de *Da Lama ao Caos* (1994), o primeiro disco de Chico Science & Nação Zumbi.<sup><a href="#r1">1</a></sup>
+- **um símbolo.** uma antena enfiada na lama, recebendo sinais de todo lugar.<sup><a href="#r3">3</a></sup> o movimento costuma ser representado por um caranguejo, mas a imagem do manifesto é a antena.<sup><a href="#r1">1</a></sup>
 - **um som com listas de leitura compridas.** Chico Science citava rap, hip hop, rock, soul, maracatu, ciranda, embolada e coco; Fred 04 descrevia o Mundo Livre S/A como uma ponte entre Sex Pistols, Jorge Ben Jor e Moreira da Silva.<sup><a href="#r1">1</a></sup>
 
 ### e a grafia
