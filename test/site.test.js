@@ -414,10 +414,35 @@ test("the cinema data holds together: one entry per work, every reference resolv
     assert.ok(!(w.seen && w.watchlist), `${w.id}: seen and on the watchlist`);
     assert.equal(w.rating, undefined, `${w.id}: a rating must never be stored`);
     if (w.note) assert.ok(w.note.en && w.note.pt, `${w.id}: note in both languages`);
+    // credits: "by" is the director unless the work says its people created it; a co-director apart
+    assert.ok(w.credit === undefined || w.credit === "created", `${w.id}: credit ${w.credit}`);
+    if (w.co) assert.ok(w.co.length && w.co.every((n) => !w.by.includes(n)), `${w.id}: co-director also in by`);
+    // dates: made, first shown and in cinemas, in that order; the year is the first showing, or the making when no showing is known
+    const ds = [w.made, w.shown, w.released].filter((y) => y !== undefined);
+    assert.deepEqual(ds, [...ds].sort((a, b) => a - b), `${w.id}: dates out of order`);
+    if (w.shown) assert.equal(w.year, w.shown, `${w.id}: the year is the first showing`);
+    else if (w.made) assert.equal(w.year, w.made, `${w.id}: the year is the making`);
+    if (w.released) assert.ok(w.released > w.year, `${w.id}: a release in the same year needs no date`);
   }
   for (const c of cinema.collections) for (const e of c.works) assert.ok(cinema.map.byId[e.id], `${c.slug}: ${e.id}`);
   for (const f of cinema.filmographies) for (const s of f.sections) for (const e of s.works) assert.ok(cinema.map.byId[e.id], `${f.slug}: ${e.id}`);
   for (const id of cinema.pages.specials) assert.ok(cinema.map.byId[id], id);
+});
+
+test("credits and dates read the same in collections, filmographies and film pages", () => {
+  const byId = cinema.map.byId;
+  // created, not directed; a co-director named as one; production apart from release
+  assert.match(page("/collections/cinema/stories-in-episodes/"), /Over the Garden Wall(?: |&nbsp;)\]<\/a> <small>2014 · created by Patrick McHale/);
+  assert.match(page("/pt/collections/cinema/stories-in-episodes/"), /O Segredo Além do Jardim(?: |&nbsp;)\]<\/a> <small>2014 · criação de Patrick McHale/);
+  assert.match(page("/collections/cinema/over-the-garden-wall/"), /miniseries · 2014 · created by Patrick McHale/);
+  assert.match(page("/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · by Satoshi Kon, co-directed by Shōgo Furuya/);
+  assert.match(page("/pt/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · de Satoshi Kon, codireção de Shōgo Furuya/);
+  assert.match(page("/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>premiered 1985, in cinemas 1986 · by Suzana Amaral/);
+  assert.match(page("/pt/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>estreou em 1985, nos cinemas em 1986 · de Suzana Amaral/);
+  assert.match(page("/collections/eduardo-coutinho/"), /made 2000, in cinemas 2001\./);
+  assert.match(page("/pt/collections/eduardo-coutinho/"), /feito em 2000, nos cinemas em 2001\./);
+  assert.equal(byId["babilonia-2000"].year, 2000);
+  assert.deepEqual(byId["tokyo-godfathers"].by, ["Satoshi Kon"]);
 });
 
 test("every cinema page is built in both languages, at addresses apart from the music pages", () => {
@@ -473,7 +498,7 @@ test("a work is marked seen only where the export says so, and no rating ever sh
     const html = page(url);
     const text = textOf(html);
     assert.doesNotMatch(text, /★|☆|\b\d(\.5)?\s*\/\s*5\b|\b(rated|rating|avaliação|nota) \d(\.5)?\s*(stars?|estrelas?|\/)/i, url);
-    assert.doesNotMatch(html, /boxd\.it|letterboxd\.com\/raioviajando/i, `${url}: links to the owner's Letterboxd data`);
+    assert.doesNotMatch(html, /boxd\.it|letterboxd\.com\/(?!film\/|director\/)/i, `${url}: a Letterboxd link to anything but a film or a director (a profile, a diary, a list)`);
   }
   for (const c of cinema.collections) {
     const html = page(`/collections/cinema/${c.slug}/`);
