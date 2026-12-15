@@ -1,13 +1,14 @@
 {%- set L = t.code -%}
 {%- set P = games.pages.collection -%}
 {%- set entries = games.map.entriesOf(c) -%}
-{%- set groups = c.groups or [{ key: "", title: "" }] -%}
+{#- a group that holds only suggestions has no heading among the listed games: its games are "nearby" -#}
+{%- set shown = games.map.groupsShown(c) -%}
 <h1 class="has-meta">{{ title }}</h1>
 <p class="meta meta-line">{{ t.gameCollection }} · {{ t.entriesCount(entries.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
 <hr>
 <p class="note">{{ c.note[L] | prose | safe }}</p>
 <p>{{ c.intro[L] | prose | safe }}</p>
-{%- for g in groups %}
+{%- for g in shown %}
 <h3>{{ g.title[L] if g.title else P.entries[L] }}</h3>
 {%- if loop.first %}
 <p class="note">{{ P.markNote[L] }}</p>

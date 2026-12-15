@@ -149,6 +149,8 @@ export default {
   ],
   isFavSeries: (s) => favSeries.has(s.id),
   entriesOf: (c) => c.entries.map(entryOf),
+  // a collection's groups that hold games from the list (a group of suggestions only has no heading there)
+  groupsShown: (c) => (c.groups || [{ key: "", title: "" }]).filter((g) => !g.key || c.entries.some((e) => !e.added && e.group === g.key)),
   around,
   rowCount: (sections) => (sections || []).reduce((n, sec) => n + sec.works.length, 0),
   // the collections that name a series, or any game in its lists
