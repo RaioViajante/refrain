@@ -1,0 +1,43 @@
+{%- set L = t.code -%}
+{%- set P = games.pages.collection -%}
+{%- set entries = games.map.entriesOf(c) -%}
+{#- a group that holds only suggestions has no heading among the listed games: its games are "nearby" -#}
+{%- set shown = games.map.groupsShown(c) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.gameCollection }} · {{ t.entriesCount(entries.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ c.note[L] | prose | safe }}</p>
+<p>{{ c.intro[L] | prose | safe }}</p>
+{%- for g in shown %}
+<h3>{{ g.title[L] if g.title else P.entries[L] }}</h3>
+{%- if loop.first %}
+<p class="note">{{ P.markNote[L] }}</p>
+{%- endif %}
+<ul class="plain roomy">
+{%- for e in entries %}
+{%- if not e.added and (not g.key or e.group == g.key) %}
+{% include "games/entry.njk" %}
+{%- endif %}
+{%- endfor %}
+</ul>
+{%- endfor %}
+{%- set nearby = entries | selectattr("added") %}
+{%- if nearby.length %}
+<h3>{{ P.nearby[L] }}</h3>
+<p class="note">{{ P.nearbyNote[L] }}</p>
+<ul class="plain roomy">
+{%- for e in nearby %}
+{% include "games/entry.njk" %}
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if c.see %}
+<h3>{{ t.connected }}</h3>
+<div class="links">
+{%- for p in c.see | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small>{{ p.mark }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+<p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

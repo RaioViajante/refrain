@@ -1,0 +1,93 @@
+---
+layout: layouts/base.njk
+trail: [collections, games]
+---
+{#- A page about one game, named by `game` (its id in src/_data/games/games.js).
+    The facts line, the box, "around here" and "elsewhere" come from the data;
+    the rest is the page's own text. -#}
+{%- set L = t.code -%}
+{%- set g = games.map.byId[game] -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="from">{{ kind }} · {{ t.gameYear(g) }} · {{ t.developedBy(g.dev) }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ games.map.nameOf(g, L) }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ kind }}</td></tr>
+<tr><th scope="row">{{ t.box.year }}</th><td>{{ t.gameYear(g) }}</td></tr>
+{%- if g.form %}
+<tr><th scope="row">{{ t.box.form }}</th><td>{{ t.gameForms[g.form] }}</td></tr>
+{%- endif %}
+{%- if g.status %}
+<tr><th scope="row">{{ t.box.status }}</th><td>{{ t.gameStatus[g.status] }}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.developer }}</th><td>{{ g.dev | join(", ") }}</td></tr>
+{%- if g.dir %}
+<tr><th scope="row">{{ t.box.director }}</th><td>{{ g.dir | join(", ") }}</td></tr>
+{%- endif %}
+{%- if g.music %}
+<tr><th scope="row">{{ t.box.music }}</th><td>{{ g.music | join(", ") }}</td></tr>
+{%- endif %}
+{%- if g.on.length %}
+<tr><th scope="row">{{ t.box.firstOn }}</th><td>{{ g.on | join(", ") }}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
+<div class="prose">
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
+</div>
+{{ referenceList(t, references) }}
+{%- set inColl = games.map.collectionsOf[g.id] or [] %}
+{%- set inSeries = games.map.seriesOf[g.id] or [] %}
+{%- set inLudo = games.map.ludographiesOf[g.id] or [] %}
+{%- set onMachines = games.map.machinesOf[g.id] or [] %}
+{%- if inColl.length or inSeries.length or inLudo.length or onMachines.length %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for slug in inColl %}
+{%- set c = games.collections | where("slug", slug) | first %}
+<a href="{{ t.gamesUrl }}{{ slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.gameKinds.gameCollection }}</small>
+{%- endfor %}
+{%- for id in inSeries %}
+<a href="{{ t.gamesUrl }}series/{{ id }}/">[ {{ games.map.nameOf(games.map.seriesById[id], L) }} ]</a>
+<small>{{ t.gameKinds.series }}</small>
+{%- endfor %}
+{%- for slug in inLudo %}
+{%- set l = games.map.ludography[slug] %}
+<a href="{{ ('/collections/' + slug + '/') | localUrl(lang) }}">[ {{ l.name }} ]</a>
+<small>{{ t.scoresMark if l.kind == "composer" else t.ludographyMark }}</small>
+{%- endfor %}
+{%- for slug in onMachines %}
+{%- set m = games.machines | where("slug", slug) | first %}
+<a href="{{ t.gamesUrl }}machines/{{ slug }}/">[ {{ m.title[L] }} ]</a>
+<small>{{ t.gameKinds.machines }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if g.wiki or g.link %}
+<h3>{{ t.elsewhere }}</h3>
+<p class="links">{% if g.wiki %}<a href="https://en.wikipedia.org/wiki/{{ g.wiki }}">[ {{ t.onWikipedia(games.map.nameOf(g, L)) }} ]</a>{% endif %}{% if g.wiki and g.link %} {% endif %}{% if g.link %}<a href="{{ g.link }}">[ {{ t.officialPage(games.map.nameOf(g, L)) }} ]</a>{% endif %}</p>
+{%- endif %}
+{{ connectedPages(t, linksOut, linksIn) }}
+<p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

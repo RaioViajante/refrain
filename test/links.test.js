@@ -64,4 +64,5 @@ test("a link's last word never sits alone on a line", () => {
   assert.equal(holdTail('<a href="/a/">Gilberto Gil</a>'), '<a href="/a/">Gilberto&nbsp;Gil</a>');
   assert.equal(holdTail('<a href="/a/">one</a>'), '<a href="/a/">one</a>');
   assert.equal(holdTail('<a href="/a/">the <em>Loveless</em> sessions</a>'), '<a href="/a/">the <em>Loveless</em> sessions</a>');
+  assert.equal(holdTail('<a href="/a/"><em>Resident Evil 7</em></a>'), '<a href="/a/"><em>Resident Evil&nbsp;7</em></a>');
 });

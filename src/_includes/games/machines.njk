@@ -1,0 +1,41 @@
+{%- set L = t.code -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.gameKinds.machines }} · {{ t.machinesCount(m.platforms.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ m.note[L] | prose | safe }}</p>
+<p>{{ m.intro[L] | prose | safe }}</p>
+{%- for x in m.more %}
+<p>{{ x[L] | prose | safe }}</p>
+{%- endfor %}
+<p class="links">
+{%- for p in m.platforms %}
+<a href="#{{ p.id }}">[ {{ p.name }} ]</a>{% if not loop.last %} {% endif %}
+{%- endfor %}</p>
+{%- for p in m.platforms %}
+<h3 id="{{ p.id }}">{{ p.name }}</h3>
+<p class="meta fine" style="margin: 0 0 6px">{{ t.machineKinds[p.kind] }} · {{ p.released[L] if p.released else p.year }} · {{ p.media[L] }}</p>
+{%- for x in p.text %}
+<p>{{ x[L] | prose | safe }}</p>
+{%- endfor %}
+{%- if p.games and p.games.length %}
+<p class="fine">{{ t.toKnowItBy }}{% for id in p.games %}{% set g = games.map.byId[id] %} <a href="{{ games.map.hrefOf(g, lang) }}">[ {{ games.map.nameOf(g, L) }} ]</a>{% endfor %}</p>
+{%- endif %}
+{%- endfor %}
+{%- if m.references %}
+<h3>{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in m.references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- if m.see %}
+<h3>{{ t.connected }}</h3>
+<div class="links">
+{%- for p in m.see | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small>{{ p.mark }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+<p class="onward"><a href="{{ t.gamesUrl }}machines/">{{ t.back(games.pages.machines.here[L]) }}</a></p>

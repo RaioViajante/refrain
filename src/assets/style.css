@@ -251,6 +251,10 @@ nav.site b {
 ol.bullets {
   padding-left: 24px;
 }
+/* two citations side by side read as two, not as one number: ¹,² */
+sup + sup::before {
+  content: ",";
+}
 .refs {
   margin: 0;
   padding-left: 24px;

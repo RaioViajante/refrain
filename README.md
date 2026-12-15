@@ -35,6 +35,8 @@ src/                     the pages
   _includes/music/       the music pages' markup
   _data/cinema/          the cinema area's data: works, collections, filmographies, page texts
   _includes/cinema/      the cinema pages' markup
+  _data/games/           the games area's data: games, series, collections, ludographies, machines, page texts
+  _includes/games/       the games pages' markup
   assets/style.css       the one stylesheet
 lib/ivy.js               grows the ivy, from a seed per page
 lib/garden.js            the lists derived from the pages: garden, archive, recently tended, linked from
@@ -78,6 +80,10 @@ It has two areas, international and Brazilian. The Brazilian entries live in `sr
 ## The cinema area
 
 The cinema area (`/collections/cinema/`, its collections at `/collections/cinema/<slug>/`, sixteen film pages beside them, connection pages at `/collections/cinema/connections/`, and the filmographies at `/collections/<person>/`) is generated from `src/_data/cinema/`. `works.js` holds every work once (Wikidata item, Letterboxd or TMDB id, English and Brazilian titles, its line as `{ en, pt }`); `collections.js` and `filmographies.js` name works by id; `pages.js` holds the page texts and the lists; `map.js` derives the counts, the a-to-z (four pages by era, so that each stays small and both languages list the same works) and every cross-link. A work's “seen” and “on the watchlist” marks are set from the owner's Letterboxd export when the data is assembled, and nothing else from that export is kept. Filmographies keep directing, writing and producing in separate sections, and each says in its scope what it counts. A work's `by` names its directors, unless `credit: "created"` says they created it (a series, mostly); `co` names co-directors apart. `year` is the first public showing when one is documented, otherwise the year it was made; where making, first showing and release in cinemas fall in different years, `made`, `shown` and `released` say so, and the pages show them.
+## The games area
+
+The games area (`/collections/games/`, its collections at `/collections/games/<slug>/`, thirty-two game pages beside them, series pages at `/collections/games/series/`, connection pages at `/collections/games/connections/`, the machines at `/collections/games/machines/`, and the ludographies of people, studios and composers at `/collections/<slug>/`) is generated from `src/_data/games/`. `games.js` holds every game once (title, the year and platforms of its first release, developer, and when documented director, publisher and composer; what it is when it is not an original game: remake, remaster, expansion, mod…; its status when it is not simply released; Wikidata item, Wikipedia article or own page); `series.js`, `collections.js`, `ludographies.js` and `machines.js` name games by id; `pages.js` holds the page texts and the lists; `map.js` derives the counts, the a-to-z (five pages by era) and every cross-link. A game not released yet has no year. Ludographies keep directing, design, writing, producing, programming, music, developing and publishing in separate sections, and each says in its scope what it counts. Nothing records what the owner has played or owns: there are no hours, scores or ratings, and only the owner's named favourites are marked.
+
 ## The earlier applications
 
 Two earlier Refrain applications are archived, read-only, in [`archive/`](archive/): the mixtape archive (v4) and the music diary (v3), each with its own `ARCHIVE.md`, final tag and branch. Their hosting and databases were deleted on 2026-12-10, and so, afterwards and on the owner's instruction, were the database backups: their content no longer exists. Only their code remains.

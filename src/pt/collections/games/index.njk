@@ -1,0 +1,18 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/`,
+  trail: ["collections"],
+  creature: "ladybird",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  recentOrder: 0.1,
+  eleventyComputed: {
+    title: (data) => data?.games?.pages?.index?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.gameKinds?.gameCollection,
+    mark: (data) => data?.t?.collectionsCount?.(data?.games?.map?.counts?.collections),
+    linksTo: (data) => [...data?.games?.pages?.connections, ...data?.games?.pages?.garden],
+  },
+}
+---
+{#- The games page. The same file lives in src/pt/. -#}
+{% include "games/index.njk" %}

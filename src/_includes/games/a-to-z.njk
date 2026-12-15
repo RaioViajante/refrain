@@ -1,0 +1,24 @@
+{%- set L = t.code -%}
+{%- set parts = games.map.parts[L] -%}
+{%- set here = parts[part] -%}
+{%- set base = t.gamesUrl + "a-to-z/" -%}
+{%- set present = here.groups | pluck("letter") -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.gamesCount(here.count) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p>{{ games.pages.aToZ.intro[L] }}</p>
+<p class="links">
+{%- for p in parts %}
+{%- if p.index == part %}<b>{{ p.label }}</b>{% else %}<a href="{{ base }}{{ p.url }}">[ {{ p.label }} ]</a>{% endif %}{% if not loop.last %} · {% endif %}
+{%- endfor %}</p>
+<p class="alphabet">{% if "#" in present %}<a href="#l-num">#</a> {% endif %}{% for l in alphabet | list %}{% if l in present %}<a href="#l-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+<hr>
+{%- for group in here.groups %}
+<h3 id="l-{{ 'num' if group.letter == '#' else group.letter }}" class="letter">{{ group.letter | upper }}</h3>
+<ul class="plain">
+{%- for g in group.games %}
+<li><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) }}</a> <small>{{ g.year or "—" }} · {{ g.dev | join(", ") }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</small></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+<p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>
