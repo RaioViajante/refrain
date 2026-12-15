@@ -3,7 +3,6 @@
   pagination: { data: "eras", size: 1, alias: "part" },
   eras: [0, 1, 2, 3],
   permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/cinema/a-to-z/${data?.cinema?.map?.parts?.en?.[data?.part]?.url ?? ""}`,
-  column: 520,
   trail: ["collections", "cinema"],
   creature: "earthworm",
   planted: "14 dec 2026",

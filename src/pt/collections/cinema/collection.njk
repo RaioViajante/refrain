@@ -2,7 +2,6 @@
 {
   pagination: { data: "cinema.collections", size: 1, alias: "c", addAllPagesToCollections: true },
   permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/cinema/${data?.c?.slug}/`,
-  column: 600,
   trail: ["collections", "cinema"],
   creature: "caterpillar",
   planted: "14 dec 2026",

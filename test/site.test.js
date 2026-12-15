@@ -255,6 +255,10 @@ test("the alphabets link only to letters that have pages", () => {
   }
 });
 
+test("every page has the same column, so the same margins", () => {
+  for (const file of pages) assert.match(read(file), /<div class="page">/, urlOf(file));
+});
+
 test("the one stylesheet is there", () => {
   assert.ok(existsSync(join(SITE, "style.css")));
 });
