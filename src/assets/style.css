@@ -156,18 +156,13 @@ address {
 
 .page {
   position: relative;
-  max-width: 480px;
+  /* one column for every page: the same width, the same margins */
+  max-width: 600px;
   width: calc(100% - 40px);
   margin: 0 auto;
   padding: 0 20px;
   box-sizing: content-box;
   flex: 1 0 auto;
-}
-.page.w520 {
-  max-width: 520px;
-}
-.page.w600 {
-  max-width: 600px;
 }
 
 .top {
@@ -531,7 +526,7 @@ progress {
 /* where the margin has no room for them, the notes move into the text:
    a note needs 256px beside the column, plus a little air */
 
-@media (max-width: 1040px) {
+@media (max-width: 1160px) {
   .note {
     float: none;
     width: auto;
@@ -539,19 +534,6 @@ progress {
     display: block;
   }
   .note::before {
-    content: "\21B3  ";
-  }
-}
-@media (min-width: 1041px) and (max-width: 1160px) {
-  .w520 .note,
-  .w600 .note {
-    float: none;
-    width: auto;
-    margin: 6px 0 10px 16px;
-    display: block;
-  }
-  .w520 .note::before,
-  .w600 .note::before {
     content: "\21B3  ";
   }
 }
@@ -566,9 +548,7 @@ progress {
     display: block;
   }
   /* stretched to the window: a wide <pre> scrolls inside, it never widens the column */
-  .page,
-  .page.w520,
-  .page.w600 {
+  .page {
     max-width: none;
     width: auto;
     margin: 0;

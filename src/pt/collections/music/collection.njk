@@ -2,7 +2,6 @@
 {
   pagination: { data: "music.collections", size: 1, alias: "c", addAllPagesToCollections: true },
   permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/music/${data?.c?.slug}/`,
-  column: 600,
   trail: ["collections", "music"],
   creature: "bee",
   planted: "13 dec 2026",
