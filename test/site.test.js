@@ -580,9 +580,11 @@ test("the games data holds together: one entry per game, every reference resolve
   for (const g of games.games) {
     assert.match(g.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, g.id);
     assert.ok(g.title, `${g.id}: title`);
-    assert.ok(Number.isInteger(g.year) && g.year >= 1950 && g.year <= 2026, `${g.id}: year ${g.year}`);
+    // a game not released yet has no year; every other game has the year of its first release
+    if (g.year === undefined) assert.ok(["announced", "cancelled", "prototype"].includes(g.status), `${g.id}: no year, yet ${g.status || "released"}`);
+    else assert.ok(Number.isInteger(g.year) && g.year >= 1950 && g.year <= 2026, `${g.id}: year ${g.year}`);
     if (g.full !== undefined) assert.ok(Number.isInteger(g.full) && g.full > g.year && g.full <= 2026, `${g.id}: full release ${g.full}`);
-    assert.ok((g.on?.length || ["cancelled", "announced", "prototype"].includes(g.status)) && g.dev?.length, `${g.id}: platforms and developer`);
+    assert.ok((g.on?.length || ["cancelled", "announced", "prototype"].includes(g.status) || g.form === "mod") && g.dev?.length, `${g.id}: platforms and developer`);
     assert.ok(g.wiki || g.link, `${g.id}: somewhere to read about it`);
     if (g.link) assert.match(g.link, /^https:\/\/[^\s@]+$/, `${g.id}: link`);
     if (g.wiki) assert.doesNotMatch(g.wiki, /^https?:|\s/, `${g.id}: wiki is an article's name`);
@@ -641,8 +643,14 @@ test("every games page is built in both languages, and none is too heavy", () =>
   }
   const elsewhere = new Set([...music.discographies.map((d) => d.slug), ...cinema.filmographies.map((f) => f.slug)]);
   for (const l of games.ludographies) assert.ok(!elsewhere.has(l.slug), `${l.slug} is also a discography or a filmography`);
-  // in bytes, not characters: the ivy alone is about 150 kB
-  for (const u of gamesPages) assert.ok(Buffer.byteLength(page(u)) < 200_000, `${u} is ${Buffer.byteLength(page(u))} bytes`);
+  // the branches take some 190–225 kB of every page (design v2): the whole page keeps to the site's limit, and what the
+  // page itself holds, without the branches, stays small
+  for (const u of gamesPages) {
+    const html = page(u);
+    const own = html.replace(/<svg class="band[\s\S]*?<\/svg>/g, "");
+    assert.ok(Buffer.byteLength(html) < 300_000, `${u} is ${Buffer.byteLength(html)} bytes`);
+    assert.ok(Buffer.byteLength(own) < 100_000, `${u} holds ${Buffer.byteLength(own)} bytes besides the branches`);
+  }
 });
 
 test("the games pages count what is really there", () => {
@@ -651,21 +659,21 @@ test("the games pages count what is really there", () => {
   const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   assert.equal(meta("/collections/games/"), `${plural(games.collections.length, "collection", "collections")} · ${plural(games.games.length, "game", "games")} · ${plural(games.ludographies.length, "ludography", "ludographies")} · ${plural(n.machines, "machine", "machines")}`);
   for (const c of games.collections) {
-    for (const prefix of ["", "/pt"]) assert.equal([...page(`${prefix}/collections/games/${c.slug}/`).matchAll(/<li><a href=/g)].length, c.entries.length, `${prefix} ${c.slug}: entries shown`);
+    for (const prefix of ["", "/pt"]) assert.equal([...bodyOf(page(`${prefix}/collections/games/${c.slug}/`)).matchAll(/<li><a href=/g)].length, c.entries.length, `${prefix} ${c.slug}: entries shown`);
     assert.match(meta(`/collections/games/${c.slug}/`), new RegExp(`^a game collection · ${c.entries.length} entr(y|ies) · planted`), c.slug);
     assert.match(meta(`/pt/collections/games/${c.slug}/`), new RegExp(`^uma coleção de jogos · ${c.entries.length} entradas? · plantada`), c.slug);
   }
   for (const l of games.ludographies) {
-    const rows = [...page(`/collections/${l.slug}/`).matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    const rows = [...page(`/collections/${l.slug}/`).matchAll(/<tr><td class="quiet">(?:\d{4}|—)<\/td>/g)].length;
     assert.equal(rows, games.map.rowCount(l.sections), l.slug);
   }
   for (const id of games.pages.seriesPages) {
-    const rows = [...page(`/collections/games/series/${id}/`).matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    const rows = [...page(`/collections/games/series/${id}/`).matchAll(/<tr><td class="quiet">(?:\d{4}|—)<\/td>/g)].length;
     assert.equal(rows, games.map.rowCount(games.map.seriesById[id].sections), id);
   }
   // the a-to-z names every game once, in each language, across its pages
   for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
-    const html = games.map.parts[code].map((p) => page(`${prefix}/collections/games/a-to-z/${p.url}`)).join("");
+    const html = games.map.parts[code].map((p) => bodyOf(page(`${prefix}/collections/games/a-to-z/${p.url}`))).join("");
     assert.equal([...html.matchAll(/<li><a href=/g)].length, games.games.length, `${prefix} a-to-z`);
     for (const g of games.games) assert.ok(html.includes(`>${esc(games.map.nameOf(g, code)).replace(/"/g, "&quot;")}</a>`), `${prefix} ${g.id}`);
   }
@@ -681,8 +689,9 @@ test("only the owner's favourites are marked, and nothing claims a game was play
     }
   }
   for (const url of gamesPages) {
-    const text = textOf(page(url));
-    assert.doesNotMatch(text, /★|☆|\b\d+(\.\d)?\s*\/\s*(5|10|100)\b|\bhours played\b|\bhoras jogadas\b|\bachievements? unlocked\b|\btattoo|\btatuage/i, url);
+    // the references keep their sources' own titles ("Deals that shook the industry: 9/10")
+    const text = textOf(page(url).replace(/<ol class="refs">[\s\S]*?<\/ol>/g, ""));
+    assert.doesNotMatch(text, /★|☆|\b\d+(\.\d)?\s*\/\s*(5|10|100)\b|(?<!\bno )\bhours played\b|(?<!\bsem )\bhoras jogadas\b|\bachievements? unlocked\b|\btattoo|\btatuage/i, url);
     assert.doesNotMatch(text, /\bI (played|finished|beat|own|owned|bought)\b|\b(joguei|terminei|zerei|comprei|tenho o|tenho a)\b/i, `${url}: a claim about the owner's playing or owning`);
   }
 });

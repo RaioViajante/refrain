@@ -1,6 +1,5 @@
 ---
 layout: layouts/base.njk
-column: 600
 trail: [collections, games]
 ---
 {#- A page about a series, named by `series` (its id in src/_data/games/series.js).
@@ -9,11 +8,40 @@ trail: [collections, games]
 {%- set L = t.code -%}
 {%- set s = games.map.seriesById[series] -%}
 {%- set count = games.map.rowCount(s.sections) -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ kind }} · {{ t.since(s.from) }} · {{ s.by | join(", ") }} · {{ t.gamesCount(count) }}{% if games.map.isFavSeries(s) %} · {{ t.favourite }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
-<hr>
+<p class="from">{{ kind }} · {{ t.since(s.from) }} · {{ s.by | join(", ") }}{% if games.map.isFavSeries(s) %} · {{ t.favourite }}{% endif %}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ games.map.nameOf(s, L) }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ kind }}</td></tr>
+<tr><th scope="row">{{ t.box.since }}</th><td>{{ s.from }}</td></tr>
+<tr><th scope="row">{{ t.box.company }}</th><td>{{ s.by | join(", ") }}</td></tr>
+<tr><th scope="row">{{ t.box.games }}</th><td>{{ count }}</td></tr>
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
 <div class="prose">
-{{ content | safe }}
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
 </div>
 <p class="fine">{{ t.scopeLabel }} {{ s.scope[L] | prose | safe }}</p>
 {%- for sec in s.sections %}
@@ -21,15 +49,7 @@ trail: [collections, games]
 {%- set rows = sec.works %}
 {% include "games/rows.njk" %}
 {%- endfor %}
-<hr style="margin-top: 22px">
-{%- if references %}
-<h3>{{ t.references }}</h3>
-<ol class="refs">
-{%- for ref in references %}
-<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
-{%- endfor %}
-</ol>
-{%- endif %}
+{{ referenceList(t, references) }}
 {%- set near = games.map.around(s.sections, s.id) %}
 {%- set colls = games.map.collectionsAroundSeries(s) %}
 {%- if colls.length or near.series.length %}
@@ -50,25 +70,5 @@ trail: [collections, games]
 <h3>{{ t.elsewhere }}</h3>
 <p class="links">{% if s.wiki %}<a href="https://en.wikipedia.org/wiki/{{ s.wiki }}">[ {{ t.onWikipedia(games.map.nameOf(s, L)) }} ]</a>{% else %}<a href="{{ s.link }}">[ {{ t.officialPage(games.map.nameOf(s, L)) }} ]</a>{% endif %}</p>
 {%- endif %}
-{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
-{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
-{%- if linksOut.length or linksIn.length %}
-<h3>{{ t.connected }}</h3>
-{%- if linksOut.length %}
-<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
-<ul class="plain">
-{%- for p in linksOut %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- if linksIn.length %}
-<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
-<ul class="plain">
-{%- for p in linksIn %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- endif %}
+{{ connectedPages(t, linksOut, linksIn) }}
 <p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

@@ -1,13 +1,13 @@
 {#- The rows of a series' or a ludography's section, `rows`: a table on wide screens, a list on phones. -#}
 {%- set L = t.code -%}
 <div class="table-wrap">
-<table class="t">
+<table class="t framed">
 <thead><tr><th scope="col" style="width: 10%">{{ t.gameColumns[0] }}</th><th scope="col" style="width: 34%">{{ t.gameColumns[1] }}</th><th scope="col" style="width: 20%">{{ t.gameColumns[2] }}</th><th scope="col" style="width: 36%">{{ t.gameColumns[3] }}</th></tr></thead>
 <tbody>
 {%- for e in rows %}
 {%- set g = games.map.byId[e.id] %}
 {%- set tags = games.map.tagsOf(g, t) %}
-<tr><td class="quiet">{{ g.year }}</td><td class="title"><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) | keepTail | safe }}</a></td><td>{{ g.on | join(", ") or "—" }}</td><td class="quiet">{% if tags.length %}{{ tags | join(" · ") | safe }}.{% if e.line %} {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line else ("" if tags.length else "—") }}</td></tr>
+<tr><td class="quiet">{{ g.year or "—" }}</td><td class="title"><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) | keepTail | safe }}</a></td><td>{{ g.on | join(", ") or "—" }}</td><td class="quiet">{% if tags.length %}{{ tags | join(" · ") | safe }}.{% if e.line %} {% endif %}{% endif %}{{ (e.line[L] | prose | safe) if e.line else ("" if tags.length else "—") }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -15,6 +15,6 @@
 <ol class="plain roomy albums-list">
 {%- for e in rows %}
 {%- set g = games.map.byId[e.id] %}
-<li><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) }}</a> <small>{{ g.year }}{% if g.on.length %} · {{ g.on | join(", ") }}{% endif %}{% if g.form %} · {{ t.gameForms[g.form] }}{% endif %}{% if g.status %} · {{ t.gameStatus[g.status] }}{% endif %}{% if games.map.isFav(g) %} · <b>{{ t.favourite }}</b>{% endif %}</small>{% if e.line %}<br><small>{{ e.line[L] | prose | safe }}</small>{% endif %}</li>
+<li><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) }}</a> <small>{{ g.year or "—" }}{% if g.on.length %} · {{ g.on | join(", ") }}{% endif %}{% if g.form %} · {{ t.gameForms[g.form] }}{% endif %}{% if g.status %} · {{ t.gameStatus[g.status] }}{% endif %}{% if games.map.isFav(g) %} · <b>{{ t.favourite }}</b>{% endif %}</small>{% if e.line %}<br><small>{{ e.line[L] | prose | safe }}</small>{% endif %}</li>
 {%- endfor %}
 </ol>

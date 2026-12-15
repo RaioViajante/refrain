@@ -17,7 +17,7 @@
 <h3 id="l-{{ 'num' if group.letter == '#' else group.letter }}" class="letter">{{ group.letter | upper }}</h3>
 <ul class="plain">
 {%- for g in group.games %}
-<li><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) }}</a> <small>{{ g.year }} · {{ g.dev | join(", ") }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</small></li>
+<li><a href="{{ games.map.hrefOf(g, lang) }}">{{ games.map.nameOf(g, L) }}</a> <small>{{ g.year or "—" }} · {{ g.dev | join(", ") }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</small></li>
 {%- endfor %}
 </ul>
 {%- endfor %}

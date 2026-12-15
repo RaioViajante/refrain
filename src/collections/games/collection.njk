@@ -2,7 +2,6 @@
 {
   pagination: { data: "games.collections", size: 1, alias: "c", addAllPagesToCollections: true },
   permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/${data?.c?.slug}/`,
-  column: 600,
   trail: ["collections", "games"],
   creature: "caterpillar",
   planted: "14 dec 2026",

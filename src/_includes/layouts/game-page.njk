@@ -1,28 +1,62 @@
 ---
 layout: layouts/base.njk
-column: 520
 trail: [collections, games]
 ---
 {#- A page about one game, named by `game` (its id in src/_data/games/games.js).
-    The facts line, "around here" and "elsewhere" come from the data; the
-    rest is the page's own text. -#}
+    The facts line, the box, "around here" and "elsewhere" come from the data;
+    the rest is the page's own text. -#}
 {%- set L = t.code -%}
 {%- set g = games.map.byId[game] -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ kind }} · {{ t.gameYear(g) }}{% if g.form %} · {{ t.gameForms[g.form] }}{% endif %}{% if g.status %} · {{ t.gameStatus[g.status] }}{% endif %} · {{ t.developedBy(g.dev) }}{% if g.dir %} · {{ t.directedBy(g.dir) }}{% endif %}{% if g.music %} · {{ t.musicBy(g.music) }}{% endif %}{% if g.on.length %} · {{ g.on | join(", ") }}{% endif %}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
-<hr>
-<div class="prose">
-{{ content | safe }}
-</div>
-<hr style="margin-top: 22px">
-{%- if references %}
-<h3>{{ t.references }}</h3>
-<ol class="refs">
-{%- for ref in references %}
-<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
-{%- endfor %}
-</ol>
+<p class="from">{{ kind }} · {{ t.gameYear(g) }} · {{ t.developedBy(g.dev) }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ games.map.nameOf(g, L) }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ kind }}</td></tr>
+<tr><th scope="row">{{ t.box.year }}</th><td>{{ t.gameYear(g) }}</td></tr>
+{%- if g.form %}
+<tr><th scope="row">{{ t.box.form }}</th><td>{{ t.gameForms[g.form] }}</td></tr>
 {%- endif %}
+{%- if g.status %}
+<tr><th scope="row">{{ t.box.status }}</th><td>{{ t.gameStatus[g.status] }}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.developer }}</th><td>{{ g.dev | join(", ") }}</td></tr>
+{%- if g.dir %}
+<tr><th scope="row">{{ t.box.director }}</th><td>{{ g.dir | join(", ") }}</td></tr>
+{%- endif %}
+{%- if g.music %}
+<tr><th scope="row">{{ t.box.music }}</th><td>{{ g.music | join(", ") }}</td></tr>
+{%- endif %}
+{%- if g.on.length %}
+<tr><th scope="row">{{ t.box.firstOn }}</th><td>{{ g.on | join(", ") }}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
+<div class="prose">
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
+</div>
+{{ referenceList(t, references) }}
 {%- set inColl = games.map.collectionsOf[g.id] or [] %}
 {%- set inSeries = games.map.seriesOf[g.id] or [] %}
 {%- set inLudo = games.map.ludographiesOf[g.id] or [] %}
@@ -55,25 +89,5 @@ trail: [collections, games]
 <h3>{{ t.elsewhere }}</h3>
 <p class="links">{% if g.wiki %}<a href="https://en.wikipedia.org/wiki/{{ g.wiki }}">[ {{ t.onWikipedia(games.map.nameOf(g, L)) }} ]</a>{% endif %}{% if g.wiki and g.link %} {% endif %}{% if g.link %}<a href="{{ g.link }}">[ {{ t.officialPage(games.map.nameOf(g, L)) }} ]</a>{% endif %}</p>
 {%- endif %}
-{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
-{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
-{%- if linksOut.length or linksIn.length %}
-<h3>{{ t.connected }}</h3>
-{%- if linksOut.length %}
-<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
-<ul class="plain">
-{%- for p in linksOut %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- if linksIn.length %}
-<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
-<ul class="plain">
-{%- for p in linksIn %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- endif %}
+{{ connectedPages(t, linksOut, linksIn) }}
 <p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

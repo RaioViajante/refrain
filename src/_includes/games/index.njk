@@ -1,3 +1,4 @@
+{%- from "macros.njk" import grown -%}
 {%- set L = t.code -%}
 {%- set P = games.pages.index -%}
 {%- set n = games.map.counts -%}
@@ -76,9 +77,9 @@
 {%- endif %}
 {%- if games.pages.garden.length %}
 <h3>{{ P.headings.garden[L] }}</h3>
-<ul class="plain">
+<ul class="m">
 {%- for p in games.pages.garden | pagesAt(collections.all, lang) %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{{ grown(p.url, p.title, p.mark) }}
 {%- endfor %}
 </ul>
 {%- endif %}

@@ -11,6 +11,7 @@ creature: bee
 <li><a href="#k2">discographies</a></li>
 <li><a href="#k3">cinema</a></li>
 <li><a href="#k4">filmographies</a></li>
+<li><a href="#k5">games</a></li>
 </ol></div>
 <h3 id="k1">music</h3>
 <div class="links">
@@ -42,11 +43,11 @@ creature: bee
 <small>{{ f.sections | filmParts(lang) | join(" · ") }}</small>
 {%- endfor %}
 </div>
-<h3>games</h3>
+<h3 id="k5">games</h3>
 <p class="note">ludographies of the people and studios, and the composers, are on the games page.</p>
 <div class="links">
 {%- for p in ["/collections/games/", "/collections/games/a-to-z/", "/collections/games/machines/"] | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
-<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ p.url | pageMark(collections.all) }}</small>
+<small>{{ p.url | pageMark(collections.all) }}</small>
 {%- endfor %}
 </div>

@@ -8,6 +8,8 @@ import machines from "./machines.js";
 import pages from "./pages.js";
 import { sortKey, localUrl } from "../../../lib/garden.js";
 
+// a game with no platform of its own (unreleased, or a mod that plays wherever its base game does) has none listed
+for (const g of games) g.on ||= [];
 const byId = Object.fromEntries(games.map((g) => [g.id, g]));
 const seriesById = Object.fromEntries(series.map((s) => [s.id, s]));
 const game = (id) => {
@@ -78,7 +80,7 @@ for (const m of machines) for (const p of m.platforms) for (const id of p.games 
 const groupsIn = (code, keep = () => true) => {
   const lang = code === "pt" ? "pt-BR" : "en";
   const groups = [];
-  const sorted = games.filter(keep).sort((a, b) => sortKey(nameOf(a, code), lang).localeCompare(sortKey(nameOf(b, code), lang)) || a.year - b.year);
+  const sorted = games.filter(keep).sort((a, b) => sortKey(nameOf(a, code), lang).localeCompare(sortKey(nameOf(b, code), lang)) || (a.year ?? 9999) - (b.year ?? 9999));
   for (const g of sorted) {
     const key = sortKey(nameOf(g, code), lang);
     const letter = /^[a-z]/.test(key) ? key[0] : "#";
@@ -100,7 +102,8 @@ const ERAS = [
   { url: "2017-on/", from: 2017, label: { en: "2017 on", pt: "de 2017 em diante" } },
 ];
 const partsOf = (code) => ERAS.map((era, index) => {
-  const groups = groupsIn(code, (g) => (era.from ?? 0) <= g.year && g.year <= (era.to ?? 9999));
+  // a game not released yet has no year: it goes with the latest era
+  const groups = groupsIn(code, (g) => (era.from ?? 0) <= (g.year ?? 9999) && (g.year ?? 9999) <= (era.to ?? 9999));
   return { ...era, index, label: era.label[code], groups, count: groups.reduce((n, x) => n + x.games.length, 0) };
 });
 

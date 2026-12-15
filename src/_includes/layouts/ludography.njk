@@ -1,28 +1,21 @@
 ---
 layout: layouts/base.njk
-column: 600
 ---
 {#- A ludography: sections, by role, of games named by their id in
     src/_data/games/games.js. Roles are never mixed; the scope says what
     counts. -#}
 {%- set L = t.code -%}
+{%- from "macros.njk" import connectedPages, referenceList -%}
 <h1 class="has-meta">{{ title }}</h1>
 <p class="meta meta-line">{{ t.ludographyLine(l.kind, sections | ludoParts(lang), planted | dateIn(lang), tended | dateIn(lang)) }}</p>
-<hr>
+<hr style="margin-bottom: 12px">
 {{ content | safe }}
 {%- for sec in sections %}
 <h3>{{ t.ludoSectionTitles[sec.kind] }}</h3>
 {%- set rows = sec.works %}
 {% include "games/rows.njk" %}
 {%- endfor %}
-{%- if references %}
-<h3>{{ t.references }}</h3>
-<ol class="refs">
-{%- for ref in references %}
-<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
-{%- endfor %}
-</ol>
-{%- endif %}
+{{ referenceList(t, references) }}
 {%- set near = games.map.around(sections) %}
 {%- if near.specials.length or near.collections.length or near.series.length %}
 <h3>{{ t.aroundHere }}</h3>
@@ -48,23 +41,5 @@ column: 600
 <p class="links"><a href="{{ elsewhere }}">[ {{ t.onWikipedia(l.name) if "wikipedia.org" in elsewhere else t.officialPage(l.name) }} ]</a></p>
 {%- endif %}
 {%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
-{%- if connected or linksIn.length %}
-<h3>{{ t.connected }}</h3>
-{%- if connected %}
-<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
-<ul class="plain">
-{%- for p in connected | pagesAt(collections.all, lang) %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- if linksIn.length %}
-<p class="meta fine" style="margin: {{ '14px' if connected else '0' }} 0 6px">{{ t.linkedFrom }}</p>
-<ul class="plain">
-{%- for p in linksIn %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- endif %}
+{{ connectedPages(t, connected | pagesAt(collections.all, lang) if connected else [], linksIn) }}
 <p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>
