@@ -169,7 +169,7 @@ for (const file of pages) {
     // is somewhere to go.
     const plain = url.replace(/^\/pt/, "");
     // and the one at the foot of every page
-    const allowed = 1 + (["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0);
+    const allowed = 1 + (["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema|games)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0);
     assert.ok(randoms.length <= allowed, `${url}: random links found`);
     assert.ok(randoms.length >= 1, `${url}: the random link at the foot`);
     for (const href of randoms) {
@@ -555,4 +555,181 @@ test("the owner's cinema lines appear word for word", () => {
       assert.ok([esc(line), line].some((l) => html.includes(`<p class="note">${l}</p>`)), `${id}: its page's margin note`);
     }
   }
+});
+
+// ---- games: every count, list and mark comes from src/_data/games/
+
+const games = {
+  games: (await import("../src/_data/games/games.js")).default,
+  series: (await import("../src/_data/games/series.js")).default,
+  collections: (await import("../src/_data/games/collections.js")).default,
+  ludographies: (await import("../src/_data/games/ludographies.js")).default,
+  machines: (await import("../src/_data/games/machines.js")).default,
+  pages: (await import("../src/_data/games/pages.js")).default,
+  map: (await import("../src/_data/games/map.js")).default,
+  words: (await import("../src/_data/i18n.js")).default.en,
+};
+const gamesPages = pages.map(urlOf).filter((u) => u.includes("/collections/games/") || games.ludographies.some((l) => u.endsWith(`/collections/${l.slug}/`)));
+const PLATFORM_KINDS = ["home console", "handheld", "hybrid console", "home computer", "pc", "handheld pc", "add-on", "accessory", "remote play device", "arcade system"];
+
+test("the games data holds together: one entry per game, every reference resolves", () => {
+  const ids = games.games.map((g) => g.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate game ids");
+  const wds = games.games.filter((g) => g.wd).map((g) => g.wd);
+  assert.equal(new Set(wds).size, wds.length, "two entries for one Wikidata item");
+  for (const g of games.games) {
+    assert.match(g.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, g.id);
+    assert.ok(g.title, `${g.id}: title`);
+    assert.ok(Number.isInteger(g.year) && g.year >= 1950 && g.year <= 2026, `${g.id}: year ${g.year}`);
+    if (g.full !== undefined) assert.ok(Number.isInteger(g.full) && g.full > g.year && g.full <= 2026, `${g.id}: full release ${g.full}`);
+    assert.ok((g.on?.length || ["cancelled", "announced", "prototype"].includes(g.status)) && g.dev?.length, `${g.id}: platforms and developer`);
+    assert.ok(g.wiki || g.link, `${g.id}: somewhere to read about it`);
+    if (g.link) assert.match(g.link, /^https:\/\/[^\s@]+$/, `${g.id}: link`);
+    if (g.wiki) assert.doesNotMatch(g.wiki, /^https?:|\s/, `${g.id}: wiki is an article's name`);
+    if (g.form) assert.ok(Object.keys(games.words.gameForms).includes(g.form), `${g.id}: form ${g.form}`);
+    if (g.status) assert.ok(Object.keys(games.words.gameStatus).includes(g.status), `${g.id}: status ${g.status}`);
+    if (g.of) assert.ok(games.map.byId[g.of], `${g.id}: of ${g.of}`);
+    if (g.note) assert.ok(g.note.en && g.note.pt, `${g.id}: note in both languages`);
+    // nothing about playing: no hours, no scores, no "finished"
+    for (const k of ["hours", "rating", "score", "played", "finished", "owned", "fav"]) assert.equal(g[k], undefined, `${g.id}: ${k} must never be stored`);
+  }
+  for (const s of games.series) {
+    assert.ok(s.title && Number.isInteger(s.from) && s.by?.length, `series ${s.id}`);
+    if (s.sections) {
+      assert.ok(s.scope?.en && s.scope?.pt, `series ${s.id}: scope`);
+      // a game sits in one section of a series only: remakes, remasters and originals are never mixed
+      const rows = s.sections.flatMap((sec) => sec.works.map((e) => e.id));
+      assert.equal(new Set(rows).size, rows.length, `series ${s.id}: a game in two sections`);
+      for (const sec of s.sections) for (const e of sec.works) {
+        const g = games.map.byId[e.id];
+        assert.ok(g, `series ${s.id}: ${e.id}`);
+        const want = { remakes: "remake", remasters: "remaster", expansions: "expansion", compilations: "compilation", ports: "port" }[sec.kind];
+        if (want) assert.equal(g.form, want, `series ${s.id}: ${e.id} in ${sec.kind}`);
+        if (sec.kind === "main" || sec.kind === "spin-offs") assert.ok(!["remake", "remaster", "expansion", "compilation", "port"].includes(g.form), `series ${s.id}: ${e.id} (${g.form}) in ${sec.kind}`);
+        if (sec.kind === "cancelled") assert.equal(g.status, "cancelled", `series ${s.id}: ${e.id}`);
+      }
+    }
+  }
+  for (const c of games.collections) for (const e of c.entries) assert.ok(e.series ? games.map.seriesById[e.series] : games.map.byId[e.id], `${c.slug}: ${e.id || e.series}`);
+  const roles = { person: ["directed", "designed", "created", "wrote", "produced", "programmed", "music", "other"], studio: ["developed", "co-developed", "ported", "published", "other"], composer: ["music", "other"] };
+  for (const l of games.ludographies) {
+    assert.ok(l.scope?.en && l.scope?.pt, `${l.slug}: scope`);
+    for (const sec of l.sections) {
+      assert.ok(roles[l.kind].includes(sec.kind), `${l.slug}: ${sec.kind} for a ${l.kind}`);
+      for (const e of sec.works) assert.ok(games.map.byId[e.id], `${l.slug}: ${e.id}`);
+    }
+  }
+  for (const m of games.machines) for (const p of m.platforms) {
+    assert.ok(PLATFORM_KINDS.includes(p.kind), `${m.slug}: ${p.id}: ${p.kind}`);
+    for (const id of p.games) assert.ok(games.map.byId[id], `${m.slug}: ${p.id}: ${id}`);
+  }
+  for (const id of games.pages.specials) assert.ok(games.map.byId[id], id);
+});
+
+test("every games page is built in both languages, and none is too heavy", () => {
+  const urls = new Set(pages.map(urlOf));
+  const expected = ["/collections/games/", ...games.map.parts.en.map((p) => `/collections/games/a-to-z/${p.url}`), "/collections/games/machines/",
+    ...games.collections.map((c) => `/collections/games/${c.slug}/`),
+    ...games.pages.specials.map((id) => `/collections/games/${id}/`),
+    ...games.pages.seriesPages.map((id) => `/collections/games/series/${id}/`),
+    ...games.ludographies.map((l) => `/collections/${l.slug}/`),
+    ...games.machines.map((m) => `/collections/games/machines/${m.slug}/`),
+    ...games.pages.connections, ...games.pages.garden];
+  for (const u of expected) {
+    assert.ok(urls.has(u), u);
+    assert.ok(urls.has(`/pt${u}`), `/pt${u}`);
+  }
+  const elsewhere = new Set([...music.discographies.map((d) => d.slug), ...cinema.filmographies.map((f) => f.slug)]);
+  for (const l of games.ludographies) assert.ok(!elsewhere.has(l.slug), `${l.slug} is also a discography or a filmography`);
+  // in bytes, not characters: the ivy alone is about 150 kB
+  for (const u of gamesPages) assert.ok(Buffer.byteLength(page(u)) < 200_000, `${u} is ${Buffer.byteLength(page(u))} bytes`);
+});
+
+test("the games pages count what is really there", () => {
+  const n = games.map.counts;
+  const meta = (url) => textOf(page(url).match(/<p class="meta meta-line">([\s\S]*?)<\/p>/)[1]);
+  const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  assert.equal(meta("/collections/games/"), `${plural(games.collections.length, "collection", "collections")} · ${plural(games.games.length, "game", "games")} · ${plural(games.ludographies.length, "ludography", "ludographies")} · ${plural(n.machines, "machine", "machines")}`);
+  for (const c of games.collections) {
+    for (const prefix of ["", "/pt"]) assert.equal([...page(`${prefix}/collections/games/${c.slug}/`).matchAll(/<li><a href=/g)].length, c.entries.length, `${prefix} ${c.slug}: entries shown`);
+    assert.match(meta(`/collections/games/${c.slug}/`), new RegExp(`^a game collection · ${c.entries.length} entr(y|ies) · planted`), c.slug);
+    assert.match(meta(`/pt/collections/games/${c.slug}/`), new RegExp(`^uma coleção de jogos · ${c.entries.length} entradas? · plantada`), c.slug);
+  }
+  for (const l of games.ludographies) {
+    const rows = [...page(`/collections/${l.slug}/`).matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    assert.equal(rows, games.map.rowCount(l.sections), l.slug);
+  }
+  for (const id of games.pages.seriesPages) {
+    const rows = [...page(`/collections/games/series/${id}/`).matchAll(/<tr><td class="quiet">\d{4}<\/td>/g)].length;
+    assert.equal(rows, games.map.rowCount(games.map.seriesById[id].sections), id);
+  }
+  // the a-to-z names every game once, in each language, across its pages
+  for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
+    const html = games.map.parts[code].map((p) => page(`${prefix}/collections/games/a-to-z/${p.url}`)).join("");
+    assert.equal([...html.matchAll(/<li><a href=/g)].length, games.games.length, `${prefix} a-to-z`);
+    for (const g of games.games) assert.ok(html.includes(`>${esc(games.map.nameOf(g, code)).replace(/"/g, "&quot;")}</a>`), `${prefix} ${g.id}`);
+  }
+});
+
+test("only the owner's favourites are marked, and nothing claims a game was played or owned", () => {
+  const favs = new Set(games.pages.favourites.games);
+  const favSeries = new Set(games.pages.favourites.series);
+  for (const c of games.collections) {
+    for (const [prefix, word] of [["", "favourite"], ["/pt", "favorito"]]) {
+      const marks = [...page(`${prefix}/collections/games/${c.slug}/`).matchAll(new RegExp(`<b>${word}</b>`, "g"))].length;
+      assert.equal(marks, c.entries.filter((e) => (e.series ? favSeries.has(e.series) : favs.has(e.id))).length, `${prefix} ${c.slug}`);
+    }
+  }
+  for (const url of gamesPages) {
+    const text = textOf(page(url));
+    assert.doesNotMatch(text, /★|☆|\b\d+(\.\d)?\s*\/\s*(5|10|100)\b|\bhours played\b|\bhoras jogadas\b|\bachievements? unlocked\b|\btattoo|\btatuage/i, url);
+    assert.doesNotMatch(text, /\bI (played|finished|beat|own|owned|bought)\b|\b(joguei|terminei|zerei|comprei|tenho o|tenho a)\b/i, `${url}: a claim about the owner's playing or owning`);
+  }
+});
+
+test("the owner's game lines appear word for word", () => {
+  const OWNER = {
+    games: {
+      "dark-souls": "a game that understands the difference between being alone and being lonely.",
+      cuphead: "decades of animation history disguised as a very effective way to lose your patience.",
+      "red-dead-redemption-2": "sometimes the best thing to do in this game is nothing at all.",
+      "blue-prince": "a good reminder that getting lost can be the point.",
+      minecraft: "a surprisingly convincing argument for giving people tools instead of instructions.",
+      "outer-wilds": "knowledge is the only upgrade that really matters.",
+      "disco-elysium": "finally, a role-playing game where thinking too much is an actual mechanic.",
+    },
+    series: {
+      "resident-evil": "apparently, being a police officer requires an unreasonable amount of puzzle-solving.",
+      "little-nightmares": "childhood fears, with considerably better art direction.",
+      "final-fantasy": "a series that keeps reinventing what its own name means.",
+      "the-legend-of-zelda": "curiosity is probably the most useful item in the inventory.",
+      "silent-hill": "a town that seems to know considerably more about its visitors than it should.",
+    },
+  };
+  const shown = (html, line) => [esc(line), line].some((l) => html.includes(l));
+  for (const [id, line] of Object.entries(OWNER.games)) {
+    const g = games.map.byId[id];
+    assert.ok(g, id);
+    assert.equal(g.note?.en, line, id);
+    assert.ok(g.owner, `${id}: marked as the owner's`);
+    const where = games.map.collectionsOf[id] || [];
+    assert.ok(where.some((slug) => shown(page(`/collections/games/${slug}/`), line)), `${id}: shown in a collection`);
+    if (games.pages.specials.includes(id)) assert.ok([esc(line), line].some((l) => page(`/collections/games/${id}/`).includes(`<p class="note">${l}</p>`)), `${id}: its page's margin note`);
+  }
+  for (const [id, line] of Object.entries(OWNER.series)) {
+    const s = games.map.seriesById[id];
+    assert.ok(s, id);
+    assert.equal(s.note?.en, line, id);
+    assert.ok(s.owner, `${id}: marked as the owner's`);
+    assert.ok([esc(line), line].some((l) => page(`/collections/games/series/${id}/`).includes(`<p class="note">${l}</p>`)), `series ${id}: its page's margin note`);
+  }
+  // no other line claims to be the owner's
+  for (const g of games.games) if (g.owner) assert.ok(OWNER.games[g.id], `${g.id}: owner mark`);
+  for (const s of games.series) if (s.owner) assert.ok(OWNER.series[s.id], `series ${s.id}: owner mark`);
+});
+
+test("made in brazil lists only games developed in Brazil", () => {
+  const c = games.collections.find((x) => x.slug === "made-in-brazil");
+  assert.ok(c);
+  for (const e of c.entries) if (e.id) assert.ok(games.map.byId[e.id].br, `${e.id}: not marked as developed in Brazil`);
 });

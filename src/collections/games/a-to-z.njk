@@ -1,0 +1,22 @@
+---js
+{
+  pagination: { data: "eras", size: 1, alias: "part" },
+  eras: [0, 1, 2, 3, 4],
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/a-to-z/${data?.games?.map?.parts?.en?.[data?.part]?.url ?? ""}`,
+  column: 520,
+  trail: ["collections", "games"],
+  creature: "earthworm",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  alphabet: "abcdefghijklmnopqrstuvwxyz",
+  eleventyComputed: {
+    // the first page is the one the other pages name; the others say their era
+    title: (data) => `${data?.games?.pages?.aToZ?.title?.[data?.t?.code]}${data?.part ? `: ${data?.games?.map?.parts?.[data?.t?.code]?.[data?.part]?.label}` : ""}`,
+    here: (data) => data?.games?.pages?.aToZ?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.kinds?.list,
+    mark: (data) => data?.t?.gamesCount?.(data?.games?.map?.parts?.en?.[data?.part]?.count),
+  },
+}
+---
+{#- Every game in the games pages, a to z, in pages by era. The same file lives in src/pt/. -#}
+{% include "games/a-to-z.njk" %}

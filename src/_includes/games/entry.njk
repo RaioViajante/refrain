@@ -1,0 +1,10 @@
+{#- One entry in a collection: a game (`e.g`) or a series (`e.s`), with the entry's own line, or else the game's. -#}
+{%- if e.s -%}
+{%- set s = e.s -%}
+{%- set line = e.line[t.code] if e.line else (s.note[t.code] if s.note else "") -%}
+<li><a href="{{ games.map.seriesHref(s, lang) }}">[ {{ games.map.nameOf(s, t.code) }} ]</a> <small>{{ t.seriesWord }} · {{ t.since(s.from) }} · {{ s.by | join(", ") }}{% if games.map.isFavSeries(s) %} · <b>{{ t.favourite }}</b>{% endif %}</small>{% if line %}<br><small>{{ line | prose | safe }}</small>{% endif %}</li>
+{%- else -%}
+{%- set g = e.g -%}
+{%- set line = e.line[t.code] if e.line else (g.note[t.code] if g.note else "") -%}
+<li><a href="{{ games.map.hrefOf(g, lang) }}">[ {{ games.map.nameOf(g, t.code) }} ]</a> <small>{% include "games/facts.njk" %}{% if games.map.isFav(g) %} · <b>{{ t.favourite }}</b>{% endif %}</small>{% if line %}<br><small>{{ line | prose | safe }}</small>{% endif %}</li>
+{%- endif -%}

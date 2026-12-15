@@ -1,0 +1,13 @@
+{%- set L = t.code -%}
+{%- set P = games.pages.machines -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.machinesCount(games.map.counts.machines) }} · {{ t.pages(games.machines.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+{%- for m in games.machines %}
+<h3>{{ m.title[L] }}</h3>
+<p class="links"><a href="{{ t.gamesUrl }}machines/{{ m.slug }}/">[ {{ m.title[L] }} ]</a> <small>{{ t.machinesCount(m.platforms.length) }}</small></p>
+<p class="fine">{% for p in m.platforms %}<a href="{{ t.gamesUrl }}machines/{{ m.slug }}/#{{ p.id }}">{{ p.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{%- endfor %}
+<p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

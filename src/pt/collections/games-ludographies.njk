@@ -1,0 +1,31 @@
+---js
+{
+  layout: "layouts/ludography.njk",
+  pagination: { data: "games.ludographies", size: 1, alias: "l", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/${data?.l?.slug}/`,
+  trail: ["collections", "games"],
+  eleventyComputed: {
+    title: (data) => data?.t?.ludographyTitle?.(data?.l?.name, data?.l?.kind),
+    here: (data) => data?.l?.name,
+    creature: (data) => data?.l?.creature,
+    planted: (data) => data?.l?.started,
+    tended: (data) => data?.l?.tended,
+    sections: (data) => data?.l?.sections,
+    connected: (data) => data?.l?.connected,
+    elsewhere: (data) => data?.l?.elsewhere,
+    ivySeed: (data) => data?.l?.ivySeed,
+    references: (data) => data?.l?.references,
+    linksTo: (data) => data?.l?.connected,
+    kind: (data) => (data?.l?.kind === "composer" ? data?.t?.gameKinds?.scores : data?.t?.gameKinds?.ludography),
+    mark: (data) => (data?.l?.kind === "composer" ? data?.t?.scoresMark : data?.t?.ludographyMark),
+  },
+}
+---
+{#- One page per ludography in src/_data/games/ludographies.js. The same file lives in src/pt/: the language comes from the folder. -#}
+{%- set L = t.code -%}
+<p class="note">{{ l.note[L] | prose | safe }}</p>
+<p>{{ l.intro[L] | prose | safe }}</p>
+{%- for m in l.more %}
+<p>{{ m[L] | prose | safe }}</p>
+{%- endfor %}
+<p class="fine">{{ t.scopeLabel }} {{ l.scope[L] | prose | safe }}</p>

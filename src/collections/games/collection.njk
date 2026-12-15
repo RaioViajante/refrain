@@ -1,0 +1,21 @@
+---js
+{
+  pagination: { data: "games.collections", size: 1, alias: "c", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/${data?.c?.slug}/`,
+  column: 600,
+  trail: ["collections", "games"],
+  creature: "caterpillar",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.c?.title?.[data?.t?.code],
+    linksTo: (data) => data?.c?.see,
+    kind: (data) => data?.t?.gameKinds?.gameCollection,
+    mark: (data) => data?.t?.entriesCount?.(data?.c?.entries?.length),
+    ivySeed: (data) => data?.c?.ivySeed,
+    recentOrder: (data) => ({ "dont-you-dare-go-hollow": 0.2, "made-in-brazil": 0.5 })[data?.c?.slug],
+  },
+}
+---
+{#- One page per game collection in src/_data/games/collections.js. The same file lives in src/pt/: the language comes from the folder. -#}
+{% include "games/collection.njk" %}

@@ -1,0 +1,2 @@
+{#- A game's facts in a list: the year, the developer, the platforms of its first release, and what it is when it is not simply a released game. `g` is the game. -#}
+{{ t.gameYear(g) }} · {{ g.dev | join(", ") }}{% if g.on.length %} · {{ g.on | join(", ") }}{% endif %}{% if g.form %} · {{ t.gameForms[g.form] }}{% endif %}{% if g.status %} · {{ t.gameStatus[g.status] }}{% endif %}{% if g.free %} · {{ t.free }}{% endif %}

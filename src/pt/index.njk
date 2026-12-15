@@ -44,7 +44,7 @@ description: refrain, um jardim digital. coisas às quais vale voltar.
 
 <h3>coleções</h3>
 <p class="links" style="margin-bottom: 22px">
-{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/brazilian-records/", "/collections/music/brazilian-songs/", "/collections/music/artists-a-to-z/", "/collections/cinema/", "/collections/cinema/worth-revisiting/", "/collections/cinema/watchlist/", "/collections/cinema/a-to-z/"] | pagesAt(collections.all, lang) %}
+{%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/brazilian-records/", "/collections/music/brazilian-songs/", "/collections/music/artists-a-to-z/", "/collections/cinema/", "/collections/cinema/worth-revisiting/", "/collections/cinema/watchlist/", "/collections/cinema/a-to-z/", "/collections/games/", "/collections/games/a-to-z/", "/collections/games/machines/"] | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 {%- endfor %}
 </p>

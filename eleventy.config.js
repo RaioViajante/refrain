@@ -104,6 +104,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("filmParts", (sections, lang) =>
     (sections || []).map((s) => i18n[lang].filmSections[s.kind](s.works.length)),
   );
+  // A ludography's games counted by role: ["9 directed", "3 produced"].
+  eleventyConfig.addFilter("ludoParts", (sections, lang) =>
+    (sections || []).map((s) => i18n[lang].ludoSections[s.kind](s.works.length)),
+  );
 
   // Pages that can be wandered to: every planted page in the garden and in
   // collections.

@@ -1,0 +1,19 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/machines/`,
+  column: 520,
+  trail: ["collections", "games"],
+  creature: "shell",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  recentOrder: 0.4,
+  eleventyComputed: {
+    title: (data) => data?.games?.pages?.machines?.title?.[data?.t?.code],
+    here: (data) => data?.games?.pages?.machines?.here?.[data?.t?.code],
+    kind: (data) => data?.t?.gameKinds?.machines,
+    mark: (data) => data?.t?.machinesCount?.(data?.games?.map?.counts?.machines),
+  },
+}
+---
+{#- The machines we play on: one line per page of machines. The same file lives in src/pt/. -#}
+{% include "games/machines-index.njk" %}

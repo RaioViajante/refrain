@@ -1,0 +1,20 @@
+---js
+{
+  pagination: { data: "games.machines", size: 1, alias: "m", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/games/machines/${data?.m?.slug}/`,
+  column: 600,
+  trail: ["collections", "games"],
+  creature: "shell",
+  planted: "14 dec 2026",
+  tended: "14 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.m?.title?.[data?.t?.code],
+    linksTo: (data) => data?.m?.see,
+    kind: (data) => data?.t?.gameKinds?.machines,
+    mark: (data) => data?.t?.machinesCount?.(data?.m?.platforms?.length),
+    ivySeed: (data) => data?.m?.ivySeed,
+  },
+}
+---
+{#- One page per maker or family of machines in src/_data/games/machines.js. The same file lives in src/pt/. -#}
+{% include "games/machines.njk" %}

@@ -1,0 +1,85 @@
+{%- set L = t.code -%}
+{%- set P = games.pages.index -%}
+{%- set n = games.map.counts -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.collectionsCount(n.collections) }} · {{ t.gamesCount(n.games) }} · {{ t.ludographies(n.ludographies) }} · {{ t.machinesCount(n.machines) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] }}</p>
+<h3>{{ P.headings.collections[L] }}</h3>
+<div class="links">
+{%- for c in games.collections %}
+<a href="{{ t.gamesUrl }}{{ c.slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.entriesCount(c.entries.length) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.specials[L] }}</h3>
+<div class="links">
+{%- for id in games.pages.specials %}
+{%- set g = games.map.byId[id] %}
+<a href="{{ t.gamesUrl }}{{ id }}/">[ {{ games.map.nameOf(g, L) }} ]</a>
+<small>{{ g.year }} · {{ g.dev | join(", ") }}{% if games.map.isFav(g) %} · {{ t.favourite }}{% endif %}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.series[L] }}</h3>
+<div class="links">
+{%- for id in games.pages.seriesPages %}
+{%- set s = games.map.seriesById[id] %}
+<a href="{{ t.gamesUrl }}series/{{ id }}/">[ {{ games.map.nameOf(s, L) }} ]</a>
+<small>{{ t.since(s.from) }} · {{ t.gamesCount(games.map.rowCount(s.sections)) }}{% if games.map.isFavSeries(s) %} · {{ t.favourite }}{% endif %}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.lists[L] }}</h3>
+<div class="links">
+<a href="{{ t.gamesUrl }}a-to-z/">[ {{ games.pages.aToZ.title[L] }} ]</a>
+<small>{{ t.gamesCount(n.games) }}</small>
+</div>
+<h3>{{ P.headings.people[L] }}</h3>
+<p class="note">{{ P.ludographiesNote[L] }}</p>
+<div class="links">
+{%- for l in games.map.people %}
+<a href="{{ ('/collections/' + l.slug + '/') | localUrl(lang) }}">[ {{ l.name }} ]</a>
+<small>{{ l.sections | ludoParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.studios[L] }}</h3>
+<div class="links">
+{%- for l in games.map.studios %}
+<a href="{{ ('/collections/' + l.slug + '/') | localUrl(lang) }}">[ {{ l.name }} ]</a>
+<small>{{ l.sections | ludoParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.composers[L] }}</h3>
+<p class="note">{{ P.composersNote[L] }}</p>
+<div class="links">
+{%- for l in games.map.composers %}
+<a href="{{ ('/collections/' + l.slug + '/') | localUrl(lang) }}">[ {{ l.name }} ]</a>
+<small>{{ l.sections | ludoParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.machines[L] }}</h3>
+<div class="links">
+<a href="{{ t.gamesUrl }}machines/">[ {{ games.pages.machines.title[L] }} ]</a>
+<small>{{ t.machinesCount(n.machines) }}</small>
+{%- for m in games.machines %}
+<a href="{{ t.gamesUrl }}machines/{{ m.slug }}/">[ {{ m.title[L] }} ]</a>
+<small>{{ t.machinesCount(m.platforms.length) }}</small>
+{%- endfor %}
+</div>
+{%- if games.pages.connections.length %}
+<h3>{{ P.headings.connections[L] }}</h3>
+<div class="links">
+{%- for p in games.pages.connections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if games.pages.garden.length %}
+<h3>{{ P.headings.garden[L] }}</h3>
+<ul class="plain">
+{%- for p in games.pages.garden | pagesAt(collections.all, lang) %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+<p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.allCollections }}</a></p>

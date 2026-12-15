@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+column: 600
+trail: [collections, games]
+---
+{#- A page about a series, named by `series` (its id in src/_data/games/series.js).
+    The page's text tells the story; the sections, from the data, list the
+    games by kind, never mixed, and say what they count. -#}
+{%- set L = t.code -%}
+{%- set s = games.map.seriesById[series] -%}
+{%- set count = games.map.rowCount(s.sections) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ kind }} · {{ t.since(s.from) }} · {{ s.by | join(", ") }} · {{ t.gamesCount(count) }}{% if games.map.isFavSeries(s) %} · {{ t.favourite }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
+<hr>
+<div class="prose">
+{{ content | safe }}
+</div>
+<p class="fine">{{ t.scopeLabel }} {{ s.scope[L] | prose | safe }}</p>
+{%- for sec in s.sections %}
+<h3>{{ t.seriesSectionTitles[sec.kind] }}</h3>
+{%- set rows = sec.works %}
+{% include "games/rows.njk" %}
+{%- endfor %}
+<hr style="margin-top: 22px">
+{%- if references %}
+<h3>{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in references %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- set near = games.map.around(s.sections, s.id) %}
+{%- set colls = games.map.collectionsAroundSeries(s) %}
+{%- if colls.length or near.series.length %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for slug in colls %}
+{%- set c = games.collections | where("slug", slug) | first %}
+<a href="{{ t.gamesUrl }}{{ slug }}/">[ {{ c.title[L] }} ]</a>
+<small>{{ t.gameKinds.gameCollection }}</small>
+{%- endfor %}
+{%- for id in near.series %}
+<a href="{{ t.gamesUrl }}series/{{ id }}/">[ {{ games.map.nameOf(games.map.seriesById[id], L) }} ]</a>
+<small>{{ t.gameKinds.series }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if s.wiki or s.link %}
+<h3>{{ t.elsewhere }}</h3>
+<p class="links">{% if s.wiki %}<a href="https://en.wikipedia.org/wiki/{{ s.wiki }}">[ {{ t.onWikipedia(games.map.nameOf(s, L)) }} ]</a>{% else %}<a href="{{ s.link }}">[ {{ t.officialPage(games.map.nameOf(s, L)) }} ]</a>{% endif %}</p>
+{%- endif %}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- if linksOut.length or linksIn.length %}
+<h3>{{ t.connected }}</h3>
+{%- if linksOut.length %}
+<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
+<ul class="plain">
+{%- for p in linksOut %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if linksIn.length %}
+<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
+<ul class="plain">
+{%- for p in linksIn %}
+<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endif %}
+<p class="onward"><a href="{{ t.gamesUrl }}">{{ t.back(t.games) }}</a></p>

@@ -39,6 +39,14 @@ creature: bee
 <div class="links">
 {%- for f in cinema.filmographies %}
 <a href="{{ ('/collections/' + f.slug + '/') | localUrl(lang) }}">[ {{ f.person }} ]</a>
-<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ f.sections | filmParts(lang) | join(" · ") }}</small>
+<small>{{ f.sections | filmParts(lang) | join(" · ") }}</small>
+{%- endfor %}
+</div>
+<h3>games</h3>
+<p class="note">ludographies of the people and studios, and the composers, are on the games page.</p>
+<div class="links">
+{%- for p in ["/collections/games/", "/collections/games/a-to-z/", "/collections/games/machines/"] | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+<small{% if loop.last %} style="margin-bottom: 22px"{% endif %}>{{ p.url | pageMark(collections.all) }}</small>
 {%- endfor %}
 </div>
