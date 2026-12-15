@@ -29,13 +29,14 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 
 ## 5. The design
 
-- Paper `#F5E7DC`, ink `#1E1E1E`, links `#7A2A12`, rules `#9E9A97`, ivy `#1F4513` → `#7DB451`. Verdana, no web fonts. Links are written `[ like this ]`.
-- One stylesheet, `src/assets/style.css`. Three widths: desktop, margin notes inline below 900 px, phones below 600 px (as drawn in the mobile mockups).
-- The ivy is grown by `lib/ivy.js` from each page's URL; the 404 page's ivy wilts. Each page has its own creature at the foot (`src/_includes/creatures/`).
+- The design is v2 (the owner's redesign, 2026-12-14, exported as `Refrain-v2.zip`, with its guide `DESIGN.md`). Linen paper `#EDE8DE`, ink `#1E1E1E`, ink-blue links `#2A4A8C`, visited links faded plum `#6A3A78`, stone rules `#A8A39A`, boxes `#E4DED2` / `#D9D2C4`, bark `#3B3129`, dry leaves `#A27846`. Verdana, no web fonts. Links are plain and underlined; older texts write them `[ like this ]`, and the build takes the brackets off (`lib/links.js`).
+- Native HTML wherever it fits: `<details>`, `<progress>`, `<table>`, `<dl>`. A page's growth is its bullet in lists (`ul.m`, `li.seed` ○ / `li.bud` ■ / `li.ever` ●); notes carry an infobox; the foot has three columns ("the garden today", counted from the pages; "wander"; "elsewhere").
+- One stylesheet, `src/assets/style.css`. Columns of 480, 520 or 600 px. Margin notes sit beside the column where the margin has room for them (from 1041 px, or 1161 px beside the wider columns) and move into the text below that; phones below 640 px.
+- Dry branches are grown at the top and the foot of every page by `lib/twigs.js` (a port of the design's `twigs2.py`) from each page's English URL; the 404 page shows the design's dry tree. Each page has its own creature at the foot (`src/_includes/creatures/`).
 - A link appears only once the page it leads to is published: no visible link leads to the 404 page, and an element with no real destination yet (a section, a list entry, the random link, rss, the web ring) stays hidden (the owner's decision, 2026-12-13; `pnpm check` enforces it). `lib/links.js` still sends a link to a missing page to the 404 page in the page's language, as a safety net. Portuguese pages link only to `/pt/` pages, except the language switch.
 - Links to other sites are welcome (a garden of discoveries and references), as long as they are sound and safe: absolute `https` URLs, with no credentials, and `rel="noopener"` if they open a new tab (`pnpm check` checks them). Only `<a>` may point elsewhere: pages load nothing from other origins. Authorship is credited as RaioViajante, linked to <https://raioviajante.com/>.
-- The ivy is never scaled up on wide screens: mirrored copies continue it to either side.
-- Accessibility: keyboard focus visible, decorative ivy hidden from assistive technology, `lang` set to the page's language.
+- The branches are drawn once for desktop (1280 px wide) and once for phones (390 px). They are never scaled up on wide screens: mirrored copies continue them to either side.
+- Accessibility: keyboard focus visible, decorative branches hidden from assistive technology, `lang` set to the page's language.
 
 ## 6. Engineering
 
