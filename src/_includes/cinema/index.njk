@@ -1,3 +1,4 @@
+{%- from "macros.njk" import grown -%}
 {%- set L = t.code -%}
 {%- set P = cinema.pages.index -%}
 {%- set n = cinema.map.counts -%}
@@ -48,9 +49,9 @@
 {%- endif %}
 {%- if cinema.pages.garden.length %}
 <h3>{{ P.headings.garden[L] }}</h3>
-<ul class="plain">
+<ul class="m">
 {%- for p in cinema.pages.garden | pagesAt(collections.all, lang) %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
+{{ grown(p.url, p.title, p.mark) }}
 {%- endfor %}
 </ul>
 {%- endif %}

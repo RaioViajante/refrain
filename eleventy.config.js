@@ -1,7 +1,8 @@
-import { ivyTop, ivyBranch, hashSeed } from "./lib/ivy.js";
+import { hashSeed } from "./lib/seed.js";
+import { bands } from "./lib/twigs.js";
 import { wander } from "./lib/wander.js";
-import { plantLinks, holdBrackets } from "./lib/links.js";
-import { archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl } from "./lib/garden.js";
+import { plantLinks, unbracket, holdTail } from "./lib/links.js";
+import { archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl, growthClass, gardenToday, sectionOf, sections } from "./lib/garden.js";
 import { readFileSync } from "node:fs";
 import i18n from "./src/_data/i18n.js";
 import creatureTitles from "./src/_data/creatures.js";
@@ -12,13 +13,17 @@ const notFoundFor = (url) => (isPt(url) ? "/pt/404.html" : "/404.html");
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/style.css": "style.css" });
+  // The icons and the share image, drawn with the design (v2).
+  eleventyConfig.addPassthroughCopy({ "src/assets/icons": "icons", "src/assets/icons/favicon.ico": "favicon.ico" });
   eleventyConfig.addWatchTarget("./lib/");
 
-  // The ivy at the top of each page, grown from the page's own URL.
-  eleventyConfig.addShortcode("ivy", (url, wilted = false) =>
-    ivyTop(url, "wide", wilted) + ivyTop(url, "narrow", wilted),
+  // The dry branches at the top and the foot of each page, grown from the
+  // page's English URL (lib/twigs.js).
+  eleventyConfig.addShortcode("twigs", (url, where) => bands(url, where));
+  // The dry tree of the 404 page, as the design drew it.
+  eleventyConfig.addShortcode("tree", (label) =>
+    `<svg class="tree404" role="img" aria-label="${label}" viewBox="10 34 250 206" width="300" height="247">${readFileSync("src/_includes/tree-404.svg", "utf8").trim()}</svg>`,
   );
-  eleventyConfig.addShortcode("ivyBranch", (url, label, title) => ivyBranch(url, label, title));
 
   // The creature at the foot of a page. The drawings carry their English
   // words; in Portuguese they say theirs from src/_data/creatures.js.
@@ -61,6 +66,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("shortDate", shortDate);
   eleventyConfig.addFilter("ptDate", ptDate);
   eleventyConfig.addFilter("localUrl", localUrl);
+  // The design (v2): growth bullets, the counts at the foot, the section a
+  // page belongs to, and the "contents" box of a page's sections.
+  eleventyConfig.addFilter("growthClass", growthClass);
+  eleventyConfig.addFilter("gardenToday", gardenToday);
+  eleventyConfig.addFilter("sectionOf", sectionOf);
+  eleventyConfig.addFilter("sections", sections);
 
   // The small mark a page carries in lists: its count, or how grown it is.
   eleventyConfig.addFilter("pageMark", (url, items) => {
@@ -111,7 +122,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addTransform("plant-links", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return holdBrackets(plantLinks(content, knownUrls, notFoundFor(this.page.url)));
+    return holdTail(unbracket(plantLinks(content, knownUrls, notFoundFor(this.page.url))));
   });
 
   // Small on purpose: no JavaScript ever reaches the browser.

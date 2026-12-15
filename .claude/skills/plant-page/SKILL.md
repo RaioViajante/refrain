@@ -44,7 +44,7 @@ Rules:
 - **Dates:** `14 feb 2025` in fields, `09 dec 2026` in history, as the existing pages do.
 - **Creature:** use one of `src/_includes/creatures/`. A new creature needs its SVG (with an English `<title>`) and its Portuguese caption in `src/_data/creatures.js`.
 - **Margin note:** `<p class="note">…</p>`, placed just before the paragraph it belongs to.
-- **Links:** write them as `[ like this ]`, and only to pages that are published, or planted in the same pull request. No visible link may lead to the 404 page (the owner's decision, 2026-12-13); `pnpm check` fails if one does. A related page that is not planted yet is left out, not linked.
+- **Links:** write them plainly, as `<a href="/garden/x/">like this</a>` (older pages write `[ like this ]`; the build takes the brackets off), and only to pages that are published, or planted in the same pull request. No visible link may lead to the 404 page (the owner's decision, 2026-12-13); `pnpm check` fails if one does. A related page that is not planted yet is left out, not linked.
 - **Raw HTML in Markdown** stays raw (`<p class="note">`, `<sup><a href="#r1">1</a></sup>`). In YAML, write `&` plainly; Nunjucks escapes it.
 
 ## 3. Write the Portuguese page

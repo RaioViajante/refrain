@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-column: 520
+column: 600
 trail: [collections, cinema]
 ---
 {#- A page about one work, named by `work` (its id in src/_data/cinema/works.js).
@@ -9,21 +9,43 @@ trail: [collections, cinema]
 {%- set L = t.code -%}
 {%- set w = cinema.map.byId[work] -%}
 {%- set st = cinema.map.statusOf(w) -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
 <h1 class="has-meta">{{ title }}</h1>
-<p class="meta meta-line">{{ t.workKind(w) }} · {{ t.dates(w) or w.year }} · {{ t.credit(w) }}{% if st %} · {{ t.workStatus[st] }}{% endif %} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }} · <b>{{ growth }}</b></p>
-<hr>
-<div class="prose">
-{{ content | safe }}
-</div>
-<hr style="margin-top: 22px">
-{%- if references %}
-<h3>{{ t.references }}</h3>
-<ol class="refs">
-{%- for ref in references %}
-<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
-{%- endfor %}
-</ol>
+<p class="from">{{ t.workKind(w) }} · {{ t.dates(w) or w.year }} · {{ t.credit(w) }}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ cinema.map.nameOf(w, L) }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ t.workKind(w) }}</td></tr>
+<tr><th scope="row">{{ t.box.year }}</th><td>{{ w.year }}</td></tr>
+{%- if st %}
+<tr><th scope="row">{{ t.box.status }}</th><td>{{ t.workStatus[st] }}</td></tr>
 {%- endif %}
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
+<div class="prose">
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
+</div>
+{{ referenceList(t, references) }}
 {%- set inColl = cinema.map.collectionsOf[w.id] or [] %}
 {%- set inFilm = cinema.map.filmographiesOf[w.id] or [] %}
 {%- if inColl.length or inFilm.length %}
@@ -45,25 +67,5 @@ trail: [collections, cinema]
 <h3>{{ t.elsewhere }}</h3>
 <p class="links">{% if w.lbx %}<a href="https://letterboxd.com/film/{{ w.lbx }}/">[ {{ t.onLetterboxd(cinema.map.nameOf(w, L)) }} ]</a>{% else %}<a href="https://www.themoviedb.org/{{ w.tmdb }}">[ {{ t.onTmdb(cinema.map.nameOf(w, L)) }} ]</a>{% endif %}</p>
 {%- endif %}
-{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
-{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
-{%- if linksOut.length or linksIn.length %}
-<h3>{{ t.connected }}</h3>
-{%- if linksOut.length %}
-<p class="meta fine" style="margin: 0 0 6px">{{ t.linksTo }}</p>
-<ul class="plain">
-{%- for p in linksOut %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- if linksIn.length %}
-<p class="meta fine" style="margin: {{ '14px' if linksOut.length else '0' }} 0 6px">{{ t.linkedFrom }}</p>
-<ul class="plain">
-{%- for p in linksIn %}
-<li><a href="{{ p.url }}">[ {{ p.title }} ]</a> <small>{{ p.mark }}</small></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- endif %}
+{{ connectedPages(t, linksOut, linksIn) }}
 <p class="onward"><a href="{{ t.cinemaUrl }}">{{ t.back(t.cinema) }}</a></p>

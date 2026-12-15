@@ -12,7 +12,7 @@ export default {
     if (typeof url !== "string") return url;
     return PT.test(url) ? url.replace(PT, "") : `/pt${url}`;
   },
-  // the page's address in English: both languages grow the same ivy. A page
-  // whose ivy would hang over its text may give another seed (ivySeed).
+  // the page's address in English: both languages grow the same branches.
+  // A page may give another seed (ivySeed, a name kept from the ivy).
   seedUrl: (data) => data.ivySeed || (typeof data.page.url === "string" ? data.page.url.replace(PT, "") : ""),
 };

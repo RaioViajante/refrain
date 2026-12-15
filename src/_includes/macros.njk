@@ -1,0 +1,66 @@
+{#- A page in a list, with how grown it is as its bullet (○ ■ ●). A mark
+    that is not a growth (a count, a kind) is shown in small type instead;
+    `after` is anything that follows the link, already escaped. -#}
+{% macro grown(url, title, mark, after) -%}
+{%- set g = mark | growthClass -%}
+<li class="{{ g or 'na' }}"><a href="{{ url }}">{{ title }}</a>{% if g %}<span class="vh"> ({{ mark }})</span>{% elif mark %} <small>{{ mark }}</small>{% endif %}{{ after | safe if after }}</li>
+{%- endmacro %}
+
+{#- "connected pages": what this page links to, and what links here. -#}
+{% macro connectedPages(t, linksOut, linksIn) -%}
+{%- if linksOut.length or linksIn.length %}
+<h3>{{ t.connected }}</h3>
+{%- if linksOut.length %}
+<p class="fine" style="margin: 0 0 4px">{{ t.linksTo }}</p>
+<ul class="m" style="margin-top: 0">
+{%- for p in linksOut %}
+{{ grown(p.url, p.title, p.mark) }}
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if linksIn.length %}
+<p class="fine" style="margin: {{ '12px' if linksOut.length else '0' }} 0 4px">{{ t.linkedFrom }}</p>
+<ul class="m" style="margin-top: 0">
+{%- for p in linksIn %}
+{{ grown(p.url, p.title, p.mark) }}
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endif %}
+{%- endmacro %}
+
+{#- the "contents" box of a page's sections -#}
+{% macro contentsBox(t, toc) -%}
+<div class="toc"><b>{{ t.contents }}</b>
+<ol>
+{%- for s in toc %}
+<li><a href="#{{ s.id }}">{{ s.title | safe }}</a></li>
+{%- endfor %}
+</ol></div>
+{%- endmacro %}
+
+{#- a page's history, folded -#}
+{% macro historyOf(t, items, times) -%}
+{%- if items %}
+<details>
+<summary>{{ t.history(times or items.length) }}</summary>
+<ul>
+{%- for h in items %}
+<li>{{ h.date }} — {{ h.what | safe }}</li>
+{%- endfor %}
+</ul>
+</details>
+{%- endif %}
+{%- endmacro %}
+
+{#- the references at the foot of a page -#}
+{% macro referenceList(t, refs) -%}
+{%- if refs %}
+<h3 id="references">{{ t.references }}</h3>
+<ol class="refs">
+{%- for ref in refs %}
+<li{% if ref.id %} id="{{ ref.id }}"{% endif %}>{{ ref.text | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+{%- endmacro %}

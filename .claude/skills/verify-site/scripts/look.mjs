@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Looks at every page of the built site in a real browser, at several widths,
-// and reports what tests on HTML cannot see: sideways scrolling, ivy hanging
-// over the text, a link breaking with a tiny fragment on a line of its own,
+// and reports what tests on HTML cannot see: sideways scrolling, margin notes
+// cut off or over the text, a link breaking with a tiny fragment on a line of its own,
 // console errors. Saves a full-page screenshot of each page at each width.
 //
 // Playwright is not a dependency of the site. Install it somewhere disposable
@@ -62,18 +62,15 @@ for (const width of widths) {
       const sw = document.documentElement.scrollWidth;
       if (sw > innerWidth) issues.push(`scrolls sideways (${sw}px wide)`);
 
-      const ivy = [...document.querySelectorAll("svg.ivy")].find((s) => getComputedStyle(s).display !== "none");
-      const top = document.querySelector(".top");
-      if (ivy && top) {
-        // only the leaves above the column of text: at the edges the ivy may hang lower
-        const column = top.getBoundingClientRect();
-        let lowest = 0;
-        for (const leaf of ivy.querySelectorAll("use")) {
-          const r = leaf.getBoundingClientRect();
-          if (r.width && r.right > column.left && r.left < column.right) lowest = Math.max(lowest, r.bottom);
-        }
-        const textTop = column.top;
-        if (lowest > textTop + 2) issues.push(`ivy hangs ${Math.round(lowest - textTop)}px over the text`);
+      // margin notes: never cut off by the edge of the window, never over the text
+      const overlap = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+      const blocks = [...document.querySelectorAll(".v2 > :not(.note), .prose > :not(.note)")].filter((el) => !el.classList.contains("prose") && el.offsetParent);
+      for (const note of document.querySelectorAll(".note")) {
+        if (!note.offsetParent) continue;
+        const r = note.getBoundingClientRect();
+        const what = note.textContent.trim().slice(0, 40);
+        if (r.left < 0 || r.right > innerWidth) issues.push(`a margin note runs off the window: ${what}`);
+        for (const el of blocks) if (overlap(r, el.getBoundingClientRect())) issues.push(`a margin note covers the text: ${what}`);
       }
 
       for (const a of document.querySelectorAll("a")) {

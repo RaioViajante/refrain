@@ -1,31 +1,33 @@
-/* Refrain — the one stylesheet.
-   paper #F5E7DC · ink #1E1E1E · links #7A2A12 · rules #9E9A97 · ivy #1F4513 → #7DB451 */
+/* refrain — one stylesheet for the whole garden (design v2).
+   linen #EDE8DE · ink #1E1E1E · ink blue #2A4A8C · faded plum #6A3A78 (visited)
+   stone #A8A39A · box #E4DED2 / #D9D2C4 · bark #3B3129 · dry leaf #A27846 */
 
 body {
   margin: 0;
-  background: #f5e7dc;
+  background: #ede8de;
 }
 
 .paper {
   min-height: 100vh;
   box-sizing: border-box;
-  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
   overflow-x: clip;
   font-family: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif;
   font-size: 15px;
   line-height: 1.25;
   color: #1e1e1e;
-  background-color: #f5e7dc;
+  background-color: #ede8de;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.55) 0.7px, transparent 1px),
-    radial-gradient(rgba(110, 80, 60, 0.1) 0.6px, transparent 0.9px),
-    radial-gradient(rgba(255, 255, 255, 0.4) 0.6px, transparent 0.9px);
+    radial-gradient(rgba(255, 255, 255, 0.5) 0.7px, transparent 1px),
+    radial-gradient(rgba(70, 60, 50, 0.1) 0.6px, transparent 0.9px),
+    radial-gradient(rgba(255, 255, 255, 0.35) 0.6px, transparent 0.9px);
   background-size: 11px 13px, 7px 9px, 17px 19px;
   background-position: 0 0, 3px 5px, 9px 4px;
 }
 
 a {
-  color: #7a2a12;
+  color: #2a4a8c;
   text-decoration: none;
 }
 a:hover {
@@ -33,21 +35,21 @@ a:hover {
 }
 a:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #7a2a12;
+  outline: 2px solid #2a4a8c;
   outline-offset: 2px;
 }
-.home a:visited {
-  color: #5e2a4a;
-}
-.prose a {
+.v2 a {
   text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.v2 a:visited {
+  color: #6a3a78;
 }
 
 hr {
   border: 0;
-  border-top: 1px solid #9e9a97;
+  border-top: 1px solid #a8a39a;
   margin: 0;
 }
 
@@ -58,7 +60,7 @@ h1 {
   font-weight: 700;
 }
 h1.has-meta {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 h2 {
   margin: 28px 0 12px;
@@ -72,56 +74,82 @@ h3 {
   line-height: 1.25;
   font-weight: 700;
 }
+h4 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
 p {
   margin: 10px 0;
 }
 small,
 .meta {
-  color: #6f6259;
+  color: #6b655c;
 }
 pre,
 code {
-  font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
   font-size: 12.5px;
 }
 pre {
   margin: 12px 0;
   line-height: 1.35;
-  color: #3a332e;
+  color: #3a3530;
   white-space: pre;
   overflow-x: auto;
+}
+blockquote {
+  margin: 14px 0 14px 28px;
+  font-style: italic;
+  color: #3a3530;
 }
 details {
   margin: 12px 0;
 }
 summary {
   cursor: pointer;
-  color: #7a2a12;
+  color: #2a4a8c;
+}
+address {
+  font-style: normal;
+}
+/* read by screen readers, not shown: the word behind a growth bullet */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* ivy and creatures */
+/* the branches: a wide drawing on desktop, a narrow one on phones */
 
-.ivy {
+.band {
   display: block;
-  overflow: visible;
-}
-.ivy-wide {
   width: 100%;
-  height: 92px;
+  flex: none;
+  overflow: hidden;
 }
-.ivy-narrow,
-.narrow-only {
+.band-d.band-top {
+  height: 124px;
+}
+.band-m.band-top {
+  height: 96px;
+}
+.band-d.band-foot {
+  height: 84px;
+  padding-top: 28px;
+}
+.band-m.band-foot {
+  height: 64px;
+  padding-top: 28px;
+}
+.band-m {
   display: none;
-}
-.ivy-branch {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-.branch {
-  margin: 28px auto 18px;
-  display: flex;
-  justify-content: center;
 }
 
 /* the column */
@@ -129,9 +157,11 @@ summary {
 .page {
   position: relative;
   max-width: 480px;
+  width: calc(100% - 40px);
   margin: 0 auto;
   padding: 0 20px;
   box-sizing: content-box;
+  flex: 1 0 auto;
 }
 .page.w520 {
   max-width: 520px;
@@ -141,35 +171,40 @@ summary {
 }
 
 .top {
-  margin-top: 6px;
+  margin-top: 8px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
-.top p {
-  margin: 0;
+nav.site {
+  font-size: 14px;
+}
+nav.site b {
+  font-weight: 700;
 }
 .lang {
   font-size: 13px;
   white-space: nowrap;
 }
-
-.foot {
-  margin-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  font-size: 12px;
+.crumbs {
+  margin: 10px 0 0;
+  font-size: 13px;
   color: #4f4842;
 }
-.foot p {
-  margin: 0;
-  line-height: 1.5;
+.from,
+.meta-line {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-style: italic;
+  color: #4f4842;
+}
+.meta-line b {
+  color: #1e1e1e;
 }
 
-/* margin notes: beside the column on wide screens, inline below 900px */
+/* margin notes: beside the column on wide screens, in the text where there is no room */
 
 .note {
   float: right;
@@ -178,7 +213,7 @@ summary {
   margin: 3px -256px 0 0;
   font-size: 12px;
   line-height: 1.35;
-  color: #6f6259;
+  color: #6b655c;
 }
 .note::before {
   content: "\2190  ";
@@ -207,7 +242,8 @@ summary {
 .plain.roomy {
   gap: 10px;
 }
-.bullets {
+.bullets,
+.prose ul {
   margin: 0;
   padding-left: 20px;
   display: flex;
@@ -219,13 +255,6 @@ summary {
 }
 ol.bullets {
   padding-left: 24px;
-}
-.prose ul {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 .refs {
   margin: 0;
@@ -241,31 +270,41 @@ details ul {
   font-size: 13px;
 }
 
+/* how grown a page is, shown by its bullet */
+ul.m {
+  margin: 6px 0 0;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+ul.m.roomy {
+  gap: 8px;
+}
+li.seed {
+  list-style-type: circle;
+}
+li.bud {
+  list-style-type: square;
+}
+li.ever {
+  list-style-type: disc;
+}
+li.na {
+  list-style-type: "–  ";
+}
+
 /* small type */
 
-.fine {
+.fine,
+.legend {
   font-size: 13px;
-}
-.meta-line {
-  margin: 0 0 18px;
-  font-size: 13px;
-}
-.meta-line b {
-  color: #1e1e1e;
 }
 .legend {
-  margin: 6px 0 12px;
-  font-size: 13px;
-}
-.options {
-  font-size: 13px;
-  margin: 0 0 10px;
-}
-.closing {
-  margin-bottom: 22px;
+  margin: 8px 0 0;
 }
 .onward {
-  margin: 20px 0 22px;
+  margin: 22px 0;
 }
 .onward.split {
   display: flex;
@@ -274,41 +313,82 @@ details ul {
   flex-wrap: wrap;
 }
 
-/* archive */
+/* the contents box, and the garden's topics */
 
-.alphabet {
-  font-size: 14px;
-  margin: 0 0 10px;
-  word-spacing: 4px;
-}
-.alphabet span {
-  color: #9e9a97;
-}
-.letter {
-  margin: 22px 0 8px;
-}
-.graveyard {
-  font-size: 13px;
-  color: #6f6259;
-  margin-bottom: 22px;
-}
-
-/* colophon */
-
-.swatch {
+.toc {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  border: 1px solid #1e1e1e;
-  vertical-align: -1px;
-  margin-right: 6px;
+  border: 1px solid #a8a39a;
+  background: #e4ded2;
+  padding: 8px 16px 10px 14px;
+  font-size: 13px;
+  margin: 12px 0 4px;
 }
-.swatches {
-  gap: 6px;
-  font-size: 14px;
+.toc b {
+  display: block;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.toc ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.v2 .toc a {
+  text-decoration: none;
+}
+details.topic {
+  margin: 16px 0 0;
+}
+details.topic > summary {
+  font-weight: 700;
+  font-size: 17px;
+  color: #1e1e1e;
+}
+details.topic > summary small {
+  font-weight: 400;
 }
 
-/* a discography */
+/* the infobox beside a note */
+
+.infobox {
+  float: right;
+  width: 232px;
+  margin: 2px 0 16px 22px;
+  border: 1px solid #a8a39a;
+  background: #e4ded2;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.infobox .cap {
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  padding: 6px 8px;
+  background: #d9d2c4;
+  border-bottom: 1px solid #a8a39a;
+}
+.ib {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+}
+.ib th,
+.ib td {
+  text-align: left;
+  vertical-align: top;
+  padding: 4px 8px;
+  border-top: 1px solid #d1c9bb;
+}
+.ib tbody tr:first-child th,
+.ib tbody tr:first-child td {
+  border-top: 0;
+}
+.ib th {
+  width: 40%;
+  font-weight: 700;
+}
+
+/* tables: discographies, filmographies, records, colours */
 
 .t {
   width: 100%;
@@ -322,61 +402,136 @@ details ul {
   text-align: left;
   vertical-align: top;
   padding: 6px 10px 6px 0;
-  border-bottom: 1px solid #c9bdb2;
+  border-bottom: 1px solid #d1c9bb;
 }
 .t thead th {
-  border-bottom: 1px solid #9e9a97;
+  border-bottom: 1px solid #a8a39a;
   font-size: 12px;
   font-weight: 400;
-  color: #6f6259;
+  color: #6b655c;
 }
 .t td {
   font-size: 13px;
 }
 .t td.quiet {
-  color: #6f6259;
+  color: #4f4842;
+}
+.t td.quiet:first-child {
+  color: #6b655c;
 }
 .t td.title {
   font-size: inherit;
 }
-.table-wrap {
+.t.framed {
+  border: 1px solid #a8a39a;
+}
+.t.framed th:first-child,
+.t.framed td:first-child {
+  padding-left: 8px;
+}
+.table-wrap,
+.scroll {
   overflow-x: auto;
 }
 .albums-list {
   display: none;
 }
-
-/* the home page */
-
-.home h3 {
-  margin: 26px 0 14px;
-  /* the home page's headings take the page's line height, as drawn */
-  line-height: inherit;
+progress {
+  width: 90px;
+  height: 10px;
+  vertical-align: middle;
+  accent-color: #7a5b3a;
 }
-.home h3.first {
+.progress {
+  margin: 0 0 6px;
+}
+.progress progress {
+  width: 160px;
+}
+
+/* the archive */
+
+.alphabet {
+  font-size: 14px;
+  margin: 0 0 10px;
+  word-spacing: 4px;
+}
+.alphabet span {
+  color: #a8a39a;
+}
+.v2 .alphabet a {
+  text-decoration: none;
+}
+.letter {
+  margin: 22px 0 8px;
+}
+
+/* the colophon */
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #1c1b19;
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+.sample {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 6px 0 2px;
+}
+
+/* the 404 tree */
+
+.fallen {
+  margin: 18px auto 8px;
+  display: flex;
+  justify-content: center;
+}
+.tree404 {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* the foot of every page */
+
+.ft {
   margin-top: 22px;
 }
-/* on the home page the two notes are pinned beside the column, as drawn */
-.home .note {
-  position: absolute;
-  left: calc(100% + 56px);
-  float: none;
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.ft-grid b {
+  display: block;
+  margin-bottom: 4px;
+}
+.ft-l {
+  list-style: none;
   margin: 0;
+  padding: 0;
 }
-.home .intro {
-  margin: 10px 0 8px;
+.ft-sign {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: #4f4842;
+  text-align: center;
 }
-/* a page's mark ("budding · 09 dec") moves to the next line whole, never split */
-.home .recent small {
-  white-space: nowrap;
-}
-.home .lately {
-  margin: 0 0 22px;
+.creature {
+  vertical-align: -4px;
+  margin-left: 6px;
 }
 
-/* below 900px the margin notes move into the text */
+/* where the margin has no room for them, the notes move into the text:
+   a note needs 256px beside the column, plus a little air */
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .note {
     float: none;
     width: auto;
@@ -386,71 +541,56 @@ details ul {
   .note::before {
     content: "\21B3  ";
   }
-  .home .note {
-    display: none;
+}
+@media (min-width: 1041px) and (max-width: 1160px) {
+  .w520 .note,
+  .w600 .note {
+    float: none;
+    width: auto;
+    margin: 6px 0 10px 16px;
+    display: block;
+  }
+  .w520 .note::before,
+  .w600 .note::before {
+    content: "\21B3  ";
   }
 }
 
 /* phones */
 
-@media (max-width: 600px) {
-  .paper {
-    line-height: 1.3;
-    padding-bottom: 56px;
-  }
-  .ivy-wide {
+@media (max-width: 640px) {
+  .band-d {
     display: none;
   }
-  .ivy-narrow {
+  .band-m {
     display: block;
-    width: 100%;
-    height: 72px;
   }
+  /* stretched to the window: a wide <pre> scrolls inside, it never widens the column */
   .page,
   .page.w520,
   .page.w600 {
     max-width: none;
+    width: auto;
+    margin: 0;
     padding: 0 18px;
   }
-  .home .top {
-    margin-top: 8px;
-  }
   h1 {
-    margin: 28px 0 16px;
     font-size: 30px;
   }
   h3 {
     font-size: 18px;
   }
-  .links a {
-    padding: 4px 0;
+  .infobox {
+    float: none;
+    width: auto;
+    margin: 12px 0 16px;
   }
-  .foot p {
-    line-height: 1.7;
+  .ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .home h3 {
-    margin: 24px 0 12px;
+  .ft-grid > div:last-child {
+    grid-column: 1 / -1;
   }
-  .home h3.first {
-    margin-top: 22px;
-  }
-  .home .links {
-    gap: 0;
-  }
-  .home .links a {
-    padding: 5px 0;
-  }
-  .home .recent {
-    gap: 10px;
-  }
-  .wide-only {
-    display: none;
-  }
-  .narrow-only {
-    display: inline;
-  }
-
   .table-wrap {
     display: none;
   }

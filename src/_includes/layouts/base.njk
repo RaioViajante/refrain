@@ -3,40 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refrain — {{ title }}</title>
+{%- set fullTitle = "refrain" if here == "refrain" else (title + " — refrain") %}
+<title>{{ fullTitle }}</title>
 {%- if description %}
 <meta name="description" content="{{ description }}">
 {%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="refrain">
+<meta property="og:title" content="{{ fullTitle }}">
+{%- if description %}
+<meta property="og:description" content="{{ description }}">
+{%- endif %}
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="{{ 'pt_BR' if lang == 'pt-BR' else 'en' }}">
+<meta property="og:image" content="{{ site.url }}/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" hreflang="{{ 'en' if lang == 'pt-BR' else 'pt-BR' }}" href="{{ otherUrl }}">
 </head>
 <body>
-<div class="paper{% if bodyClass %} {{ bodyClass }}{% endif %}">
+<div class="paper{% if bodyClass %} {{ bodyClass }}{% endif %}" id="top">
 
-{% ivy seedUrl, wilted %}
+{% twigs seedUrl, "top" %}
 
 <div class="page{% if column %} w{{ column }}{% endif %}">
 
 <div class="top">
-{%- set crumbs = trail or ([parent] if parent else []) %}
-<p><a href="{{ t.homeUrl }}">{{ t.home }}</a> / {% for c in crumbs %}<a href="{{ t[c + 'Url'] }}">{{ t[c] }}</a> / {% endfor %}{{ here or title }}</p>
+{%- set section = seedUrl | sectionOf %}
+<nav aria-label="{{ t.siteNav }}" class="site">{% for item in t.nav %}{% if item[2] == page.url %}<b aria-current="page">{{ item[1] }}</b>{% elif item[0] == section %}<a href="{{ item[2] }}"><b>{{ item[1] }}</b></a>{% else %}<a href="{{ item[2] }}">{{ item[1] }}</a>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</nav>
 {%- if lang == "pt-BR" %}
 <nav aria-label="{{ t.languageNav }}" class="lang"><a href="{{ otherUrl }}" hreflang="en" lang="en" title="read in english">en</a> / <b aria-current="true" title="português">pt</b></nav>
 {%- else %}
 <nav aria-label="{{ t.languageNav }}" class="lang"><b aria-current="true" title="english">en</b> / <a href="{{ otherUrl }}" hreflang="pt-BR" lang="pt-BR" title="ler em português">pt</a></nav>
 {%- endif %}
 </div>
+{%- set crumbs = trail or ([parent] if parent else []) %}
+<p class="crumbs">{% if here == "refrain" %}{{ t.home }}{% else %}<a href="{{ t.homeUrl }}">{{ t.home }}</a> / {% for c in crumbs %}<a href="{{ t[c + 'Url'] }}">{{ t[c] }}</a> / {% endfor %}{{ here or title }}{% endif %}</p>
 
+<div class="v2">
 {{ content | safe }}
+</div>
 
+<footer class="ft" id="end">
 <hr>
-
-<footer class="foot">
-<p>{{ t.lastWatered }} {{ site.lastWatered[lang] }}<br>{% if site.rss %}<a href="/rss.xml">[ rss ]</a> {% endif %}<a href="{{ t.colophonUrl }}">[ {{ t.colophon }} ]</a> <a href="{{ t.archiveUrl }}">[ {{ t.indexOfPages }} ]</a><br>{{ t.tendedBy }} <a href="{{ site.author.url }}">[ {{ site.author.name }} ]</a>{% if site.webRing %}<br><a href="/webring/previous/" aria-label="{{ t.previousSite }}">←</a> {{ t.webRing }} <a href="/webring/next/" aria-label="{{ t.nextSite }}">→</a>{% endif %}</p>
-{% creature creature or "snail", lang %}
+{%- set today = collections.all | gardenToday(lang) %}
+{%- set somewhere = collections.planted | wander(page.url) %}
+<div class="ft-grid">
+<div><b>{{ t.gardenToday }}</b>
+<ul class="ft-l"><li>{{ t.pages(today.pages) }}</li>{% for g in ["seed", "bud", "ever"] %}{% if today[g] %}<li>{{ t.growthCounts[g](today[g]) }}</li>{% endif %}{% endfor %}</ul></div>
+<div><b>{{ t.wander }}</b>
+<ul class="ft-l">{% if somewhere != t.notFound %}<li><a href="{{ somewhere }}">{{ t.randomPage }}</a></li>{% endif %}<li><a href="#top">{{ t.backToTop }}</a></li><li><a href="{{ t.archiveUrl }}">{{ t.indexOfPages }}</a></li><li>{% if site.rss %}<a href="/rss.xml">rss</a> · {% endif %}<a href="{{ t.colophonUrl }}">{{ t.colophon }}</a></li></ul></div>
+<div><b>{{ t.elsewhere }}</b>
+<ul class="ft-l"><li><a href="{{ site.dump }}">{{ t.dump }}</a> <small>{{ t.dumpWhat }}</small></li><li><a href="{{ site.author.url }}">{{ site.author.name | lower }}</a> <small>{{ t.raioWhat }}</small></li>{% if site.webRing %}<li><a href="/webring/previous/" aria-label="{{ t.previousSite }}">←</a> {{ t.webRing }} <a href="/webring/next/" aria-label="{{ t.nextSite }}">→</a></li>{% endif %}</ul></div>
+</div>
+<p class="ft-sign">{{ t.lastWatered }} {{ site.lastWatered[lang] }} — {{ t.tendedBy }} <a href="{{ site.author.url }}">{{ site.author.name }}</a>. {{ t.signOff }}
+{% creature creature or "snail", lang %}</p>
 </footer>
 
 </div>
+
+{% twigs seedUrl, "foot" %}
 </div>
 </body>
 </html>

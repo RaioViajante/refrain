@@ -41,7 +41,8 @@ Use these, as the site already does. A new recurring term goes here, in the same
 | connected pages · this page links to · linked from | páginas ligadas · esta página leva a · chega-se aqui por |
 | take me somewhere random · pick a page for me · another page, at random | me leve a um lugar qualquer · escolha uma página para mim · outra página, ao acaso |
 | small web ring | pequeno webring |
-| ivy · creature · snail | hera · bicho · caracol |
+| branches · dry tree · creature · snail | galhos · árvore seca · bicho · caracol |
+| contents · the garden today · wander · back to the top | conteúdo · o jardim hoje · passear · voltar ao topo |
 | slime moulds | bolores limosos |
 | paper · ink · links · rules (colours) | papel · tinta · links · fios |
 | music · a music collection · nearby | música · uma coleção de música · por perto |
@@ -73,7 +74,7 @@ Use these, as the site already does. A new recurring term goes here, in the same
   - curly quotes “…”;
   - a spaced em dash ( — ), as in the English;
   - the decimal comma only when translating a number written in prose;
-  - `[ links like this ]` keep their brackets.
+  - a link written `[ like this ]` keeps its brackets in the file, like the English (the build takes them off).
 - **HTML:** keep every tag, attribute, class and `<br class="…">` exactly. Translate `aria-label`, `title` and `alt` text.
 - **Lists that sort by title**, such as the archive, re-sort by the Portuguese title. Ignore a leading definite article (o, a, os, as), but not an indefinite one, the way the English ignores "the" but not "a".
 - **The layout's words** are not in the pages. They are in `src/_data/i18n.js` (both languages) and `src/_data/creatures.js` (the creatures' captions). A new word in a layout needs both entries.

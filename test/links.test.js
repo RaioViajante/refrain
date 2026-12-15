@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { plantLinks, holdBrackets } from "../lib/links.js";
+import { plantLinks, unbracket, holdTail } from "../lib/links.js";
 import { wander } from "../lib/wander.js";
 
 const known = new Set(["/", "/garden/", "/garden/slime-moulds/", "/404.html"]);
@@ -51,9 +51,17 @@ test("with nowhere else to go, wandering leads to the 404 page", () => {
   assert.equal(wander([], "/pt/", 1, "/pt/404.html"), "/pt/404.html");
 });
 
-test("a link's brackets never wrap onto a line of their own", () => {
+test("a link's brackets come off, and nothing else's", () => {
   assert.equal(
-    holdBrackets('<a href="/garden/">[ the garden ]</a> [ not a link ]'),
-    '<a href="/garden/">[&nbsp;the garden&nbsp;]</a> [ not a link ]',
+    unbracket('<a href="/garden/">[ the garden ]</a> [ not a link ] <a href="/x/">[&nbsp;página&nbsp;sobre&nbsp;]</a>'),
+    '<a href="/garden/">the garden</a> [ not a link ] <a href="/x/">página sobre</a>',
   );
+  assert.equal(unbracket('<a href="/a/">[ <em>Loveless</em> ]</a>'), '<a href="/a/"><em>Loveless</em></a>');
+  assert.equal(unbracket('<a href="#r1">1</a> [ <a href="/b/">b</a> ]'), '<a href="#r1">1</a> [ <a href="/b/">b</a> ]');
+});
+
+test("a link's last word never sits alone on a line", () => {
+  assert.equal(holdTail('<a href="/a/">Gilberto Gil</a>'), '<a href="/a/">Gilberto&nbsp;Gil</a>');
+  assert.equal(holdTail('<a href="/a/">one</a>'), '<a href="/a/">one</a>');
+  assert.equal(holdTail('<a href="/a/">the <em>Loveless</em> sessions</a>'), '<a href="/a/">the <em>Loveless</em> sessions</a>');
 });

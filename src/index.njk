@@ -6,14 +6,15 @@ bodyClass: home
 creature: snail
 description: refrain, a digital garden. things worth returning to.
 ---
+{%- from "macros.njk" import grown -%}
 {%- set somewhere = collections.planted | wander(page.url) -%}
 <h1 class="has-meta">refrain</h1>
-<p class="meta meta-line">things worth returning to.</p>
+<p class="from">things worth returning to.</p>
 
 <hr>
 
-<p class="note" style="top: 150px">planted in 2025. replanted in december 2026.</p>
-<p class="intro">refrain is a digital garden, always under construction: a place to keep, connect and share ideas, discoveries and things that deserve a second look. it’s here for curiosity, not to prove anything. it’s small for now, and it grows one page at a time. I wrote about why it exists on the<br class="wide-only"> <a href="/about/">[ about page ]</a>.</p>
+<p class="note">planted in 2025. replanted in december 2026.</p>
+<p class="intro">refrain is a digital garden, always under construction: a place to keep, connect and share ideas, discoveries and things that deserve a second look. it’s here for curiosity, not to prove anything. it’s small for now, and it grows one page at a time. I wrote about why it exists on the <a href="/about/">[ about page ]</a>.</p>
 
 <hr>
 
@@ -30,13 +31,14 @@ description: refrain, a digital garden. things worth returning to.
 </p>
 {%- if somewhere != t.notFound %}
 
-<p class="note" style="top: 452px">the random one is the best door. it never picks the same page twice in a row.</p>
+<p class="note">the random one is the best door. it never picks the same page twice in a row.</p>
 {%- endif %}
 
 <h3>recently tended</h3>
-<ul class="plain recent">
+<p class="legend">{{ t.growthLegend }}</p>
+<ul class="m">
 {%- for item in collections.all | recentlyTended(lang) %}
-<li><a href="{{ item.url }}">[ {{ item.data.title }} ]</a><br class="narrow-only"> <small>{{ item.data.mark or item.data.growth }} · {{ item.data.tended | shortDate(lang) }}</small></li>
+{{ grown(item.url, item.data.title, item.data.mark or item.data.growth, " <small>· " + (item.data.tended | shortDate(lang)) + "</small>") }}
 {%- endfor %}
 </ul>
 

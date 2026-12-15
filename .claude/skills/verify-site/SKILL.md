@@ -1,6 +1,6 @@
 ---
 name: verify-site
-description: How to verify a change to Refrain before and after it ships. Covers the build and tests, a look at every page in a real browser at ultrawide, desktop and phone widths (a script included), comparing against the owner's design, and confirming the live site on Vercel after merge. Use it before reporting any change to pages, styles, the ivy, layouts or hosting as done.
+description: How to verify a change to Refrain before and after it ships. Covers the build and tests, a look at every page in a real browser at ultrawide, desktop and phone widths (a script included), comparing against the owner's design, and confirming the live site on Vercel after merge. Use it before reporting any change to pages, styles, the branches, layouts or hosting as done.
 argument-hint: "[what changed]"
 ---
 
@@ -18,7 +18,7 @@ pnpm check
 
 This cleans `_site/`, builds it, and runs every test in `test/`:
 
-- the ivy, links and random-link units;
+- the branches, links and random-link units;
 - every built page: no scripts, nothing loaded from elsewhere, links and anchors resolve, one `h1`, the language switch, the 404 per language, size;
 - **both languages:** every page exists in English and in Portuguese, and the two versions link to the same pages.
 
@@ -29,7 +29,7 @@ This cleans `_site/`, builds it, and runs every test in `test/`:
 HTML tests cannot see layout. `scripts/look.mjs` opens every built page at 3440, 1280 and 390 px. It saves full-page screenshots and fails on:
 
 - sideways scrolling;
-- ivy hanging over the column of text;
+- a margin note cut off by the window, or covering the text;
 - a link breaking with a tiny fragment on a line of its own (such as a lone `]`);
 - an HTTP error, or a console error outside the 404 pages.
 
@@ -55,9 +55,9 @@ Options:
 
 ## 3. Against the design (layout or style changes)
 
-The design is the owner's export, `~/Downloads/Refrain.zip`: 10 pages, plus desktop and mobile artboards. Unzip it into its own new folder in the scratchpad and serve it with `python3 -m http.server`.
+The design is the owner's export, `~/Desktop/Refrain-v2.zip` (design v2, 2026-12-14): `site/` holds its 10 reference pages, `DESIGN.md` its guide, `design-source/` the desktop and mobile artboards. Unzip it into its own new folder in the scratchpad and serve `site/` with `python3 -m http.server`.
 
-For each page at 1280 and 390 px, compare the top `y` of every `h1`, `h3`, `hr`, table, list, `pre`, figure and the footer between the design and the build. When the port was made, every one of them matched at 0 px. Any difference must be explained by the change.
+For each page at 1280 and 390 px, compare the top `y` of every `h1`, `h3`, `hr`, table, list, `pre`, figure and the footer between the design and the build. The v2 port keeps the owner's own texts, which are not the design's sample texts, so positions differ where the texts do; compare the structure (the same components in the same order, the column, the branches, the foot) and the spacing between components. Any other difference must be explained by the change.
 
 If the zip is gone, say so, and compare against the live site instead.
 

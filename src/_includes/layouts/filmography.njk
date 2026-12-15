@@ -9,12 +9,16 @@ column: 600
 {%- set seen = cinema.map.seenIn(sections) -%}
 <h1 class="has-meta">{{ title }}</h1>
 <p class="meta meta-line">{{ t.filmographyLine(sections | filmParts(lang), seen, planted | dateIn(lang), tended | dateIn(lang)) }}</p>
-<hr>
+<hr style="margin-bottom: 12px">
+{%- set total = cinema.map.worksIn(sections) %}
+{%- if seen %}
+<p class="progress"><progress value="{{ seen }}" max="{{ total }}">{{ t.seenOf(seen, total) }}</progress> <b>{{ t.seenOf(seen, total) }}</b></p>
+{%- endif %}
 {{ content | safe }}
 {%- for s in sections %}
 <h3>{{ t.filmSectionTitles[s.kind] }}</h3>
 <div class="table-wrap">
-<table class="t">
+<table class="t framed">
 <thead><tr><th scope="col" style="width: 10%">{{ t.filmColumns[0] }}</th><th scope="col" style="width: 36%">{{ t.filmColumns[1] }}</th><th scope="col" style="width: 20%">{{ t.filmColumns[2] }}</th><th scope="col" style="width: 34%">{{ t.filmColumns[3] }}</th></tr></thead>
 <tbody>
 {%- for e in s.works %}

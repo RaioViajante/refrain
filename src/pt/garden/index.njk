@@ -2,26 +2,35 @@
 title: o jardim
 creature: ladybird
 ---
+{%- from "macros.njk" import grown -%}
 {%- set somewhere = collections.planted | wander(page.url) -%}
 <h1>o jardim</h1>
 <hr>
 <p class="note">nada aqui está terminado. se uma página parece desgrenhada, provavelmente é uma muda.</p>
 <p>curiosidades sobre coisas que não têm nada a ver umas com as outras, conhecimentos que estou cultivando devagar, palavras de que gosto e perguntas que ainda não respondi. estas páginas são cuidadas, não publicadas: eu volto, acrescento uma linha, ligo a algo novo. cada uma leva uma pequena marca de quanto já cresceu:</p>
-<p class="legend">· <b>muda</b> — um palpite, mal escrito<br>· <b>brotando</b> — tomando forma, ainda mudando<br>· <b>perene</b> — bem enraizada, ainda cuidada</p>
+<p class="legend">○ <b>muda</b> — um palpite, mal escrito<br>■ <b>brotando</b> — tomando forma, ainda mudando<br>● <b>perene</b> — bem enraizada, ainda cuidada</p>
 {#- the sections are drawn from the garden's pages, by their kind -#}
 {%- set sections = [["curiosity", "curiosidades"], ["knowledge", "conhecimentos que estou cultivando"], ["word", "palavras &amp; conceitos"], ["reference", "referências"], ["question", "perguntas em aberto"]] %}
-<hr>
+<div class="toc"><b>{{ t.contents }}</b>
+<ol>
 {%- for s in sections %}
 {%- set pages = collections.all | gardenOfKind(s[0], lang) %}
 {%- if pages.length %}
-<h3>{{ s[1] | safe }}</h3>
-<ul class="plain">
-{%- for p in pages %}
-<li><a href="{{ p.url }}">[ {{ p.data.title }} ]</a> <small>{{ p.data.growth }}</small></li>
+<li><a href="#t-{{ s[0] }}">{{ s[1] | safe }}</a> ({{ pages.length }})</li>
+{%- endif %}
 {%- endfor %}
-</ul>
+</ol></div>
+{%- for s in sections %}
+{%- set pages = collections.all | gardenOfKind(s[0], lang) %}
+{%- if pages.length %}
+<details class="topic" id="t-{{ s[0] }}" open><summary>{{ s[1] | safe }} <small>({{ pages.length }})</small></summary>
+<ul class="m">
+{%- for p in pages %}
+{{ grown(p.url, p.data.title, p.data.growth) }}
+{%- endfor %}
+</ul></details>
 {%- endif %}
 {%- endfor %}
 {%- if somewhere != t.notFound %}
-<p style="margin: 16px 0 22px"><a href="{{ somewhere }}">[ escolha uma página para mim ]</a></p>
+<p class="onward"><a href="{{ somewhere }}">[ escolha uma página para mim ]</a></p>
 {%- endif %}
