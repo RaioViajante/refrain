@@ -5,15 +5,21 @@ creature: bee
 <h1>coleções</h1>
 <hr>
 <p>reuniões temáticas, montadas à mão e cuidadas com o tempo. não são listas de favoritos — são mais como gavetas que eu vivo abrindo.</p>
-<hr>
-<h3>música</h3>
+<div class="toc"><b>{{ t.contents }}</b>
+<ol>
+<li><a href="#k1">música</a></li>
+<li><a href="#k2">discografias</a></li>
+<li><a href="#k3">cinema</a></li>
+<li><a href="#k4">filmografias</a></li>
+</ol></div>
+<h3 id="k1">música</h3>
 <div class="links">
 {%- for p in ["/collections/music/", "/collections/music/records/", "/collections/music/songs/", "/collections/music/brazilian-records/", "/collections/music/brazilian-songs/", "/collections/music/artists-a-to-z/"] | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 <small>{{ p.url | pageMark(collections.all) }}</small>
 {%- endfor %}
 </div>
-<h3>discografias</h3>
+<h3 id="k2">discografias</h3>
 <p class="note">todos os lançamentos do recorte, em ordem. sem modo aleatório.</p>
 <div class="links">
 {%- for d in music.discographies %}
@@ -21,14 +27,14 @@ creature: bee
 <small>{{ d.sections | releaseParts(lang) | join(" · ") }}</small>
 {%- endfor %}
 </div>
-<h3>cinema</h3>
+<h3 id="k3">cinema</h3>
 <div class="links">
 {%- for p in ["/collections/cinema/", "/collections/cinema/worth-revisiting/", "/collections/cinema/watchlist/", "/collections/cinema/a-to-z/"] | pagesAt(collections.all, lang) %}
 <a href="{{ p.url }}">[ {{ p.title }} ]</a>
 <small>{{ p.url | pageMark(collections.all) }}</small>
 {%- endfor %}
 </div>
-<h3>filmografias</h3>
+<h3 id="k4">filmografias</h3>
 <p class="note">cada uma diz o que conta. direção, roteiro e produção ficam separados.</p>
 <div class="links">
 {%- for f in cinema.filmographies %}

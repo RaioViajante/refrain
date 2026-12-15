@@ -109,10 +109,29 @@ export default {
     alsoIn: "also in",
 
 
+    // the design (v2): navigation, footer, infobox, growth bullets
+    siteNav: "Site",
+    nav: [["home", "home", "/"], ["garden", "garden", "/garden/"], ["collections", "collections", "/collections/"], ["bookmarks", "bookmarks", "/bookmarks/"], ["archive", "archive", "/archive/"], ["about", "about", "/about/"]],
+    growthWords: { seed: "seedling", bud: "budding", ever: "evergreen" },
+    growthLegend: "the bullet shows how grown a page is: ○ seedling · ■ budding · ● evergreen",
+    fromGarden: (kind) => `from the garden — ${kind}`,
+    contents: "contents",
+    box: { kind: "kind", growth: "growth", planted: "planted", tended: "tended", linksOut: "links out", linksIn: "links in", sources: "sources", year: "year", credit: "credit", status: "status" },
+    gardenToday: "the garden today",
+    growthCounts: { seed: (n) => `○ ${n} ${n === 1 ? "seedling" : "seedlings"}`, bud: (n) => `■ ${n} budding`, ever: (n) => `● ${n} evergreen` },
+    wander: "wander",
+    randomPage: "a random page ↝",
+    backToTop: "back to the top ↑",
+    dump: "dump",
+    dumpWhat: "— the blog",
+    raioWhat: "— work",
+    signOff: "made by hand. no cookies, no hurry.",
+    heardOf: (heard, total) => `${heard} of ${total} heard`,
+    seenOf: (seen, total) => `${seen} of ${total} seen`,
+    tree: "A bare, windswept dry tree with fine twigs, a few curled tips and a handful of dead leaves; one leaf is falling, its path drawn as a dotted line, onto bare ground with dry grass, pebbles and fallen leaves",
+
     creature: "A small creature",
     snail: "A small snail",
-    branch: "A branch of the same wilted ivy as the top of the page, hanging down into the page",
-    branchTitle: "the ivy came down to look for the missing page. it didn’t find it.",
   },
 
   "pt-BR": {
@@ -224,9 +243,28 @@ export default {
     alsoIn: "também em",
 
 
+    // o design (v2): navegação, rodapé, ficha, marcadores de crescimento
+    siteNav: "Site",
+    nav: [["home", "início", "/pt/"], ["garden", "jardim", "/pt/garden/"], ["collections", "coleções", "/pt/collections/"], ["bookmarks", "favoritos", "/pt/bookmarks/"], ["archive", "arquivo", "/pt/archive/"], ["about", "sobre", "/pt/about/"]],
+    growthWords: { seed: "muda", bud: "brotando", ever: "perene" },
+    growthLegend: "o marcador mostra quanto a página cresceu: ○ muda · ■ brotando · ● perene",
+    fromGarden: (kind) => `do jardim — ${kind}`,
+    contents: "conteúdo",
+    box: { kind: "tipo", growth: "crescimento", planted: "plantada", tended: "cuidada", linksOut: "leva a", linksIn: "chega-se por", sources: "fontes", year: "ano", credit: "crédito", status: "situação" },
+    gardenToday: "o jardim hoje",
+    growthCounts: { seed: (n) => `○ ${n} ${n === 1 ? "muda" : "mudas"}`, bud: (n) => `■ ${n} brotando`, ever: (n) => `● ${n} ${n === 1 ? "perene" : "perenes"}` },
+    wander: "passear",
+    randomPage: "uma página ao acaso ↝",
+    backToTop: "voltar ao topo ↑",
+    dump: "dump",
+    dumpWhat: "— o blog",
+    raioWhat: "— trabalho",
+    signOff: "feito à mão. sem cookies, sem pressa.",
+    heardOf: (heard, total) => `${heard} de ${total} ${heard === 1 ? "ouvido" : "ouvidos"}`,
+    seenOf: (seen, total) => `${seen} de ${total} ${seen === 1 ? "vista" : "vistas"}`,
+    tree: "Uma árvore seca, nua e varrida pelo vento, com galhos finos, algumas pontas enroladas e um punhado de folhas mortas; uma folha está caindo, com o caminho desenhado em pontilhado, sobre o chão nu com capim seco, pedrinhas e folhas caídas",
+
     creature: "Um pequeno bicho",
     snail: "Um pequeno caracol",
-    branch: "Um galho da mesma hera murcha do topo da página, pendurado para dentro da página",
-    branchTitle: "a hera desceu para procurar a página que falta. não encontrou.",
   },
 };

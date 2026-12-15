@@ -64,7 +64,11 @@ test("every page exists in both languages", () => {
   }
 });
 
-const RANDOM = /^\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]$/;
+// The random links: picked at each build, so the two languages may differ.
+const RANDOM_TEXT = "(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso|a random page ↝|uma página ao acaso ↝)";
+const RANDOM = new RegExp(`^${RANDOM_TEXT}$`);
+// in the HTML, a link's last two words are held together by a no-break space
+const RANDOM_HTML = RANDOM_TEXT.replace(/ /g, "(?: |&nbsp;)");
 
 /** Where a page's body links to, in its language-neutral form: the same in both translations. */
 function destinations(html) {
@@ -72,7 +76,7 @@ function destinations(html) {
     .replace(/<head>[\s\S]*?<\/head>/, "")
     .replace(/<nav aria-label="(?:Language|Idioma)"[\s\S]*?<\/nav>/, "");
   return [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
-    .filter(([, href, text]) => !href.startsWith("#") && !RANDOM.test(text))
+    .filter(([, href, text]) => !href.startsWith("#") && !RANDOM.test(text.replace(/&nbsp;/g, " ")))
     .map(([, href]) => href.replace(/^\/pt(?=\/)/, ""))
     .sort();
 }
@@ -115,7 +119,7 @@ for (const file of pages) {
 
   test(`${url}: one title, its language, one h1`, () => {
     assert.match(html, isPt(url) ? /<html lang="pt-BR">/ : /<html lang="en">/);
-    assert.match(html, /<title>Refrain — [^<]+<\/title>/);
+    assert.match(html, url === "/" || url === "/pt/" ? /<title>refrain<\/title>/ : /<title>[^<]+ — refrain<\/title>/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
   });
 
@@ -150,24 +154,24 @@ for (const file of pages) {
     }
   });
 
-  test(`${url}: grows its own ivy and keeps a creature`, () => {
-    assert.match(html, /<svg class="ivy ivy-wide" aria-hidden="true"/);
-    assert.match(html, /<svg class="ivy ivy-narrow" aria-hidden="true"/);
+  test(`${url}: grows its own branches, top and foot, and keeps a creature`, () => {
+    for (const where of ["top", "foot"]) {
+      assert.match(html, new RegExp(`<svg class="band band-d band-${where}" aria-hidden="true"`), `${where}, desktop`);
+      assert.match(html, new RegExp(`<svg class="band band-m band-${where}" aria-hidden="true"`), `${where}, phones`);
+    }
     assert.match(html, /<svg class="creature" role="img" aria-label="[^"]+"[^>]*><title>[^<]+<\/title>/);
   });
 
   test(`${url}: random links never point back to the same page`, () => {
-    const randoms = [
-      ...html.matchAll(
-        /<a href="([^"]+)">\[&nbsp;(?:take me somewhere random|pick a page for me|another page, at random|me leve a um lugar qualquer|escolha uma página para mim|outra página, ao acaso)&nbsp;\]/g,
-      ),
-    ].map((m) => m[1]);
+    const randoms = [...html.matchAll(new RegExp(`<a href="([^"]+)">${RANDOM_HTML}</a>`, "g"))].map((m) => m[1]);
     // Shown only where the design has one (the home page, the garden, the 404
     // page and every page with the garden page's layout), and only when there
     // is somewhere to go.
     const plain = url.replace(/^\/pt/, "");
-    const allowed = ["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0;
+    // and the one at the foot of every page
+    const allowed = 1 + (["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0);
     assert.ok(randoms.length <= allowed, `${url}: random links found`);
+    assert.ok(randoms.length >= 1, `${url}: the random link at the foot`);
     for (const href of randoms) {
       assert.notEqual(href, url);
       assert.doesNotMatch(href, /404\.html$/, `${url}: random link to the 404 page`);
@@ -175,17 +179,19 @@ for (const file of pages) {
     }
   });
 
+  // The design (v2) draws its branches inline, about 170 KB of SVG a page
+  // (some 60 KB once compressed); the design's own pages weigh up to 264 KB.
   test(`${url}: small on purpose`, () => {
-    assert.ok(html.length < 200_000, `${url} is ${html.length} bytes`);
+    assert.ok(html.length < 300_000, `${url} is ${html.length} bytes`);
   });
 }
 
-const ivyOf = (url) => read(join(SITE, url.endsWith("/") ? `${url}index.html` : url)).match(/<svg class="ivy ivy-wide"[\s\S]*?<\/svg>/)[0];
+const branchesOf = (url) => read(join(SITE, url.endsWith("/") ? `${url}index.html` : url)).match(/<svg class="band band-d band-top"[\s\S]*?<\/svg>/)[0];
 
-test("no two pages share the same ivy, and both languages of a page share theirs", () => {
-  const tops = DESIGN.map(ivyOf);
+test("no two pages share the same branches, and both languages of a page share theirs", () => {
+  const tops = DESIGN.map(branchesOf);
   assert.equal(new Set(tops).size, tops.length);
-  for (const url of DESIGN) assert.equal(ivyOf(`/pt${url}`), ivyOf(url), url);
+  for (const url of DESIGN) assert.equal(branchesOf(`/pt${url}`), branchesOf(url), url);
 });
 
 // The design gives each of its pages a creature of its own. The pages planted
@@ -200,11 +206,11 @@ for (const [lang, inLang] of [["English", (u) => !isPt(u)], ["Portuguese", isPt]
 }
 
 for (const file of ["404.html", "pt/404.html"]) {
-  test(`/${file} wilts and sends a branch down`, () => {
+  test(`/${file} shows the dry tree, described in its language`, () => {
     const html = read(join(SITE, file));
-    assert.match(html, /#A68F4A/);
-    assert.doesNotMatch(html, /#7DB451/);
-    assert.match(html, /<svg class="ivy-branch" role="img" [^>]*aria-label="[^"]+"><title>[^<]+<\/title>/);
+    const label = html.match(/<svg class="tree404" role="img" aria-label="([^"]+)"/);
+    assert.ok(label, "the tree");
+    assert.match(label[1], file.startsWith("pt/") ? /^Uma árvore seca/ : /^A bare, windswept dry tree/);
   });
 }
 
@@ -227,9 +233,9 @@ test("examples that are not published stay out of the site", () => {
 
 test("every page credits its author and speaks its language at the foot", () => {
   const home = read(join(SITE, "index.html"));
-  assert.match(home, /tended by <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
+  assert.match(home, /tended by <a href="https:\/\/raioviajante\.com\/">RaioViajante<\/a>/);
   const inicio = read(join(SITE, "pt/index.html"));
-  assert.match(inicio, /cuidado por <a href="https:\/\/raioviajante\.com\/">\[&nbsp;RaioViajante&nbsp;\]<\/a>/);
+  assert.match(inicio, /cuidado por <a href="https:\/\/raioviajante\.com\/">RaioViajante<\/a>/);
   assert.match(inicio, /regado pela última vez em \d+ de [a-zç]+ de \d{4}/);
   for (const html of [home, inicio]) {
     assert.doesNotMatch(html, /\/rss\.xml|\/webring\//, "footer links with no destination");
@@ -261,8 +267,11 @@ const music = {
   records: (await import("../src/_data/music/records.js")).default,
   songs: (await import("../src/_data/music/songs.js")).default,
 };
-const page = (url) => read(join(SITE, url, "index.html"));
+// no-break spaces read as spaces: they only hold words together on a line
+const page = (url) => read(join(SITE, url, "index.html")).replace(/&nbsp;/g, " ");
 const textOf = (html) => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
+// a page's own content, without the navigation and the foot
+const bodyOf = (html) => html.slice(html.indexOf('<div class="v2">'), html.indexOf('<footer class="ft"'));
 
 test("a discography counts what it holds, and what has been heard only once something has", () => {
   for (const d of music.discographies) {
@@ -310,14 +319,14 @@ test("the music page counts what is really there", () => {
   for (const c of music.collections) {
     const html = page(`/collections/music/${c.slug}/`);
     assert.match(textOf(html), new RegExp(`a music collection · ${c.artists.length} artists ·`), c.slug);
-    for (const a of c.artists) assert.ok(html.includes(`[&nbsp;${a.name.replace(/&/g, "&amp;").replace(/'/g, "&#39;")}&nbsp;]`), `${c.slug}: ${a.name}`);
+    for (const a of c.artists) assert.ok(html.includes(`>${a.name.replace(/&/g, "&amp;").replace(/'/g, "&#39;")}</a>`), `${c.slug}: ${a.name}`);
   }
 });
 
 test("the artist index names every artist once", () => {
   const names = [...new Set(music.collections.flatMap((c) => c.artists.map((a) => a.name)))];
   const html = page("/collections/music/artists-a-to-z/");
-  const items = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]));
+  const items = [...bodyOf(html).matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]));
   assert.equal(items.length, names.length);
   for (const name of names) {
     const plain = name.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
@@ -380,7 +389,7 @@ test("the music page splits its collections, lists and discographies by area, wi
       const n = map.countsIn[area];
       assert.ok(n.collections > 0 && n.records > 0 && n.songs > 0 && n.discographies > 0, area);
       const list = area === "br" ? "brazilian-records/" : "records/";
-      assert.match(html, new RegExp(`collections/music/${list}">\\[[^\\]]+\\]</a>\\s*<small>${n.records} `), `${prefix} ${area} records`);
+      assert.match(html, new RegExp(`collections/music/${list}">[^<]+</a>\\s*<small>${n.records} `), `${prefix} ${area} records`);
     }
   }
   // every collection, record and song is in exactly one area
@@ -432,13 +441,13 @@ test("the cinema data holds together: one entry per work, every reference resolv
 test("credits and dates read the same in collections, filmographies and film pages", () => {
   const byId = cinema.map.byId;
   // created, not directed; a co-director named as one; production apart from release
-  assert.match(page("/collections/cinema/stories-in-episodes/"), /Over the Garden Wall(?: |&nbsp;)\]<\/a> <small>2014 · created by Patrick McHale/);
-  assert.match(page("/pt/collections/cinema/stories-in-episodes/"), /O Segredo Além do Jardim(?: |&nbsp;)\]<\/a> <small>2014 · criação de Patrick McHale/);
+  assert.match(page("/collections/cinema/stories-in-episodes/"), /Over the Garden Wall<\/a> <small>2014 · created by Patrick McHale/);
+  assert.match(page("/pt/collections/cinema/stories-in-episodes/"), /O Segredo Além do Jardim<\/a> <small>2014 · criação de Patrick McHale/);
   assert.match(page("/collections/cinema/over-the-garden-wall/"), /miniseries · 2014 · created by Patrick McHale/);
-  assert.match(page("/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · by Satoshi Kon, co-directed by Shōgo Furuya/);
-  assert.match(page("/pt/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers(?: |&nbsp;)\]<\/a> <small>2003 · de Satoshi Kon, codireção de Shōgo Furuya/);
-  assert.match(page("/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>premiered 1985, in cinemas 1986 · by Suzana Amaral/);
-  assert.match(page("/pt/collections/cinema/made-in-brazil/"), /A Hora da Estrela(?: |&nbsp;)\]<\/a> <small>estreou em 1985, nos cinemas em 1986 · de Suzana Amaral/);
+  assert.match(page("/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers<\/a> <small>2003 · by Satoshi Kon, co-directed by Shōgo Furuya/);
+  assert.match(page("/pt/collections/cinema/another-kind-of-animation/"), /Tokyo Godfathers<\/a> <small>2003 · de Satoshi Kon, codireção de Shōgo Furuya/);
+  assert.match(page("/collections/cinema/made-in-brazil/"), /A Hora da Estrela<\/a> <small>premiered 1985, in cinemas 1986 · by Suzana Amaral/);
+  assert.match(page("/pt/collections/cinema/made-in-brazil/"), /A Hora da Estrela<\/a> <small>estreou em 1985, nos cinemas em 1986 · de Suzana Amaral/);
   assert.match(page("/collections/eduardo-coutinho/"), /made 2000, in cinemas 2001\./);
   assert.match(page("/pt/collections/eduardo-coutinho/"), /feito em 2000, nos cinemas em 2001\./);
   assert.equal(byId["babilonia-2000"].year, 2000);
@@ -473,7 +482,7 @@ test("the cinema pages count what is really there", () => {
   assert.equal(meta("/collections/cinema/"), `${cinema.collections.length} collections · ${cinema.works.length} works · ${n.seen} seen · ${cinema.filmographies.length} filmographies`);
   for (const c of cinema.collections) {
     // every entry is on the page, grouped or not
-    for (const prefix of ["", "/pt"]) assert.equal([...page(`${prefix}/collections/cinema/${c.slug}/`).matchAll(/<li><a href=/g)].length, c.works.length, `${prefix} ${c.slug}: entries shown`);
+    for (const prefix of ["", "/pt"]) assert.equal([...bodyOf(page(`${prefix}/collections/cinema/${c.slug}/`)).matchAll(/<li><a href=/g)].length, c.works.length, `${prefix} ${c.slug}: entries shown`);
     assert.match(meta(`/collections/cinema/${c.slug}/`), new RegExp(`^a film collection · ${c.works.length} works? · planted`), c.slug);
     assert.match(meta(`/pt/collections/cinema/${c.slug}/`), new RegExp(`^uma coleção de cinema · ${c.works.length} obras? · plantada`), c.slug);
   }
@@ -487,7 +496,7 @@ test("the cinema pages count what is really there", () => {
   }
   // the a-to-z names every work once, in each language, across its pages
   for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
-    const html = cinema.map.parts[code].map((p) => page(`${prefix}/collections/cinema/a-to-z/${p.url}`)).join("");
+    const html = cinema.map.parts[code].map((p) => bodyOf(page(`${prefix}/collections/cinema/a-to-z/${p.url}`))).join("");
     assert.equal([...html.matchAll(/<li><a href=/g)].length, cinema.works.length, `${prefix} a-to-z`);
     for (const w of cinema.works) assert.ok(html.includes(`>${esc(cinema.map.nameOf(w, code)).replace(/"/g, "&quot;")}</a>`), `${prefix} ${w.id}`);
   }

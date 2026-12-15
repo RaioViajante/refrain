@@ -6,14 +6,15 @@ bodyClass: home
 creature: snail
 description: refrain, um jardim digital. coisas às quais vale voltar.
 ---
+{%- from "macros.njk" import grown -%}
 {%- set somewhere = collections.planted | wander(page.url) -%}
 <h1 class="has-meta">refrain</h1>
-<p class="meta meta-line">coisas às quais vale voltar.</p>
+<p class="from">coisas às quais vale voltar.</p>
 
 <hr>
 
-<p class="note" style="top: 150px">plantado em 2025. replantado em dezembro de 2026.</p>
-<p class="intro">refrain é um jardim digital sempre em construção: um lugar para guardar, conectar e compartilhar ideias, descobertas e coisas que merecem ser revisitadas. ele existe pela curiosidade, não para provar nada. por enquanto é pequeno, e cresce uma página de cada vez. contei por que ele existe na<br class="wide-only"> <a href="/pt/about/">[&nbsp;página&nbsp;sobre&nbsp;]</a>.</p>
+<p class="note">plantado em 2025. replantado em dezembro de 2026.</p>
+<p class="intro">refrain é um jardim digital sempre em construção: um lugar para guardar, conectar e compartilhar ideias, descobertas e coisas que merecem ser revisitadas. ele existe pela curiosidade, não para provar nada. por enquanto é pequeno, e cresce uma página de cada vez. contei por que ele existe na <a href="/pt/about/">[&nbsp;página&nbsp;sobre&nbsp;]</a>.</p>
 
 <hr>
 
@@ -30,13 +31,14 @@ description: refrain, um jardim digital. coisas às quais vale voltar.
 </p>
 {%- if somewhere != t.notFound %}
 
-<p class="note" style="top: 452px">a porta do acaso é a melhor. ela nunca escolhe a mesma página duas vezes seguidas.</p>
+<p class="note">a porta do acaso é a melhor. ela nunca escolhe a mesma página duas vezes seguidas.</p>
 {%- endif %}
 
 <h3>cuidadas há pouco</h3>
-<ul class="plain recent">
+<p class="legend">{{ t.growthLegend }}</p>
+<ul class="m">
 {%- for item in collections.all | recentlyTended(lang) %}
-<li><a href="{{ item.url }}">[ {{ item.data.title }} ]</a><br class="narrow-only"> <small>{{ item.data.mark or item.data.growth }} · {{ item.data.tended | shortDate(lang) }}</small></li>
+{{ grown(item.url, item.data.title, item.data.mark or item.data.growth, " <small>· " + (item.data.tended | shortDate(lang)) + "</small>") }}
 {%- endfor %}
 </ul>
 

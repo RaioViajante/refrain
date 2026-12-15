@@ -86,6 +86,8 @@ const aroundFilmography = (sections) => {
 export default {
   byId,
   seenIn,
+  // how many works a filmography holds, each counted once
+  worksIn: (sections) => filmWorks(sections).length,
   aroundFilmography,
   nameOf,
   hrefOf,
