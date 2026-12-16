@@ -1,0 +1,4 @@
+{#- One work in a list: `e` is { id, line }. The title leads to the work's page, or to the holder's record. -#}
+{%- set w = art.map.byId[e.id] -%}
+<li><a href="{{ art.map.hrefOf(w, lang) }}">[ {{ w.title[L] }} ]</a> <small>{{ art.map.authors(w) }} · {{ w.date[L] }} · {{ t.artForms[w.form] }}{% if w.title.original != w.title[L] %} · <i lang="{{ w.title.originalLang }}">{{ w.title.original }}</i>{% endif %}</small>
+{%- if e.line %}<br><small>{{ e.line[L] | prose | safe }}</small>{% endif %}</li>

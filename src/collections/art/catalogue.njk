@@ -1,0 +1,17 @@
+---js
+{
+  pagination: { data: "art.catalogues", size: 1, alias: "c", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/art/artists/${data?.c?.artist}/`,
+  trail: ["collections", "art"],
+  creature: "snail",
+  planted: "16 dec 2026",
+  tended: "16 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.c?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.artKinds?.catalogue,
+    mark: (data) => data?.t?.works?.(data?.art?.map?.sizeOf?.(data?.c)),
+  },
+}
+---
+{#- One page per selected catalogue in src/_data/art/catalogues.js. The same file lives in src/pt/. -#}
+{% include "art/catalogue.njk" %}

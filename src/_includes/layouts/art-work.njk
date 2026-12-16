@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+trail: [collections, art]
+---
+{#- A page about one work, named by `work` (its id in src/_data/art/works.js).
+    The facts line, the box, "around here" and "elsewhere" come from the data;
+    the rest is the page's own text. -#}
+{%- set L = t.code -%}
+{%- set w = art.map.byId[work] -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="from">{{ kind }} · {{ art.map.authors(w) }} · {{ w.date[L] }}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ w.title[L] }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ kind }}</td></tr>
+<tr><th scope="row">{{ t.box.artist }}</th><td>{{ art.map.authors(w) }}</td></tr>
+{%- if w.title.original != w.title[L] %}
+<tr><th scope="row">{{ t.box.original }}</th><td><i lang="{{ w.title.originalLang }}">{{ w.title.original }}</i></td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.form }}</th><td>{{ t.artForms[w.form] }}</td></tr>
+<tr><th scope="row">{{ t.box.date }}</th><td>{{ w.date[L] }}</td></tr>
+<tr><th scope="row">{{ t.box.technique }}</th><td>{{ w.medium[L] }}</td></tr>
+{%- if w.holder %}
+<tr><th scope="row">{{ t.box.holder }}</th><td>{{ w.holder[L] }}{% if w.number %}, {{ w.number }}{% endif %}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
+<div class="prose">
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
+</div>
+{{ referenceList(t, references) }}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for c in art.map.collectionsOf(w.id) %}
+<a href="{{ art.map.collectionUrl(c.slug, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.artKinds.collection }}</small>
+{%- endfor %}
+{%- for c in art.map.cataloguesOf(w.id) %}
+<a href="{{ art.map.catalogueUrl(c.artist, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.artKinds.catalogue }}</small>
+{%- endfor %}
+</div>
+<h3>{{ t.elsewhere }}</h3>
+<p class="links"><a href="{{ w.url }}">[ {{ w.urlLabel[L] if w.urlLabel else t.holderRecord(w.holder[L]) }} ]</a></p>
+{{ connectedPages(t, linksOut, linksIn) }}
+<p class="onward"><a href="{{ t.artUrl }}">{{ t.back(t.art) }}</a></p>

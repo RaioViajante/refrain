@@ -1,0 +1,16 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/art/`,
+  trail: ["collections"],
+  creature: "shell",
+  planted: "16 dec 2026",
+  tended: "16 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.art?.pages?.index?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.artKinds?.area,
+    mark: (data) => data?.t?.collectionsCount?.(data?.art?.collections?.length),
+  },
+}
+---
+{#- The art page. The same file lives in src/pt/. -#}
+{% include "art/index.njk" %}
