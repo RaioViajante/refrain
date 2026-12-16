@@ -72,6 +72,38 @@ test("both languages share the archive's addresses, however their titles fall", 
   assert.deepEqual(archiveLetters(items, "en").map((g) => g.id), ["s"]);
 });
 
+// what the archive must never do, whatever the titles: lose a page, list one
+// twice, or break the order from one part to the next
+test("every page of each language is listed once, in order, whatever its title", () => {
+  const odd = ["1999", "2046", "oak", "the ørn", "owl", "the Ω", "Ωmega", "北斎", "a “quoted” title", "Øystein", "Łódź", "æsir", "the 1984", "... and", "Émile", "zebra"];
+  const words = [...odd, ...Array.from({ length: 40 }, (_, i) => `${odd[i % odd.length]} ${i}`)];
+  const items = words.flatMap((w, i) => [item(`/garden/p${i}/`, { title: w, kind: "word" }), item(`/pt/garden/p${i}/`, { title: `o ${words.at(-1 - i)}`, kind: "palavra" })]);
+  for (const lang of ["en", "pt-BR"]) {
+    const letters = archiveLetters(items, lang, 3);
+    const listed = letters.flatMap((g) => g.parts.flatMap((p) => p.entries));
+    const expected = items.filter((i) => i.url.startsWith("/pt/") === (lang !== "en")).map((i) => i.url);
+    assert.deepEqual(listed.map((p) => p.url).sort(), expected.sort(), lang);
+    assert.equal(new Set(letters.map((g) => g.id)).size, letters.length, `${lang}: a letter twice`);
+    for (const g of letters) {
+      const keys = g.parts.flatMap((p) => p.entries.map((e) => e.key));
+      assert.deepEqual(keys, [...keys].sort((a, b) => a.localeCompare(b)), `${lang} ${g.id}: order across parts`);
+      assert.ok(g.parts.every((p) => p.range), `${lang} ${g.id}: a part with no label`);
+    }
+  }
+});
+
+test("letters written in one piece file under their plain letter", () => {
+  assert.deepEqual(["Øystein", "Łódź", "æsir"].map((t) => sortKey(t)[0]), ["o", "l", "a"]);
+});
+
+test("a language fills the first parts before the others", () => {
+  const items = [
+    ...Array.from({ length: 9 }, (_, i) => item(`/garden/p${i}/`, { title: `s ${i}`, kind: "word" })),
+    ...Array.from({ length: 4 }, (_, i) => item(`/pt/garden/p${i}/`, { title: `s ${i}`, kind: "palavra" })),
+  ];
+  assert.deepEqual(archiveLetters(items, "pt-BR", 3)[0].parts.map((p) => p.count), [2, 1, 1]);
+});
+
 test("titles that start with no letter are kept under num", () => {
   const items = [item("/garden/n/", { title: "1999", kind: "word" })];
   assert.deepEqual(archiveLetters(items, "en").map((g) => [g.id, g.letter, g.url]), [["num", "#", "/archive/num/"]]);
