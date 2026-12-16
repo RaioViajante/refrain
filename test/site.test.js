@@ -770,3 +770,27 @@ test("official names keep their punctuation, and only they carry exclamation mar
     assert.equal(text.match(/.{0,60}!.{0,20}/)?.[0], undefined, `${url}: an exclamation mark outside an official name`);
   }
 });
+
+// "sup + sup" in CSS ignores the text between two citations, so it once drew a
+// comma before any citation that had another one earlier in its paragraph.
+test("a comma stands only between citations with nothing between them, in both languages", () => {
+  const css = read(join(SITE, "style.css"));
+  assert.match(css, /sup\.next::before\s*\{\s*content: ",";/);
+  assert.doesNotMatch(css, /sup\s*[+~]\s*sup/);
+  const marks = { en: 0, pt: 0 };
+  for (const file of pages) {
+    const url = urlOf(file);
+    const html = read(file);
+    let end = -1;
+    for (const m of html.matchAll(/<sup( class="next")?><a href="#r(\d+)">(\d+)<\/a><\/sup>/g)) {
+      const inside = end < 0 ? "start" : html.slice(end, m.index);
+      assert.ok(inside === "" || inside.replace(/&nbsp;/g, " ").trim() !== "", `${url}: a space alone before citation ${m[3]}`);
+      assert.equal(Boolean(m[1]), inside === "", `${url}: citation ${m[3]}, after ${JSON.stringify(inside.slice(-40))}`);
+      assert.equal(m[2], m[3], `${url}: citation ${m[3]} leads to r${m[2]}`);
+      if (m[1]) marks[isPt(url) ? "pt" : "en"]++;
+      end = m.index + m[0].length;
+    }
+    assert.equal((html.match(/<sup\b/g) || []).length, (html.match(/<sup(?: class="next")?><a href="#r/g) || []).length, `${url}: a <sup> that is not a citation`);
+  }
+  assert.ok(marks.en > 0 && marks.pt > 0, "no citations side by side were found");
+});

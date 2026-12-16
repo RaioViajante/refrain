@@ -251,8 +251,9 @@ nav.site b {
 ol.bullets {
   padding-left: 24px;
 }
-/* two citations side by side read as two, not as one number: ¹,² */
-sup + sup::before {
+/* two citations side by side read as two, not as one number: ¹,²
+   (the build marks the second one: lib/links.js) */
+sup.next::before {
   content: ",";
 }
 .refs {
