@@ -819,7 +819,7 @@ test("official names keep their punctuation, and only they carry exclamation mar
   for (const [id, title] of Object.entries(TITLES)) assert.equal(games.map.byId[id]?.title, title, id);
   assert.ok(games.map.byId["shining-the-holy-ark"].dev.includes("Sonic! Software Planning"));
   // titles named in the texts that are not games of the collection: a new one is added here once its punctuation is checked
-  const ELSEWHERE = ["Blame!", "Destroy All Humans! 2", "Get a Horse!", "Let’s Go, Pikachu! and Let’s Go, Eevee!", "Panic at Multiverse High!", "Ryū ga Gotoku Kenzan!", "Swing You Sinners!", "The Cuphead Show!", "Tomba! 2"];
+  const ELSEWHERE = ["Blame!", "Destroy All Humans! 2", "Get a Horse!", "Let’s Go, Pikachu! and Let’s Go, Eevee!", "M! Games", "Panic at Multiverse High!", "Ryū ga Gotoku Kenzan!", "Swing You Sinners!", "The Cuphead Show!", "Tomba! 2"];
   // somebody else's words, quoted
   const QUOTED = ["no more zombies!", "chega de zumbis!", "not puzzles!", "não de quebra-cabeças!"];
   const plain = (s) => textOf(s).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
