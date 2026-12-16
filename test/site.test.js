@@ -265,6 +265,12 @@ test("the one stylesheet is there", () => {
   assert.ok(existsSync(join(SITE, "style.css")));
 });
 
+// A checkout with CRLF line endings carries them into the built site, so that
+// it differs from the one that is published (.gitattributes keeps LF).
+test("the built pages and stylesheet have LF line endings", () => {
+  for (const file of [...pages, join(SITE, "style.css")]) assert.ok(!read(file).includes("\r"), `${urlOf(file)} has CRLF line endings`);
+});
+
 // ---- the music collection: every count and list comes from src/_data/music/
 
 const music = {
