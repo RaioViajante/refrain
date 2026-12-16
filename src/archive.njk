@@ -3,25 +3,11 @@ title: archive
 creature: earthworm
 alphabet: abcdefghijklmnopqrstuvwxyz
 # The index, a to z, of every published page that names its kind, drawn
-# from the pages themselves when the site is built (lib/garden.js).
+# from the pages themselves when the site is built (lib/garden.js). This
+# page lists the letters; each letter's pages are in archive/letter.njk.
 ---
-{%- set letters = collections.all | archiveGroups(lang) -%}
-{%- set present = letters | pluck("letter") -%}
+{%- set letters = collections.all | archiveLetters(lang) -%}
 <h1>archive</h1>
 <hr>
 <p>an index of everything in the garden, from a to z. not sorted by date on purpose — pages here don’t get old, they get tended.</p>
-<p class="alphabet"{% if not letters.length %} style="margin-bottom: 22px"{% endif %}>{% for l in alphabet | list %}{% if l in present %}<a href="#l-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
-{%- if letters.length %}
-<hr>
-{%- endif %}
-{%- for group in letters %}
-<h3 id="l-{{ 'num' if group.letter == '#' else group.letter }}" class="letter">{{ group.letter | upper }}</h3>
-<ul class="plain">
-{%- for p in group.pages %}
-<li><a href="{{ p.url }}">{{ p.title }}</a> <small>{{ p.kind }}</small></li>
-{%- endfor %}
-</ul>
-{%- if group.note %}
-<p class="note">{{ group.note }}</p>
-{%- endif %}
-{%- endfor %}
+{% include "archive/index.njk" %}

@@ -2,7 +2,7 @@ import { hashSeed } from "./lib/seed.js";
 import { bands } from "./lib/twigs.js";
 import { wander } from "./lib/wander.js";
 import { plantLinks, unbracket, holdTail, markNextCitations } from "./lib/links.js";
-import { archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl, growthClass, gardenToday, sectionOf, sections } from "./lib/garden.js";
+import { gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl, growthClass, gardenToday, sectionOf, sections, archivePages, archiveLetters } from "./lib/garden.js";
 import { readFileSync } from "node:fs";
 import i18n from "./src/_data/i18n.js";
 import creatureTitles from "./src/_data/creatures.js";
@@ -57,7 +57,8 @@ export default function (eleventyConfig) {
 
   // Lists derived from the pages themselves (lib/garden.js): the archive,
   // the garden's sections, "recently tended", and links between pages.
-  eleventyConfig.addFilter("archiveGroups", archiveGroups);
+  eleventyConfig.addFilter("archiveLetters", archiveLetters);
+  eleventyConfig.addCollection("archivePages", (api) => archivePages(api.getAll()));
   eleventyConfig.addFilter("gardenOfKind", gardenOfKind);
   eleventyConfig.addFilter("recentlyTended", recentlyTended);
   eleventyConfig.addFilter("pagesAt", pagesAt);

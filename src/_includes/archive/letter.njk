@@ -1,0 +1,20 @@
+{%- set letters = collections.all | archiveLetters(lang) -%}
+{%- set current = slot.id -%}
+<h1>{{ title }}</h1>
+<hr>
+{%- include "archive/alphabet.njk" %}
+{%- for g in letters %}{% if g.id == slot.id %}
+{%- if g.parts.length > 1 %}
+<p>{% for p in g.parts %}{% if p.part == slot.part %}<b aria-current="page">{{ p.range }}</b>{% else %}<a href="{{ p.url }}">{{ p.range }}</a>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{%- endif %}
+<hr>
+{%- for one in g.parts %}{% if one.part == slot.part %}
+<h3 id="l-{{ g.id }}" class="letter">{{ g.letter | upper }}</h3>
+<ul class="plain">
+{%- for p in one.entries %}
+<li><a href="{{ p.url }}">{{ p.title }}</a> <small>{{ p.kind }}</small></li>
+{%- endfor %}
+</ul>
+{%- endif %}{% endfor %}
+{%- endif %}{% endfor %}
+<p class="onward"><a href="{{ t.archiveUrl }}">{{ t.back(t.archive) }}</a></p>

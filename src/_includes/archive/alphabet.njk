@@ -1,0 +1,6 @@
+{#- the letters, each leading to its page; `current` is the letter being read -#}
+<p class="alphabet"{% if not letters.length %} style="margin-bottom: 22px"{% endif %}>
+{#- an address is the letter's first part that holds something in this language -#}
+{%- set ids = letters | pluck("id") -%}
+{%- if "num" in ids %}{% if current == "num" %}<b aria-current="true">#</b>{% else %}<a href="{{ (letters | where("id", "num"))[0].url }}">#</a>{% endif %} {% endif %}
+{%- for l in alphabet | list %}{% if l == current and l in ids %}<b aria-current="true">{{ l }}</b>{% elif l in ids %}<a href="{{ (letters | where("id", l))[0].url }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>

@@ -1,0 +1,12 @@
+{#- every letter of the archive and its pages; an old link to #l-a still lands on a -#}
+{%- set current = "" -%}
+{%- include "archive/alphabet.njk" %}
+{%- if letters.length %}
+<hr>
+<ul class="plain" style="margin-top: 22px">
+{%- for g in letters %}
+<li id="l-{{ g.id }}"><a href="{{ g.url }}">{{ g.letter | upper }}</a> <small>{{ t.pages(g.count) }}</small>
+{%- if g.parts.length > 1 %}<br>{% for p in g.parts %}<a href="{{ p.url }}">{{ p.range }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}</li>
+{%- endfor %}
+</ul>
+{%- endif %}

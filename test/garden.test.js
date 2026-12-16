@@ -1,7 +1,7 @@
 // The lists the site derives from its own pages (lib/garden.js).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseDate, ptDate, shortDate, sortKey, archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, localUrl } from "../lib/garden.js";
+import { parseDate, ptDate, shortDate, sortKey, archiveGroups, archivePages, archiveLetters, ARCHIVE_PART, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, localUrl } from "../lib/garden.js";
 
 const item = (url, data) => ({ url, data });
 
@@ -33,6 +33,80 @@ test("the archive groups pages by letter, in their language only", () => {
     [["a", ["/garden/a/"]], ["b", ["/garden/b/"]]],
   );
   assert.deepEqual(archiveGroups(items, "pt-BR").map((g) => g.letter), ["f"]);
+});
+
+// made-up pages: n in each language, all under one letter unless `letters` says more
+const garden = (n, letters = "s") =>
+  Array.from({ length: n }, (_, i) => {
+    const title = `${letters[i % letters.length]} page ${String(i).padStart(6, "0")}`;
+    return [item(`/garden/p${i}/`, { title, kind: "word" }), item(`/pt/garden/p${i}/`, { title, kind: "palavra" })];
+  }).flat();
+
+for (const total of [1000, 2500, 5000, 10000, 20000]) {
+  test(`the archive holds ${total} pages of one letter in parts no larger than ${ARCHIVE_PART}`, () => {
+    const items = garden(total);
+    const [s] = archiveLetters(items, "en");
+    assert.equal(s.parts.length, Math.ceil(total / ARCHIVE_PART));
+    assert.ok(s.parts.every((p) => p.count <= ARCHIVE_PART));
+    const urls = s.parts.flatMap((p) => p.entries.map((e) => e.url));
+    assert.equal(new Set(urls).size, total);
+  });
+}
+
+test("a part's address never moves when the archive grows", () => {
+  const before = archivePages(garden(450)).map((p) => [p.id, p.part].join("/"));
+  const after = archivePages(garden(5000, "sabc")).map((p) => [p.id, p.part].join("/"));
+  for (const page of before) assert.ok(after.includes(page), page);
+});
+
+test("both languages share the archive's addresses, however their titles fall", () => {
+  // 500 titles under s in English, 10 in Portuguese
+  const items = [
+    ...Array.from({ length: 500 }, (_, i) => item(`/garden/p${i}/`, { title: `s ${i}`, kind: "word" })),
+    ...Array.from({ length: 500 }, (_, i) => item(`/pt/garden/p${i}/`, { title: i < 10 ? `s ${i}` : `t ${i}`, kind: "palavra" })),
+  ];
+  assert.deepEqual(archivePages(items).map((p) => [p.id, p.part, p.parts]), [["s", 1, 3], ["s", 2, 3], ["s", 3, 3], ["t", 1, 3], ["t", 2, 3], ["t", 3, 3]]);
+  const [s] = archiveLetters(items, "pt-BR");
+  assert.equal(s.parts.reduce((n, p) => n + p.count, 0), 10);
+  assert.ok(s.parts.every((p) => p.count > 0));
+  assert.deepEqual(archiveLetters(items, "en").map((g) => g.id), ["s"]);
+});
+
+// what the archive must never do, whatever the titles: lose a page, list one
+// twice, or break the order from one part to the next
+test("every page of each language is listed once, in order, whatever its title", () => {
+  const odd = ["1999", "2046", "oak", "the ørn", "owl", "the Ω", "Ωmega", "北斎", "a “quoted” title", "Øystein", "Łódź", "æsir", "the 1984", "... and", "Émile", "zebra"];
+  const words = [...odd, ...Array.from({ length: 40 }, (_, i) => `${odd[i % odd.length]} ${i}`)];
+  const items = words.flatMap((w, i) => [item(`/garden/p${i}/`, { title: w, kind: "word" }), item(`/pt/garden/p${i}/`, { title: `o ${words.at(-1 - i)}`, kind: "palavra" })]);
+  for (const lang of ["en", "pt-BR"]) {
+    const letters = archiveLetters(items, lang, 3);
+    const listed = letters.flatMap((g) => g.parts.flatMap((p) => p.entries));
+    const expected = items.filter((i) => i.url.startsWith("/pt/") === (lang !== "en")).map((i) => i.url);
+    assert.deepEqual(listed.map((p) => p.url).sort(), expected.sort(), lang);
+    assert.equal(new Set(letters.map((g) => g.id)).size, letters.length, `${lang}: a letter twice`);
+    for (const g of letters) {
+      const keys = g.parts.flatMap((p) => p.entries.map((e) => e.key));
+      assert.deepEqual(keys, [...keys].sort((a, b) => a.localeCompare(b)), `${lang} ${g.id}: order across parts`);
+      assert.ok(g.parts.every((p) => p.range), `${lang} ${g.id}: a part with no label`);
+    }
+  }
+});
+
+test("letters written in one piece file under their plain letter", () => {
+  assert.deepEqual(["Øystein", "Łódź", "æsir"].map((t) => sortKey(t)[0]), ["o", "l", "a"]);
+});
+
+test("a language fills the first parts before the others", () => {
+  const items = [
+    ...Array.from({ length: 9 }, (_, i) => item(`/garden/p${i}/`, { title: `s ${i}`, kind: "word" })),
+    ...Array.from({ length: 4 }, (_, i) => item(`/pt/garden/p${i}/`, { title: `s ${i}`, kind: "palavra" })),
+  ];
+  assert.deepEqual(archiveLetters(items, "pt-BR", 3)[0].parts.map((p) => p.count), [2, 1, 1]);
+});
+
+test("titles that start with no letter are kept under num", () => {
+  const items = [item("/garden/n/", { title: "1999", kind: "word" })];
+  assert.deepEqual(archiveLetters(items, "en").map((g) => [g.id, g.letter, g.url]), [["num", "#", "/archive/num/"]]);
 });
 
 test("the garden's sections take pages of one kind, whatever the language", () => {
