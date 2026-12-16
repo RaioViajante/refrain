@@ -3169,8 +3169,8 @@ export default [
       "pt": "ele é tido como o criador da palavra deathmatch. trinta anos depois, ainda estava fazendo fases de Doom."
     },
     "scope": {
-      "en": "his early Dangerous Dave; the id Software games he programmed or designed, from the first Commander Keen (1990) to Quake (1996); the two Raven Software games he executive-produced; Daikatana; and a selection of later work, down to the two Sigil episodes (2019, 2023). left out: dozens of Apple II magazine games and Softdisk titles, his porting and programming jobs at Origin Systems, Infocom and elsewhere, Spear of Destiny and the other Keen episodes, his engine-tool and level credits on other studios’ games (Doom 64, Anachronox, Area 51 and more), the Monkeystone mobile games, Gauntlet: Seven Sorrows, his later social games, single Doom levels, the cancelled Blackroom, and Romero Games’ unannounced shooter.",
-      "pt": "o Dangerous Dave do começo; os jogos da id Software que ele programou ou projetou, do primeiro Commander Keen (1990) a Quake (1996); os dois jogos da Raven Software em que foi produtor executivo; Daikatana; e uma seleção do trabalho posterior, até os dois episódios de Sigil (2019, 2023). ficam de fora: dezenas de jogos de Apple II para revistas e títulos da Softdisk, os trabalhos de port e programação na Origin Systems, na Infocom e em outros lugares, Spear of Destiny e os outros episódios de Keen, os créditos de ferramentas e de fases em jogos de outros estúdios (Doom 64, Anachronox, Area 51 e outros), os jogos de celular da Monkeystone, Gauntlet: Seven Sorrows, os jogos sociais posteriores, fases avulsas de Doom, o cancelado Blackroom e o jogo de tiro ainda não anunciado da Romero Games."
+      "en": "his early Dangerous Dave; the id Software games he programmed or designed, from the first Commander Keen (1990) to Quake (1996); the two Raven Software games he executive-produced; Daikatana; and a selection of later work, down to the two Sigil episodes (2019, 2023). left out: dozens of Apple II magazine games and Softdisk titles, his porting and programming jobs at Origin Systems, Infocom and elsewhere, Spear of Destiny and the other Keen episodes, his engine-tool and level credits on other studios’ games (Doom 64, Anachronox, Area 51 and more), the other Monkeystone mobile games, Gauntlet: Seven Sorrows, his later social games, single Doom levels, the cancelled Blackroom, and Romero Games’ unannounced shooter.",
+      "pt": "o Dangerous Dave do começo; os jogos da id Software que ele programou ou projetou, do primeiro Commander Keen (1990) a Quake (1996); os dois jogos da Raven Software em que foi produtor executivo; Daikatana; e uma seleção do trabalho posterior, até os dois episódios de Sigil (2019, 2023). ficam de fora: dezenas de jogos de Apple II para revistas e títulos da Softdisk, os trabalhos de port e programação na Origin Systems, na Infocom e em outros lugares, Spear of Destiny e os outros episódios de Keen, os créditos de ferramentas e de fases em jogos de outros estúdios (Doom 64, Anachronox, Area 51 e outros), os outros jogos de celular da Monkeystone, Gauntlet: Seven Sorrows, os jogos sociais posteriores, fases avulsas de Doom, o cancelado Blackroom e o jogo de tiro ainda não anunciado da Romero Games."
     },
     "sections": [
       {
@@ -3200,6 +3200,13 @@ export default [
           },
           {
             "id": "commander-keen-in-goodbye-galaxy"
+          },
+          {
+            "id": "hyperspace-delivery-boy",
+            "line": {
+              "en": "the first game from Monkeystone, the small studio he formed with Tom Hall and Stevie Case: block-pushing puzzles for pocket computers, designed by Hall.",
+              "pt": "o primeiro jogo da Monkeystone, o estúdio pequeno que ele formou com Tom Hall e Stevie Case: quebra-cabeças de empurrar blocos para computadores de bolso, projetados por Hall."
+            }
           }
         ]
       },
@@ -4821,8 +4828,8 @@ export default [
       "pt": "costumam dizer que o nome significa “deixe a sorte com o céu”. ninguém provou isso, e dizem que nem a família Yamauchi sabe."
     },
     "scope": {
-      "en": "a selection, from the first Game & Watch (1980) to the remake of Ocarina of Time (2026). under developed, games made by Nintendo’s own teams (R&D1, R&D4, EAD and EPD), even when other companies helped with part of the work; under co-developed, games whose development is credited to a Nintendo team and another studio together (Intelligent Systems, Argonaut Software, MercurySteam, Grezzo); under ported, ports, remasters and remakes by its own teams; under published, games that other studios made and Nintendo published (HAL Laboratory, Ape, Rare, Game Freak, Intelligent Systems, Retro Studios, Monolith Soft, PlatinumGames), its subsidiaries Retro and Monolith Soft included. playing cards and toys, the arcade games before Donkey Kong, the consoles (on the machines page), most sequels, Super Smash Bros., Wii Fit, Brain Age and most of the other Wii and DS games made for everyone, the mobile apps and most ports are left out.",
-      "pt": "uma seleção, do primeiro Game & Watch (1980) ao remake de Ocarina of Time (2026). em desenvolvidos, os jogos feitos pelas equipes da própria Nintendo (R&D1, R&D4, EAD e EPD), mesmo quando outras empresas ajudaram em parte do trabalho; em codesenvolvidos, os jogos cujo desenvolvimento é creditado a uma equipe da Nintendo junto com outro estúdio (Intelligent Systems, Argonaut Software, MercurySteam, Grezzo); em portados, ports, remasters e remakes feitos pelas equipes dela; em publicados, jogos que outros estúdios fizeram e a Nintendo publicou (HAL Laboratory, Ape, Rare, Game Freak, Intelligent Systems, Retro Studios, Monolith Soft, PlatinumGames), incluindo as subsidiárias Retro e Monolith Soft. cartas e brinquedos, os fliperamas anteriores a Donkey Kong, os consoles (na página das máquinas), a maior parte das continuações, Super Smash Bros., Wii Fit, Brain Age e a maior parte dos outros jogos de Wii e DS feitos para todo mundo, os aplicativos de celular e a maior parte dos ports ficaram de fora."
+      "en": "a selection, from the first Game & Watch (1980) to the remake of Ocarina of Time (2026). under developed, games made by Nintendo’s own teams (R&D1, R&D4, EAD, SPD and EPD), even when other companies helped with part of the work; under co-developed, games whose development is credited to a Nintendo team and another studio together (Intelligent Systems, Argonaut Software, MercurySteam, Grezzo); under ported, ports, remasters and remakes by its own teams; under published, games that other studios made and Nintendo published (HAL Laboratory, Ape, Rare, Game Freak, Intelligent Systems, Retro Studios, Monolith Soft, PlatinumGames), its subsidiaries Retro and Monolith Soft included. playing cards and toys, the arcade games before Donkey Kong, the consoles (on the machines page), most sequels, Super Smash Bros., Wii Fit and most of the other Wii and DS games made for everyone, the mobile apps and most ports are left out.",
+      "pt": "uma seleção, do primeiro Game & Watch (1980) ao remake de Ocarina of Time (2026). em desenvolvidos, os jogos feitos pelas equipes da própria Nintendo (R&D1, R&D4, EAD, SPD e EPD), mesmo quando outras empresas ajudaram em parte do trabalho; em codesenvolvidos, os jogos cujo desenvolvimento é creditado a uma equipe da Nintendo junto com outro estúdio (Intelligent Systems, Argonaut Software, MercurySteam, Grezzo); em portados, ports, remasters e remakes feitos pelas equipes dela; em publicados, jogos que outros estúdios fizeram e a Nintendo publicou (HAL Laboratory, Ape, Rare, Game Freak, Intelligent Systems, Retro Studios, Monolith Soft, PlatinumGames), incluindo as subsidiárias Retro e Monolith Soft. cartas e brinquedos, os fliperamas anteriores a Donkey Kong, os consoles (na página das máquinas), a maior parte das continuações, Super Smash Bros., Wii Fit e a maior parte dos outros jogos de Wii e DS feitos para todo mundo, os aplicativos de celular e a maior parte dos ports ficaram de fora."
     },
     "sections": [
       {
@@ -4906,6 +4913,9 @@ export default [
           },
           {
             "id": "nintendogs"
+          },
+          {
+            "id": "brain-age-train-your-brain-in-minutes-a-day"
           },
           {
             "id": "wii-sports"
@@ -9311,8 +9321,8 @@ export default [
       "pt": "o homem que levou a pista de dança para o Mega Drive. décadas depois, ainda copiava música de jogo antigo no PC-88, por diversão."
     },
     "scope": {
-      "en": "game scores he composed, alone or with others, from the Falcom computer games of 1986–88 to Earthion; shared scores say who did what. the Smash Bros. Brawl arrangements are under other. left out: the Etrian Odyssey and 7th Dragon sequels, the Wangan Midnight arcade games, Super Adventure Island, versions of his scores for other machines, single tracks and opening themes for other games (Romancia, Terranigma, rhythm games), later Smash Bros. arrangements, console menu themes, anime and albums.",
-      "pt": "as trilhas de jogos que ele compôs, sozinho ou com outros, dos jogos de computador da Falcom de 1986–88 a Earthion; nas trilhas divididas, a linha diz quem fez o quê. os arranjos para Smash Bros. Brawl estão em outros. ficaram de fora: as continuações de Etrian Odyssey e 7th Dragon, os Wangan Midnight de fliperama, Super Adventure Island, versões das trilhas para outras máquinas, faixas avulsas e temas de abertura para outros jogos (Romancia, Terranigma, jogos de ritmo), os arranjos para os Smash Bros. seguintes, temas de menu de console, anime e discos."
+      "en": "game scores he composed, alone or with others, from the Falcom computer games of 1986–88 to Earthion; shared scores say who did what. the Smash Bros. Brawl arrangements are under other. left out: the Etrian Odyssey and 7th Dragon sequels, the Wangan Midnight arcade games, versions of his scores for other machines, single tracks and opening themes for other games (Romancia, Terranigma, rhythm games), later Smash Bros. arrangements, console menu themes, anime and albums.",
+      "pt": "as trilhas de jogos que ele compôs, sozinho ou com outros, dos jogos de computador da Falcom de 1986–88 a Earthion; nas trilhas divididas, a linha diz quem fez o quê. os arranjos para Smash Bros. Brawl estão em outros. ficaram de fora: as continuações de Etrian Odyssey e 7th Dragon, os Wangan Midnight de fliperama, versões das trilhas para outras máquinas, faixas avulsas e temas de abertura para outros jogos (Romancia, Terranigma, jogos de ritmo), os arranjos para os Smash Bros. seguintes, temas de menu de console, anime e discos."
     },
     "sections": [
       {
@@ -9375,6 +9385,9 @@ export default [
               "en": "the 8-bit Sonic, made by Ancient: several pieces adapted from Masato Nakamura’s Mega Drive score, the rest his own.",
               "pt": "o Sonic de 8 bits, feito pela Ancient: várias peças adaptadas da trilha de Masato Nakamura para o Mega Drive, o resto dele."
             }
+          },
+          {
+            "id": "super-adventure-island"
           },
           {
             "id": "streets-of-rage-2",
@@ -9816,8 +9829,8 @@ export default [
       "pt": "ele fez a trilha de um jogo sobre patins e grafite. anos depois, os jogos que ele inspirou começaram a contratá-lo."
     },
     "scope": {
-      "en": "the game scores he composed, alone or with others, from Jet Set Radio to Bomb Rush Cyberfunk, including those signed as skankfunk. left out: his voice editing and sound effects work at Sega, the Dreamcast Sega Rally 2 and the small Japan-only games of 1998–2003, cutscene music for a Yakuza spin-off, single songs for other games (Hover, Lethal League Blaze, Beatmania IIDX, Super Monkey Ball: Banana Blitz and others), his Persona 3: Dancing in Moonlight arrangement, and his anime work.",
-      "pt": "as trilhas de jogos que ele compôs, sozinho ou com outros, de Jet Set Radio a Bomb Rush Cyberfunk, incluindo as assinadas como skankfunk. ficaram de fora: o trabalho de edição de voz e de efeitos sonoros na Sega, o Sega Rally 2 de Dreamcast e os jogos pequenos que só saíram no Japão entre 1998 e 2003, a música de cutscenes de um spin-off de Yakuza, músicas avulsas para outros jogos (Hover, Lethal League Blaze, Beatmania IIDX, Super Monkey Ball: Banana Blitz e outros), o arranjo para Persona 3: Dancing in Moonlight e o trabalho para anime."
+      "en": "the game scores he composed, alone or with others, from Jet Set Radio to Bomb Rush Cyberfunk, including those signed as skankfunk. left out: his voice editing and sound effects work at Sega, the Dreamcast Sega Rally 2 and the small Japan-only games of 1998–2003, a few songs for the cutscenes of Ryū ga Gotoku Kenzan! (a Yakuza spin-off), single songs for other games (Hover, Lethal League Blaze, Beatmania IIDX, Super Monkey Ball: Banana Blitz and others), his Persona 3: Dancing in Moonlight arrangement, and his anime work.",
+      "pt": "as trilhas de jogos que ele compôs, sozinho ou com outros, de Jet Set Radio a Bomb Rush Cyberfunk, incluindo as assinadas como skankfunk. ficaram de fora: o trabalho de edição de voz e de efeitos sonoros na Sega, o Sega Rally 2 de Dreamcast e os jogos pequenos que só saíram no Japão entre 1998 e 2003, algumas músicas para as cutscenes de Ryū ga Gotoku Kenzan! (um spin-off de Yakuza), músicas avulsas para outros jogos (Hover, Lethal League Blaze, Beatmania IIDX, Super Monkey Ball: Banana Blitz e outros), o arranjo para Persona 3: Dancing in Moonlight e o trabalho para anime."
     },
     "sections": [
       {

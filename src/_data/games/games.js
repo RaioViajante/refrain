@@ -4512,7 +4512,7 @@ export default [
   },
   {
     "id": "commander-keen-in-goodbye-galaxy",
-    "title": "Commander Keen in Goodbye, Galaxy",
+    "title": "Commander Keen in Goodbye, Galaxy!",
     "year": 1991,
     "on": [
       "MS-DOS"
@@ -12694,6 +12694,22 @@ export default [
       "pt": "massinha, RPG Maker, diálogos gerados ao acaso e umas duas horas de jogo. a Rock, Paper, Shotgun disse que era “basicamente um sonho de malária sobre linguiças ou algo assim”, o que é justo."
     },
     "link": "https://mason-lindroth.itch.io/hylics"
+  },
+  {
+    "id": "hyperspace-delivery-boy",
+    "title": "Hyperspace Delivery Boy!",
+    "year": 2001,
+    "on": [
+      "Pocket PC"
+    ],
+    "dev": [
+      "Monkeystone Games"
+    ],
+    "pub": [
+      "Monkeystone Games"
+    ],
+    "wd": "Q5958604",
+    "wiki": "Hyperspace_Delivery_Boy!"
   },
   {
     "id": "hypnospace-outlaw",
@@ -24707,6 +24723,7 @@ export default [
       "Saturn"
     ],
     "dev": [
+      "Sonic! Software Planning",
       "Camelot Software Planning"
     ],
     "dir": [
@@ -27016,6 +27033,27 @@ export default [
     ],
     "wd": "Q13476380",
     "wiki": "Sunset_Overdrive"
+  },
+  {
+    "id": "super-adventure-island",
+    "title": "Super Adventure Island",
+    "original": "Takahashi Meijin no Daibōken Jima",
+    "year": 1992,
+    "on": [
+      "Super Famicom",
+      "SNES"
+    ],
+    "dev": [
+      "Produce!"
+    ],
+    "pub": [
+      "Hudson Soft"
+    ],
+    "music": [
+      "Yuzo Koshiro"
+    ],
+    "wd": "Q2440904",
+    "wiki": "Super_Adventure_Island"
   },
   {
     "id": "super-bomberman",
