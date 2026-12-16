@@ -2263,8 +2263,8 @@ export default [
     "link": "https://oicabie.itch.io/bemfeito",
     "br": true,
     "note": {
-      "en": "a life sim about Reginaldo and his household chores, presented as a lost 1999 game for a handheld called the JOGAROTO, played through an emulator that is part of the fiction. TecMundo called it a playable creepypasta.",
-      "pt": "um simulador de vida sobre Reginaldo e as tarefas da casa, apresentado como um jogo perdido de 1999 para um portátil chamado JOGAROTO, jogado num emulador que faz parte da ficção. o TecMundo chamou de creepypasta jogável."
+      "en": "a life sim about Reginaldo and his household chores, presented as a lost 1999 game for a handheld called the JOGAROTO, played through an emulator that is part of the fiction. TecMundo called it a playable creepypasta. this is the original of 2020; the full version, updated and remastered, came to Steam in November 2023.",
+      "pt": "um simulador de vida sobre Reginaldo e as tarefas da casa, apresentado como um jogo perdido de 1999 para um portátil chamado JOGAROTO, jogado num emulador que faz parte da ficção. o TecMundo chamou de creepypasta jogável. este é o original de 2020; a versão completa, atualizada e remasterizada, chegou à Steam em novembro de 2023."
     }
   },
   {

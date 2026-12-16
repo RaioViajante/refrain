@@ -3651,8 +3651,8 @@ export default [
         "group": "early",
         "added": true,
         "line": {
-          "en": "TecToy did not only translate and reskin Sega games: this Woody Woodpecker platformer was developed in-house, and sold only in Brazil.",
-          "pt": "a TecToy não só traduzia e redesenhava jogos da Sega: este jogo de plataforma do Pica-Pau foi desenvolvido dentro de casa, e vendido só no Brasil."
+          "en": "TecToy did not only translate and reskin Sega games: this Woody Woodpecker platformer was developed in-house, and sold only in Brazil. the date is disputed: the game’s own credits say 1995, a magazine of the time points to October 1996 for the Mega Drive, and SMS Power puts the Master System version in December 1996.",
+          "pt": "a TecToy não só traduzia e redesenhava jogos da Sega: este jogo de plataforma do Pica-Pau foi desenvolvido dentro de casa, e vendido só no Brasil. a data é incerta: os créditos do próprio jogo dizem 1995, uma revista da época aponta outubro de 1996 para o Mega Drive, e o SMS Power põe a versão de Master System em dezembro de 1996."
         }
       },
       {
