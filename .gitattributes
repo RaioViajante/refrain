@@ -1,0 +1,8 @@
+# Text is stored and checked out with LF on every system, whatever
+# core.autocrlf says: the build copies line endings into the pages.
+* text=auto eol=lf
+
+*.ico binary
+*.jpg binary
+*.png binary
+*.webp binary

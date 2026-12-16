@@ -11,7 +11,7 @@
 //     [--site _site] [--widths 3440,1280,390] [--pages /,/pt/] [--out dir]
 import { createRequire } from "node:module";
 import { readdirSync, statSync, mkdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
@@ -36,7 +36,7 @@ const pages = args.pages
   ? args.pages.split(",")
   : files(site)
       .filter((f) => f.endsWith(".html"))
-      .map((f) => "/" + relative(site, f).replace(/index\.html$/, ""))
+      .map((f) => "/" + relative(site, f).split(sep).join("/").replace(/index\.html$/, ""))
       .sort();
 
 mkdirSync(out, { recursive: true });
