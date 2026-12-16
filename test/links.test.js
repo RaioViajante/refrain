@@ -81,8 +81,14 @@ test("a single citation after a sentence is left alone", () => {
 test("citations side by side are marked, from the second on", () => {
   assert.equal(markNextCitations(`<p>a film.${cite(1)}${cite(2)}</p>`), `<p>a film.${cite(1)}${next(2)}</p>`);
   assert.equal(markNextCitations(`<p>um filme.${cite(1)}${cite(12)}${cite(3)}</p>`), `<p>um filme.${cite(1)}${next(12)}${next(3)}</p>`);
-  // a space between them is not text
-  assert.equal(markNextCitations(`${cite(1)} ${cite(2)}&nbsp;${cite(3)}\n${cite(4)}`), `${cite(1)} ${next(2)}&nbsp;${next(3)}\n${next(4)}`);
+});
+
+test("a space between two citations goes, and every other space stays", () => {
+  assert.equal(markNextCitations(`<p>a film.${cite(1)} ${cite(2)} it</p>`), `<p>a film.${cite(1)}${next(2)} it</p>`);
+  assert.equal(markNextCitations(`<p>um filme.${cite(1)} ${cite(2)}&nbsp;${cite(3)}\n  ${cite(4)} ele</p>`), `<p>um filme.${cite(1)}${next(2)}${next(3)}${next(4)} ele</p>`);
+  for (const html of [`<p>a ${cite(1)} b ${cite(2)} c</p>`, `<p>a ${cite(1)} , ${cite(2)} </p>`, `<p>x${cite(1)} <em>y</em> ${cite(2)}</p>`, `<p>x${cite(1)}</p> <p>${cite(2)} y</p>`]) {
+    assert.equal(markNextCitations(html), html);
+  }
 });
 
 test("citations with text between them are not marked", () => {

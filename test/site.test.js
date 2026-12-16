@@ -783,7 +783,8 @@ test("a comma stands only between citations with nothing between them, in both l
     const html = read(file);
     let end = -1;
     for (const m of html.matchAll(/<sup( class="next")?><a href="#r(\d+)">(\d+)<\/a><\/sup>/g)) {
-      const inside = end < 0 ? "start" : html.slice(end, m.index).replace(/&nbsp;/g, " ").trim();
+      const inside = end < 0 ? "start" : html.slice(end, m.index);
+      assert.ok(inside === "" || inside.replace(/&nbsp;/g, " ").trim() !== "", `${url}: a space alone before citation ${m[3]}`);
       assert.equal(Boolean(m[1]), inside === "", `${url}: citation ${m[3]}, after ${JSON.stringify(inside.slice(-40))}`);
       assert.equal(m[2], m[3], `${url}: citation ${m[3]} leads to r${m[2]}`);
       if (m[1]) marks[isPt(url) ? "pt" : "en"]++;
