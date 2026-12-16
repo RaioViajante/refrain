@@ -72,6 +72,12 @@ const RANDOM = new RegExp(`^${RANDOM_TEXT}$`);
 // in the HTML, a link's last two words are held together by a no-break space
 const RANDOM_HTML = RANDOM_TEXT.replace(/ /g, "(?: |&nbsp;)");
 
+// A letter of the archive lists the titles that begin with it, which differ
+// from one language to the other. Only those lists are left out of the
+// comparison; "the archive lists every page once" checks them together.
+const isArchiveLetter = (url) => /^(\/pt)?\/archive\/(num|[a-z])\/(\d+\/)?$/.test(url);
+const withoutEntries = (url, html) => (isArchiveLetter(url) ? html.replace(/<ul class="plain">[\s\S]*?<\/ul>/g, "") : html);
+
 /** Where a page's body links to, in its language-neutral form: the same in both translations. */
 function destinations(html) {
   const body = html
@@ -88,7 +94,7 @@ for (const file of pages.filter((f) => !isPt(urlOf(f)))) {
   test(`${url}: its translation links to the same pages`, () => {
     const pt = join(SITE, counterpart(url).endsWith("/") ? `${counterpart(url)}index.html` : counterpart(url));
     if (!existsSync(pt)) return; // reported by "every page exists in both languages"
-    assert.deepEqual(destinations(read(pt)), destinations(read(file)));
+    assert.deepEqual(destinations(withoutEntries(url, read(pt))), destinations(withoutEntries(url, read(file))));
   });
 }
 
@@ -245,7 +251,7 @@ test("every page credits its author and speaks its language at the foot", () => 
 });
 
 test("the alphabets link only to letters that have pages", () => {
-  for (const file of ["archive/index.html", "pt/archive/index.html", "collections/music/artists-a-to-z/index.html", "pt/collections/music/artists-a-to-z/index.html"]) {
+  for (const file of ["collections/music/artists-a-to-z/index.html", "pt/collections/music/artists-a-to-z/index.html"]) {
     const html = read(join(SITE, file));
     const groups = [...html.matchAll(/<h3 id="l-([a-z])" class="letter">/g)].map((m) => m[1]);
     const linked = [...html.matchAll(/<a href="#l-([a-z])">/g)].map((m) => m[1]);
@@ -254,6 +260,54 @@ test("the alphabets link only to letters that have pages", () => {
     for (const letter of "abcdefghijklmnopqrstuvwxyz") {
       if (!groups.includes(letter)) assert.match(html, new RegExp(`<span>${letter}</span>`), `${file}: ${letter}`);
     }
+  }
+});
+
+// ---- the archive: an index of the letters, and pages of each letter
+
+const entriesOf = (html) => [...html.matchAll(/<ul class="plain">([\s\S]*?)<\/ul>/g)].flatMap((m) => [...m[1].matchAll(/<li><a href="([^"]+)">/g)].map((a) => a[1]));
+const archiveLetterPages = (lang) => pages.map(urlOf).filter((u) => isArchiveLetter(u) && isPt(u) === (lang === "pt"));
+
+test("the archive lists every page once, the same pages in both languages", () => {
+  const listed = {};
+  for (const lang of ["en", "pt"]) {
+    const entries = archiveLetterPages(lang).flatMap((u) => entriesOf(read(join(SITE, u, "index.html"))));
+    assert.equal(new Set(entries).size, entries.length, `${lang}: a page listed twice`);
+    listed[lang] = entries.map((u) => u.replace(/^\/pt(?=\/)/, "")).sort();
+    assert.ok(entries.length > 0, lang);
+  }
+  assert.deepEqual(listed.pt, listed.en);
+  // nothing that names its kind is left out: the footer's count of planted pages is a lower bound
+  const planted = Number(read(join(SITE, "index.html")).match(/the garden today<\/b>\s*<ul class="ft-l"><li>(\d+) pages/)[1]);
+  assert.ok(listed.en.length >= planted, `${listed.en.length} listed, ${planted} planted`);
+});
+
+test("the archive's index leads to every letter page, and keeps its old anchors", () => {
+  for (const [prefix, lang] of [["", "en"], ["/pt", "pt"]]) {
+    const html = read(join(SITE, prefix, "archive/index.html"));
+    const links = new Set([...html.matchAll(/<a href="((?:\/pt)?\/archive\/[^"]+)">/g)].map((m) => m[1]));
+    for (const url of archiveLetterPages(lang)) {
+      if (entriesOf(read(join(SITE, url, "index.html"))).length) assert.ok(links.has(url), `the index does not lead to ${url}`);
+    }
+    // the alphabet links only to letters that have pages, and /archive/#l-a still lands on A
+    const ids = [...html.matchAll(/<li id="l-(num|[a-z])">/g)].map((m) => m[1]);
+    const alphabet = html.match(/<p class="alphabet"[^>]*>([\s\S]*?)<\/p>/)[1];
+    const linked = [...alphabet.matchAll(/<a href="[^"]*\/archive\/(num|[a-z])\/">/g)].map((m) => m[1]);
+    assert.deepEqual(linked, ids, `${prefix}/archive/`);
+    for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+      if (!ids.includes(letter)) assert.match(alphabet, new RegExp(`<span>${letter}</span>`), `${prefix}: ${letter}`);
+    }
+  }
+});
+
+// The archive is what grows with every page of the garden, so its pages are
+// held to the limits in bytes: with the branches, and without them.
+test("no page of the archive is too heavy", () => {
+  for (const url of pages.map(urlOf).filter((u) => /^(\/pt)?\/archive\//.test(u))) {
+    const html = read(join(SITE, url, "index.html"));
+    const own = html.replace(/<svg class="band[\s\S]*?<\/svg>/g, "");
+    assert.ok(Buffer.byteLength(html) < 300_000, `${url} is ${Buffer.byteLength(html)} bytes`);
+    assert.ok(Buffer.byteLength(own) < 100_000, `${url} holds ${Buffer.byteLength(own)} bytes besides the branches`);
   }
 });
 

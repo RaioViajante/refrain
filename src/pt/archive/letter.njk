@@ -1,0 +1,17 @@
+---js
+{
+  pagination: { data: "collections.archivePages", size: 1, alias: "slot" },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/archive/${data?.slot?.id}/${data?.slot?.part > 1 ? `${data.slot.part}/` : ""}`,
+  // the pages of the archive do not list themselves
+  eleventyExcludeFromCollections: true,
+  trail: ["archive"],
+  creature: "earthworm",
+  alphabet: "abcdefghijklmnopqrstuvwxyz",
+  eleventyComputed: {
+    title: (data) => `${data?.t?.archive}: ${data?.slot?.id === "num" ? "#" : data?.slot?.id}${data?.slot?.part > 1 ? `, ${data.slot.part}` : ""}`,
+    here: (data) => `${data?.slot?.id === "num" ? "#" : data?.slot?.id}${data?.slot?.part > 1 ? `, ${data.slot.part}` : ""}`,
+  },
+}
+---
+{#- One letter of the archive, or one part of it. The same file lives in src/pt/. -#}
+{% include "archive/letter.njk" %}
