@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SITE = new URL("../_site/", import.meta.url).pathname;
+const SITE = fileURLToPath(new URL("../_site/", import.meta.url));
 assert.ok(existsSync(SITE), "build the site first: pnpm build");
 
 const files = (dir) =>
@@ -13,7 +14,8 @@ const files = (dir) =>
     return statSync(path).isDirectory() ? files(path) : [path];
   });
 const pages = files(SITE).filter((f) => f.endsWith(".html"));
-const urlOf = (file) => "/" + relative(SITE, file).replace(/index\.html$/, "");
+// a URL has forward slashes, whatever the system's paths have
+const urlOf = (file) => "/" + relative(SITE, file).split(sep).join("/").replace(/index\.html$/, "");
 const read = (file) => readFileSync(file, "utf8");
 
 const DESIGN = [
