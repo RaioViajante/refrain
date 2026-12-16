@@ -91,7 +91,7 @@ const groupsIn = (code, keep = () => true) => {
   return groups;
 };
 
-// the a-to-z is cut in pages by era (a page must stay small, ivy included),
+// the a-to-z is cut in pages by era (a page must stay small, branches included),
 // each alphabetical in its own language; an era is the same in both
 // languages, so both versions of a page list the same games
 const ERAS = [
@@ -159,7 +159,7 @@ export default {
   people,
   studios,
   composers,
-  // a game's facts in a list: year, developer, first platforms, and what it is when it is not simply a game
+  // a game's facts in a list: year, developer, the platforms of its first year, and what it is when it is not simply a game
   parts: { en: partsOf("en"), pt: partsOf("pt") },
   counts: {
     collections: collections.length,

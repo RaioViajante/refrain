@@ -75,7 +75,9 @@ export default [
     "year": 2016,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "iOS",
+      "Android"
     ],
     "dev": [
       "iNK Stories"
@@ -97,7 +99,8 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "Ouya"
     ],
     "dev": [
       "MidBoss"
@@ -172,7 +175,9 @@ export default [
     "year": 2017,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Gears for Breakfast"
@@ -340,7 +345,8 @@ export default [
     "year": 2016,
     "on": [
       "PS4",
-      "Windows"
+      "Windows",
+      "Xbox One"
     ],
     "dev": [
       "Giant Squid"
@@ -417,7 +423,8 @@ export default [
     "title": "ActRaiser 2",
     "year": 1993,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Quintet",
@@ -546,7 +553,9 @@ export default [
     "title": "Agar.io",
     "year": 2015,
     "on": [
-      "browser"
+      "browser",
+      "Android",
+      "iOS"
     ],
     "free": true,
     "dev": [
@@ -646,7 +655,8 @@ export default [
     "title": "Alan Wake’s American Nightmare",
     "year": 2012,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Remedy Entertainment"
@@ -918,7 +928,8 @@ export default [
     "year": 2018,
     "on": [
       "iOS",
-      "Android"
+      "Android",
+      "Windows"
     ],
     "dev": [
       "Innersloth"
@@ -955,7 +966,8 @@ export default [
     "original": "Dōbutsu no Mori",
     "year": 2001,
     "on": [
-      "Nintendo 64"
+      "Nintendo 64",
+      "GameCube"
     ],
     "dev": [
       "Nintendo EAD"
@@ -1023,7 +1035,8 @@ export default [
     "on": [
       "Switch",
       "PS5",
-      "Windows"
+      "Windows",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Shared Memory"
@@ -1045,7 +1058,9 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "iOS",
+      "Android"
     ],
     "dev": [
       "Analgesic Productions"
@@ -1550,7 +1565,8 @@ export default [
     "year": 2011,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Ubisoft Montreal"
@@ -1574,7 +1590,8 @@ export default [
     "year": 2015,
     "on": [
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Windows"
     ],
     "dev": [
       "Ubisoft Quebec"
@@ -1602,7 +1619,8 @@ export default [
       "Windows",
       "Xbox One",
       "Xbox Series X/S",
-      "Stadia"
+      "Stadia",
+      "PS5"
     ],
     "dev": [
       "Ubisoft Montreal"
@@ -1890,7 +1908,8 @@ export default [
     "title": "Bastion",
     "year": 2011,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Supergiant Games"
@@ -1987,7 +2006,8 @@ export default [
     "title": "Battletoads",
     "year": 1991,
     "on": [
-      "NES"
+      "NES",
+      "Famicom"
     ],
     "dev": [
       "Rare"
@@ -2010,7 +2030,10 @@ export default [
     "title": "Battletoads & Double Dragon",
     "year": 1993,
     "on": [
-      "NES"
+      "NES",
+      "Mega Drive",
+      "SNES",
+      "Game Boy"
     ],
     "dev": [
       "Rare"
@@ -2164,7 +2187,8 @@ export default [
     "title": "Beautiful Desolation",
     "year": 2020,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "The Brotherhood"
@@ -2183,7 +2207,8 @@ export default [
     "title": "Before Your Eyes",
     "year": 2021,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "GoodbyeWorld Games"
@@ -2364,7 +2389,8 @@ export default [
     "on": [
       "Windows",
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Mac"
     ],
     "dev": [
       "Irrational Games"
@@ -2442,7 +2468,9 @@ export default [
       "Windows",
       "Switch",
       "PS5",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "The Game Kitchen"
@@ -2548,7 +2576,8 @@ export default [
     "title": "Bloodless",
     "year": 2024,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch"
     ],
     "dev": [
       "Point N' Sheep"
@@ -2591,7 +2620,8 @@ export default [
     "on": [
       "PS5",
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Mac"
     ],
     "dev": [
       "Dogubomb"
@@ -2662,7 +2692,11 @@ export default [
     "year": 2023,
     "on": [
       "Windows",
-      "Switch"
+      "Switch",
+      "PS4",
+      "PS5",
+      "Xbox One",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Team Reptile"
@@ -2703,7 +2737,8 @@ export default [
     "year": 2009,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Gearbox Software"
@@ -2727,7 +2762,8 @@ export default [
     "on": [
       "PS3",
       "Windows",
-      "Xbox 360"
+      "Xbox 360",
+      "Mac"
     ],
     "dev": [
       "Gearbox Software"
@@ -2754,7 +2790,9 @@ export default [
     "on": [
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "Mac",
+      "Stadia"
     ],
     "dev": [
       "Gearbox Software"
@@ -2826,7 +2864,15 @@ export default [
     "title": "Boulder Dash",
     "year": 1984,
     "on": [
-      "Atari 8-bit"
+      "Atari 8-bit",
+      "Apple II",
+      "Arcade",
+      "ColecoVision",
+      "Commodore 64",
+      "FM-7",
+      "MS-DOS",
+      "PC-88",
+      "ZX Spectrum"
     ],
     "dev": [
       "First Star Software"
@@ -2993,7 +3039,9 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "Ouya",
+      "iOS"
     ],
     "dev": [
       "Double Fine Productions"
@@ -3015,7 +3063,9 @@ export default [
     "title": "Brothers: A Tale of Two Sons",
     "year": 2013,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "PS3",
+      "Windows"
     ],
     "dev": [
       "Starbreeze Studios"
@@ -3197,7 +3247,8 @@ export default [
     "title": "California Games",
     "year": 1987,
     "on": [
-      "Commodore 64"
+      "Commodore 64",
+      "Apple II"
     ],
     "dev": [
       "Epyx"
@@ -3484,7 +3535,8 @@ export default [
     "title": "Castlevania: Dracula X",
     "year": 1995,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Konami"
@@ -3909,7 +3961,8 @@ export default [
       "Mac",
       "Linux",
       "Switch",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Maddy Makes Games"
@@ -3936,7 +3989,8 @@ export default [
     "year": 2024,
     "on": [
       "Windows",
-      "Linux"
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Extremely OK Games"
@@ -4021,7 +4075,8 @@ export default [
     "title": "Champion Boxing",
     "year": 1984,
     "on": [
-      "SG-1000"
+      "SG-1000",
+      "Arcade"
     ],
     "dev": [
       "Sega"
@@ -4066,7 +4121,8 @@ export default [
       "Windows",
       "Mac",
       "PS4",
-      "PS5"
+      "PS5",
+      "Switch"
     ],
     "dev": [
       "Wishes Unlimited"
@@ -4178,7 +4234,8 @@ export default [
     "title": "Chrono Trigger",
     "year": 1995,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Square"
@@ -4415,7 +4472,8 @@ export default [
     "year": 2005,
     "on": [
       "PS2",
-      "Xbox"
+      "Xbox",
+      "Windows"
     ],
     "dev": [
       "Darkworks"
@@ -4492,7 +4550,11 @@ export default [
     "title": "Commando",
     "year": 1985,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Amstrad CPC",
+      "BBC Micro",
+      "Commodore 64",
+      "ZX Spectrum"
     ],
     "dev": [
       "Capcom"
@@ -4505,7 +4567,9 @@ export default [
     "title": "Contra",
     "year": 1987,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Amstrad CPC",
+      "ZX Spectrum"
     ],
     "dev": [
       "Konami"
@@ -4615,7 +4679,8 @@ export default [
     "title": "Cosmic Chasm",
     "year": 1983,
     "on": [
-      "Vectrex"
+      "Vectrex",
+      "Arcade"
     ],
     "dev": [
       "General Consumer Electronics"
@@ -4916,7 +4981,9 @@ export default [
     "on": [
       "PS5",
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Switch",
+      "PS4"
     ],
     "dev": [
       "SFB Games"
@@ -5135,7 +5202,9 @@ export default [
     "title": "D",
     "year": 1995,
     "on": [
-      "3DO"
+      "3DO",
+      "Saturn",
+      "PlayStation"
     ],
     "dev": [
       "Warp"
@@ -5174,7 +5243,8 @@ export default [
     "title": "Daikatana",
     "year": 2000,
     "on": [
-      "Windows"
+      "Windows",
+      "Nintendo 64"
     ],
     "dev": [
       "Ion Storm"
@@ -5253,7 +5323,8 @@ export default [
     "title": "Dark Souls",
     "year": 2011,
     "on": [
-      "PS3"
+      "PS3",
+      "Xbox 360"
     ],
     "dev": [
       "FromSoftware"
@@ -5281,7 +5352,9 @@ export default [
     "title": "Dark Souls: Artorias of the Abyss",
     "year": 2012,
     "on": [
-      "Windows"
+      "Windows",
+      "PS3",
+      "Xbox 360"
     ],
     "dev": [
       "FromSoftware"
@@ -5303,7 +5376,8 @@ export default [
     "year": 2014,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "FromSoftware"
@@ -5405,7 +5479,8 @@ export default [
     "year": 2016,
     "on": [
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Windows"
     ],
     "dev": [
       "FromSoftware"
@@ -5502,7 +5577,8 @@ export default [
     "on": [
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "Switch"
     ],
     "form": "remaster",
     "of": "dark-souls",
@@ -5523,7 +5599,8 @@ export default [
     "on": [
       "Windows",
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Wii U"
     ],
     "dev": [
       "Vigil Games"
@@ -5644,7 +5721,9 @@ export default [
       "Mac",
       "PS4",
       "PS Vita",
-      "Windows"
+      "Windows",
+      "iOS",
+      "Linux"
     ],
     "dev": [
       "Double Fine Productions"
@@ -5750,7 +5829,8 @@ export default [
     "year": 2008,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "EA Redwood Shores"
@@ -5794,7 +5874,8 @@ export default [
     "original": "Red Seeds Profile",
     "year": 2010,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "PS3"
     ],
     "dev": [
       "Access Games"
@@ -5838,7 +5919,8 @@ export default [
     "title": "Dear Esther",
     "year": 2012,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "The Chinese Room"
@@ -6134,7 +6216,8 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "PS4"
     ],
     "dev": [
       "Red Candle Games"
@@ -6182,7 +6265,8 @@ export default [
     "title": "Deus Ex",
     "year": 2000,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Ion Storm"
@@ -6319,7 +6403,8 @@ export default [
     "year": 2008,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Capcom"
@@ -6616,7 +6701,8 @@ export default [
     "title": "Disney's Aladdin",
     "year": 1993,
     "on": [
-      "SNES"
+      "SNES",
+      "Super Famicom"
     ],
     "dev": [
       "Capcom"
@@ -6649,7 +6735,8 @@ export default [
     "year": 2013,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Ninja Theory"
@@ -6819,7 +6906,8 @@ export default [
     "original": "Super Donkey Kong",
     "year": 1994,
     "on": [
-      "SNES"
+      "SNES",
+      "Super Famicom"
     ],
     "dev": [
       "Rare"
@@ -6848,7 +6936,8 @@ export default [
     "title": "Donkey Kong Country 2: Diddy’s Kong Quest",
     "year": 1995,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Rare"
@@ -6870,7 +6959,8 @@ export default [
     "title": "Donkey Kong Country 3: Dixie Kong’s Double Trouble!",
     "year": 1996,
     "on": [
-      "SNES"
+      "SNES",
+      "Super Famicom"
     ],
     "dev": [
       "Rare"
@@ -7085,7 +7175,8 @@ export default [
     "title": "Doom 3",
     "year": 2004,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "id Software"
@@ -7124,7 +7215,9 @@ export default [
     "title": "Doom 3: Resurrection of Evil",
     "year": 2005,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux",
+      "Xbox"
     ],
     "dev": [
       "Nerve Software"
@@ -7164,7 +7257,8 @@ export default [
       "Windows",
       "PS4",
       "Xbox One",
-      "Stadia"
+      "Stadia",
+      "Switch"
     ],
     "dev": [
       "id Software"
@@ -7270,7 +7364,9 @@ export default [
     "title": "Dota 2",
     "year": 2013,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Valve"
@@ -7310,7 +7406,8 @@ export default [
     "title": "Downwell",
     "year": 2015,
     "on": [
-      "iOS"
+      "iOS",
+      "Windows"
     ],
     "dev": [
       "Ojiro Fumoto"
@@ -7333,7 +7430,9 @@ export default [
     "title": "Dragon Quest",
     "year": 1986,
     "on": [
-      "Famicom"
+      "Famicom",
+      "MSX",
+      "MSX2"
     ],
     "dev": [
       "Chunsoft"
@@ -7840,7 +7939,11 @@ export default [
     "title": "Dream Zone",
     "year": 1988,
     "on": [
-      "Apple II"
+      "Apple II",
+      "Apple IIGS",
+      "MS-DOS",
+      "Amiga",
+      "Atari ST"
     ],
     "dev": [
       "Naughty Dog"
@@ -7880,7 +7983,9 @@ export default [
     "title": "Dustforce",
     "year": 2012,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Hitbox Team"
@@ -7993,7 +8098,12 @@ export default [
     "title": "Earthion",
     "year": 2025,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch",
+      "PS4",
+      "PS5",
+      "Xbox One",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Ancient",
@@ -8013,7 +8123,8 @@ export default [
     "title": "Earthworm Jim",
     "year": 1994,
     "on": [
-      "Mega Drive"
+      "Mega Drive",
+      "SNES"
     ],
     "dev": [
       "Shiny Entertainment"
@@ -8037,7 +8148,9 @@ export default [
     "title": "Eastshade",
     "year": 2019,
     "on": [
-      "Windows"
+      "Windows",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Eastshade Studios"
@@ -8132,7 +8245,8 @@ export default [
     "title": "Echochrome",
     "year": 2008,
     "on": [
-      "PSP"
+      "PSP",
+      "PS3"
     ],
     "dev": [
       "Japan Studio",
@@ -8336,7 +8450,8 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "Switch"
     ],
     "dev": [
       "Zachtronics"
@@ -8409,7 +8524,11 @@ export default [
     "title": "Ender Lilies: Quietus of the Knights",
     "year": 2021,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch",
+      "Xbox One",
+      "Xbox Series X/S",
+      "PS4"
     ],
     "dev": [
       "Live Wire",
@@ -8721,7 +8840,10 @@ export default [
     "title": "Everything",
     "year": 2017,
     "on": [
-      "PS4"
+      "PS4",
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "David OReilly"
@@ -8745,7 +8867,8 @@ export default [
     "title": "Excitebike",
     "year": 1984,
     "on": [
-      "Famicom"
+      "Famicom",
+      "Arcade"
     ],
     "dev": [
       "Nintendo R&D4"
@@ -8831,7 +8954,8 @@ export default [
     "year": 1997,
     "on": [
       "MS-DOS",
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Interplay Productions"
@@ -9030,7 +9154,8 @@ export default [
     "title": "Férias Frustradas do Pica-Pau",
     "year": 1996,
     "on": [
-      "Mega Drive"
+      "Mega Drive",
+      "Master System"
     ],
     "dev": [
       "TecToy"
@@ -9070,7 +9195,10 @@ export default [
     "title": "Final Doom",
     "year": 1996,
     "on": [
-      "MS-DOS"
+      "MS-DOS",
+      "Windows",
+      "PlayStation",
+      "Mac"
     ],
     "dev": [
       "TeamTNT"
@@ -9199,7 +9327,8 @@ export default [
     "title": "Final Fantasy IV",
     "year": 1991,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Square"
@@ -9349,7 +9478,8 @@ export default [
     "title": "Final Fantasy VI",
     "year": 1994,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Square"
@@ -9537,7 +9667,8 @@ export default [
     "title": "Final Fantasy XI",
     "year": 2002,
     "on": [
-      "PS2"
+      "PS2",
+      "Windows"
     ],
     "dev": [
       "Square"
@@ -9937,7 +10068,8 @@ export default [
       "Windows",
       "Linux",
       "Mac",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Campo Santo"
@@ -9993,7 +10125,8 @@ export default [
     "title": "Flicky",
     "year": 1984,
     "on": [
-      "Arcade"
+      "Arcade",
+      "SG-1000"
     ],
     "dev": [
       "Sega"
@@ -10009,7 +10142,8 @@ export default [
     "title": "Florence",
     "year": 2018,
     "on": [
-      "iOS"
+      "iOS",
+      "Android"
     ],
     "dev": [
       "Mountains"
@@ -10317,7 +10451,10 @@ export default [
     "on": [
       "Windows",
       "PS4",
-      "PS Vita"
+      "PS Vita",
+      "Mac",
+      "iOS",
+      "Linux"
     ],
     "dev": [
       "Double Fine Productions"
@@ -10332,7 +10469,8 @@ export default [
     "year": 2016,
     "on": [
       "PS4",
-      "Windows"
+      "Windows",
+      "Xbox One"
     ],
     "dev": [
       "The Game Bakers"
@@ -10532,7 +10670,9 @@ export default [
     "title": "Getting Over It with Bennett Foddy",
     "year": 2017,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "iOS"
     ],
     "dev": [
       "Bennett Foddy"
@@ -10549,7 +10689,9 @@ export default [
     "title": "Gex",
     "year": 1995,
     "on": [
-      "3DO"
+      "3DO",
+      "PlayStation",
+      "Saturn"
     ],
     "dev": [
       "Crystal Dynamics"
@@ -10593,7 +10735,8 @@ export default [
     "title": "Ghost Trick: Phantom Detective",
     "year": 2010,
     "on": [
-      "DS"
+      "DS",
+      "iOS"
     ],
     "dev": [
       "Capcom"
@@ -10612,7 +10755,8 @@ export default [
     "on": [
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "Switch"
     ],
     "dev": [
       "One More Level",
@@ -10667,7 +10811,11 @@ export default [
     "year": 2024,
     "on": [
       "Windows",
-      "Switch"
+      "Switch",
+      "PS4",
+      "PS5",
+      "Xbox One",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Bitwave Games"
@@ -10741,7 +10889,8 @@ export default [
     "title": "Golden Axe",
     "year": 1989,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Mega Drive"
     ],
     "dev": [
       "Sega"
@@ -10971,7 +11120,8 @@ export default [
     "year": 1997,
     "on": [
       "MS-DOS",
-      "Windows"
+      "Windows",
+      "PlayStation"
     ],
     "dev": [
       "DMA Design"
@@ -11023,7 +11173,8 @@ export default [
     "title": "Grand Theft Auto: Chinatown Wars",
     "year": 2009,
     "on": [
-      "DS"
+      "DS",
+      "PSP"
     ],
     "dev": [
       "Rockstar Leeds",
@@ -11057,7 +11208,8 @@ export default [
     "year": 2008,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Rockstar North"
@@ -11361,7 +11513,9 @@ export default [
       "Mac",
       "Linux",
       "PS4",
-      "PS Vita"
+      "PS Vita",
+      "Android",
+      "iOS"
     ],
     "dev": [
       "Double Fine Productions"
@@ -11527,7 +11681,8 @@ export default [
     "year": 2017,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "iOS"
     ],
     "dev": [
       "Romero Games"
@@ -11708,7 +11863,8 @@ export default [
     "year": 2007,
     "on": [
       "Windows",
-      "Xbox 360"
+      "Xbox 360",
+      "PS3"
     ],
     "dev": [
       "Valve"
@@ -11724,7 +11880,8 @@ export default [
     "title": "Half-Life: Alyx",
     "year": 2020,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "Valve"
@@ -11859,7 +12016,9 @@ export default [
     "year": 2023,
     "on": [
       "Switch",
-      "Windows"
+      "Windows",
+      "PS5",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Don’t Nod"
@@ -11971,7 +12130,8 @@ export default [
     "year": 2016,
     "on": [
       "Windows",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Double Fine Productions"
@@ -12299,7 +12459,9 @@ export default [
     "title": "Hollow Knight",
     "year": 2017,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Team Cherry"
@@ -12381,7 +12543,8 @@ export default [
       "Windows",
       "Linux",
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Switch"
     ],
     "dev": [
       "Aquiris Game Studio"
@@ -12782,7 +12945,9 @@ export default [
     "year": 2022,
     "on": [
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Android",
+      "iOS"
     ],
     "dev": [
       "Half Mermaid"
@@ -12915,7 +13080,9 @@ export default [
     "title": "Inside",
     "year": 2016,
     "on": [
-      "Xbox One"
+      "Xbox One",
+      "Windows",
+      "PS4"
     ],
     "dev": [
       "Playdead"
@@ -13000,7 +13167,8 @@ export default [
     "title": "Iron Lung",
     "year": 2022,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch"
     ],
     "dev": [
       "David Szymanski"
@@ -13508,8 +13676,8 @@ export default [
     "title": "Keef the Thief",
     "year": 1989,
     "on": [
+      "Apple IIGS",
       "Amiga",
-      "Apple II",
       "MS-DOS"
     ],
     "dev": [
@@ -14071,7 +14239,8 @@ export default [
     "title": "Kingdom Hearts III Re Mind",
     "year": 2020,
     "on": [
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Square Enix"
@@ -14248,7 +14417,8 @@ export default [
     "title": "King's Knight",
     "year": 1986,
     "on": [
-      "Famicom"
+      "Famicom",
+      "MSX"
     ],
     "dev": [
       "Square"
@@ -14564,7 +14734,8 @@ export default [
     "year": 2011,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Team Bondi"
@@ -14685,7 +14856,8 @@ export default [
     "original": "Dragon Slayer IV: Drasle Family",
     "year": 1987,
     "on": [
-      "MSX2"
+      "MSX2",
+      "Famicom"
     ],
     "dev": [
       "Nihon Falcom"
@@ -14727,7 +14899,14 @@ export default [
     "title": "Lemmings",
     "year": 1991,
     "on": [
-      "Amiga"
+      "Amiga",
+      "MS-DOS",
+      "Mac",
+      "Atari ST",
+      "ZX Spectrum",
+      "Archimedes",
+      "PC-98",
+      "Super Famicom"
     ],
     "dev": [
       "DMA Design"
@@ -14972,7 +15151,10 @@ export default [
     "title": "Little Computer People",
     "year": 1985,
     "on": [
-      "Commodore 64"
+      "Commodore 64",
+      "Amstrad CPC",
+      "Apple II",
+      "ZX Spectrum"
     ],
     "dev": [
       "Activision"
@@ -15061,7 +15243,9 @@ export default [
       "Switch",
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "PS5",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Tarsier Studios"
@@ -15287,7 +15471,8 @@ export default [
     "title": "Liyla and the Shadows of War",
     "year": 2016,
     "on": [
-      "Android"
+      "Android",
+      "iOS"
     ],
     "dev": [
       "Rasheed Abueideh"
@@ -15321,7 +15506,11 @@ export default [
     "title": "Lode Runner",
     "year": 1983,
     "on": [
-      "Apple II"
+      "Apple II",
+      "Atari 8-bit",
+      "Commodore 64",
+      "VIC-20",
+      "PC-88"
     ],
     "dev": [
       "Doug Smith"
@@ -15385,7 +15574,10 @@ export default [
     "title": "Loom",
     "year": 1990,
     "on": [
-      "MS-DOS"
+      "MS-DOS",
+      "Amiga",
+      "Atari ST",
+      "Mac"
     ],
     "dev": [
       "Lucasfilm Games"
@@ -15462,7 +15654,9 @@ export default [
     "year": 2024,
     "on": [
       "Switch",
-      "Windows"
+      "Windows",
+      "PS4",
+      "PS5"
     ],
     "dev": [
       "Simogo"
@@ -15653,7 +15847,8 @@ export default [
     "title": "M.U.L.E.",
     "year": 1983,
     "on": [
-      "Atari 8-bit"
+      "Atari 8-bit",
+      "Commodore 64"
     ],
     "dev": [
       "Ozark Softscape"
@@ -15917,7 +16112,9 @@ export default [
     "title": "Mario Bros.",
     "year": 1983,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Atari 2600",
+      "Famicom"
     ],
     "dev": [
       "Nintendo R&D1"
@@ -15999,7 +16196,8 @@ export default [
     "title": "Mario Paint",
     "year": 1992,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Nintendo R&D1",
@@ -16187,7 +16385,8 @@ export default [
     "title": "Mark of the Ninja",
     "year": 2012,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Klei Entertainment"
@@ -16301,7 +16500,9 @@ export default [
     "title": "Max Payne",
     "year": 2001,
     "on": [
-      "Windows"
+      "Windows",
+      "PS2",
+      "Xbox"
     ],
     "dev": [
       "Remedy Entertainment"
@@ -16341,7 +16542,9 @@ export default [
     "title": "Max Payne 2: The Fall of Max Payne",
     "year": 2003,
     "on": [
-      "Windows"
+      "Windows",
+      "Xbox",
+      "PS2"
     ],
     "dev": [
       "Remedy Entertainment"
@@ -16365,7 +16568,8 @@ export default [
     "year": 2012,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Rockstar Studios"
@@ -16403,7 +16607,8 @@ export default [
     "title": "MDK2",
     "year": 2000,
     "on": [
-      "Dreamcast"
+      "Dreamcast",
+      "Windows"
     ],
     "dev": [
       "BioWare"
@@ -16425,7 +16630,8 @@ export default [
     "original": "Rockman",
     "year": 1987,
     "on": [
-      "Famicom"
+      "Famicom",
+      "NES"
     ],
     "dev": [
       "Capcom"
@@ -16510,7 +16716,8 @@ export default [
     "title": "Metal Gear",
     "year": 1987,
     "on": [
-      "MSX2"
+      "MSX2",
+      "Famicom"
     ],
     "dev": [
       "Konami"
@@ -16811,7 +17018,8 @@ export default [
       "PS3",
       "PS4",
       "Xbox 360",
-      "Xbox One"
+      "Xbox One",
+      "Windows"
     ],
     "dev": [
       "Kojima Productions"
@@ -16880,7 +17088,9 @@ export default [
     "title": "Metal Slug",
     "year": 1996,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Neo Geo",
+      "Neo Geo CD"
     ],
     "dev": [
       "Nazca Corporation"
@@ -17298,7 +17508,9 @@ export default [
     "on": [
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "PS3",
+      "Xbox 360"
     ],
     "dev": [
       "Monolith Productions"
@@ -17452,7 +17664,10 @@ export default [
     "year": 2009,
     "full": 2011,
     "on": [
-      "browser"
+      "browser",
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Markus Persson",
@@ -17583,7 +17798,10 @@ export default [
     "title": "Monaco: What’s Yours Is Mine",
     "year": 2013,
     "on": [
-      "Windows"
+      "Windows",
+      "Xbox 360",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Pocketwatch Games"
@@ -18027,7 +18245,8 @@ export default [
     "year": 2018,
     "on": [
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Windows"
     ],
     "dev": [
       "Capcom"
@@ -18089,7 +18308,8 @@ export default [
     "title": "Monument Valley",
     "year": 2014,
     "on": [
-      "iOS"
+      "iOS",
+      "Android"
     ],
     "dev": [
       "ustwo games"
@@ -18392,7 +18612,10 @@ export default [
     "title": "Mundaun",
     "year": 2021,
     "on": [
-      "Windows"
+      "Windows",
+      "PS4",
+      "Xbox One",
+      "Switch"
     ],
     "dev": [
       "Hidden Fields"
@@ -18613,7 +18836,9 @@ export default [
     "year": 2019,
     "on": [
       "iOS",
-      "Mac"
+      "Mac",
+      "Windows",
+      "Switch"
     ],
     "dev": [
       "Chance Agency"
@@ -18630,7 +18855,9 @@ export default [
     "year": 2022,
     "on": [
       "Windows",
-      "Switch"
+      "Switch",
+      "PS4",
+      "PS5"
     ],
     "dev": [
       "Angel Matrix"
@@ -18691,7 +18918,8 @@ export default [
       "Windows",
       "Mac",
       "Linux",
-      "Ouya"
+      "Ouya",
+      "Android"
     ],
     "dev": [
       "Infinitap Games"
@@ -18714,7 +18942,10 @@ export default [
     "title": "Nidhogg",
     "year": 2014,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "PS4",
+      "PS Vita"
     ],
     "dev": [
       "Messhof"
@@ -18761,7 +18992,8 @@ export default [
     "title": "NieR:Automata",
     "year": 2017,
     "on": [
-      "PS4"
+      "PS4",
+      "Windows"
     ],
     "dev": [
       "PlatinumGames"
@@ -18845,7 +19077,8 @@ export default [
       "Windows",
       "Mac",
       "Linux",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Infinite Fall",
@@ -18926,7 +19159,8 @@ export default [
     "on": [
       "Switch",
       "PS5",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Windows"
     ],
     "dev": [
       "Vea Games"
@@ -18949,7 +19183,12 @@ export default [
     "year": 2024,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "Switch",
+      "PS4",
+      "PS5",
+      "Xbox One",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Red Candle Games"
@@ -18969,7 +19208,8 @@ export default [
     "title": "Ninja Blade",
     "year": 2009,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "FromSoftware"
@@ -19011,7 +19251,8 @@ export default [
     "title": "Nioh",
     "year": 2017,
     "on": [
-      "PS4"
+      "PS4",
+      "Windows"
     ],
     "dev": [
       "Team Ninja"
@@ -19169,7 +19410,11 @@ export default [
     "year": 2022,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "PS4",
+      "PS5",
+      "Xbox One",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Geography of Robots"
@@ -19246,7 +19491,9 @@ export default [
     "on": [
       "Windows",
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Bloober Team"
@@ -19314,7 +19561,8 @@ export default [
     "title": "Oddworld: Abe's Oddysee",
     "year": 1997,
     "on": [
-      "PlayStation"
+      "PlayStation",
+      "Windows"
     ],
     "dev": [
       "Oddworld Inhabitants"
@@ -19503,7 +19751,9 @@ export default [
     "title": "Oniken",
     "year": 2012,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "JoyMasher"
@@ -19631,7 +19881,9 @@ export default [
     "title": "Orwell",
     "year": 2016,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Osmotic Studios"
@@ -19674,7 +19926,10 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "Switch",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Behold Studios"
@@ -19718,7 +19973,8 @@ export default [
     "year": 2019,
     "on": [
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "PS4"
     ],
     "dev": [
       "Mobius Digital"
@@ -19834,7 +20090,9 @@ export default [
     "on": [
       "Mac",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "PS4",
+      "Linux"
     ],
     "dev": [
       "Night School Studio"
@@ -20218,7 +20476,9 @@ export default [
     "title": "Penumbra: Black Plague",
     "year": 2008,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Frictional Games"
@@ -20237,7 +20497,8 @@ export default [
     "title": "Penumbra: Overture",
     "year": 2007,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "Frictional Games"
@@ -20253,7 +20514,9 @@ export default [
     "title": "Penumbra: Requiem",
     "year": 2008,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Frictional Games"
@@ -20407,7 +20670,9 @@ export default [
     "title": "Persona 4 Arena",
     "year": 2012,
     "on": [
-      "Arcade"
+      "Arcade",
+      "PS3",
+      "Xbox 360"
     ],
     "dev": [
       "Arc System Works",
@@ -20748,7 +21013,8 @@ export default [
     "title": "Pitfall!",
     "year": 1982,
     "on": [
-      "Atari 2600"
+      "Atari 2600",
+      "Intellivision"
     ],
     "dev": [
       "Activision"
@@ -21326,7 +21592,9 @@ export default [
     "title": "Pokémon Unite",
     "year": 2021,
     "on": [
-      "Switch"
+      "Switch",
+      "Android",
+      "iOS"
     ],
     "dev": [
       "TiMi Studio Group"
@@ -21488,7 +21756,8 @@ export default [
     "year": 2007,
     "on": [
       "Windows",
-      "Xbox 360"
+      "Xbox 360",
+      "PS3"
     ],
     "dev": [
       "Valve"
@@ -21560,7 +21829,9 @@ export default [
     "title": "Primordia",
     "year": 2012,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Wormwood Studios"
@@ -21713,7 +21984,10 @@ export default [
     "year": 2013,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "Linux",
+      "PS3",
+      "PS Vita"
     ],
     "dev": [
       "Ed Key",
@@ -21735,7 +22009,8 @@ export default [
     "year": 2005,
     "on": [
       "Windows",
-      "Xbox"
+      "Xbox",
+      "PS2"
     ],
     "dev": [
       "Double Fine Productions"
@@ -21876,7 +22151,9 @@ export default [
     "original": "Puyo Puyo Tsū",
     "year": 1994,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Mega Drive",
+      "Game Gear"
     ],
     "dev": [
       "Compile"
@@ -21895,7 +22172,8 @@ export default [
     "on": [
       "Windows",
       "Linux",
-      "PS4"
+      "PS4",
+      "Mac"
     ],
     "dev": [
       "Supergiant Games"
@@ -21914,7 +22192,8 @@ export default [
     "title": "Quake",
     "year": 1996,
     "on": [
-      "MS-DOS"
+      "MS-DOS",
+      "Linux"
     ],
     "dev": [
       "id Software"
@@ -21953,7 +22232,8 @@ export default [
     "title": "Quake III Arena",
     "year": 1999,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "id Software"
@@ -22057,7 +22337,8 @@ export default [
     "title": "Rad Racer",
     "year": 1987,
     "on": [
-      "Famicom"
+      "Famicom",
+      "NES"
     ],
     "dev": [
       "Square"
@@ -22257,7 +22538,10 @@ export default [
     "title": "Rayman",
     "year": 1995,
     "on": [
-      "PlayStation"
+      "PlayStation",
+      "Jaguar",
+      "Saturn",
+      "MS-DOS"
     ],
     "dev": [
       "Ubi Pictures"
@@ -22525,7 +22809,8 @@ export default [
     "title": "Resident Evil",
     "year": 1996,
     "on": [
-      "PlayStation"
+      "PlayStation",
+      "Windows"
     ],
     "dev": [
       "Capcom"
@@ -22568,7 +22853,8 @@ export default [
     "original": "Biohazard 2",
     "year": 1998,
     "on": [
-      "PlayStation"
+      "PlayStation",
+      "Game.com"
     ],
     "dev": [
       "Capcom"
@@ -22678,7 +22964,8 @@ export default [
     "original": "Biohazard 4",
     "year": 2005,
     "on": [
-      "GameCube"
+      "GameCube",
+      "PS2"
     ],
     "dev": [
       "Capcom Production Studio 4"
@@ -22700,7 +22987,9 @@ export default [
       "PS4",
       "PS5",
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "iOS",
+      "Mac"
     ],
     "dev": [
       "Capcom"
@@ -22723,7 +23012,8 @@ export default [
     "year": 2009,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Capcom"
@@ -22944,7 +23234,8 @@ export default [
       "PS4",
       "Windows",
       "Xbox 360",
-      "Xbox One"
+      "Xbox One",
+      "PS Vita"
     ],
     "dev": [
       "Capcom"
@@ -23238,7 +23529,8 @@ export default [
     "year": 1997,
     "on": [
       "Mac",
-      "Windows"
+      "Windows",
+      "PlayStation"
     ],
     "dev": [
       "Cyan"
@@ -23584,7 +23876,10 @@ export default [
     "title": "Salt and Sanctuary",
     "year": 2016,
     "on": [
-      "PS4"
+      "PS4",
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Ska Studios"
@@ -23623,7 +23918,8 @@ export default [
     "original": "Samurai Spirits",
     "year": 1993,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Neo Geo"
     ],
     "dev": [
       "SNK"
@@ -23667,7 +23963,8 @@ export default [
       "iOS",
       "Mac",
       "Switch",
-      "PS4"
+      "PS4",
+      "Windows"
     ],
     "dev": [
       "Simogo"
@@ -23879,7 +24176,8 @@ export default [
     "original": "Seiken Densetsu 2",
     "year": 1993,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Square"
@@ -24107,7 +24405,9 @@ export default [
     "title": "Shank",
     "year": 2010,
     "on": [
-      "PS3"
+      "PS3",
+      "Windows",
+      "Xbox 360"
     ],
     "dev": [
       "Klei Entertainment"
@@ -24132,7 +24432,10 @@ export default [
     "year": 2012,
     "on": [
       "PS3",
-      "Windows"
+      "Windows",
+      "Linux",
+      "Mac",
+      "Xbox 360"
     ],
     "dev": [
       "Klei Entertainment"
@@ -24503,7 +24806,9 @@ export default [
     "title": "Sid Meier’s Civilization: Beyond Earth",
     "year": 2014,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Firaxis Games"
@@ -24525,7 +24830,12 @@ export default [
     "title": "Sigil",
     "year": 2019,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch",
+      "PS4",
+      "Xbox One",
+      "Android",
+      "iOS"
     ],
     "dev": [
       "John Romero"
@@ -24618,7 +24928,8 @@ export default [
     "title": "Silent Hill 2",
     "year": 2001,
     "on": [
-      "PS2"
+      "PS2",
+      "Xbox"
     ],
     "dev": [
       "Team Silent"
@@ -24666,7 +24977,8 @@ export default [
     "title": "Silent Hill 3",
     "year": 2003,
     "on": [
-      "PS2"
+      "PS2",
+      "Windows"
     ],
     "dev": [
       "Team Silent"
@@ -24688,7 +25000,9 @@ export default [
     "title": "Silent Hill 4: The Room",
     "year": 2004,
     "on": [
-      "PS2"
+      "PS2",
+      "Xbox",
+      "Windows"
     ],
     "dev": [
       "Team Silent"
@@ -24798,7 +25112,8 @@ export default [
     "year": 2008,
     "on": [
       "PS3",
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Double Helix Games"
@@ -24935,7 +25250,9 @@ export default [
     "year": 1989,
     "on": [
       "Amiga",
-      "Mac"
+      "Mac",
+      "Commodore 64",
+      "MS-DOS"
     ],
     "dev": [
       "Maxis"
@@ -25324,7 +25641,8 @@ export default [
     "title": "Solar Jetman: Hunt for the Golden Warpship",
     "year": 1990,
     "on": [
-      "NES"
+      "NES",
+      "Arcade"
     ],
     "dev": [
       "Zippo Games",
@@ -25481,7 +25799,8 @@ export default [
     "title": "Sonic the Hedgehog",
     "year": 1991,
     "on": [
-      "Master System"
+      "Master System",
+      "Game Gear"
     ],
     "dev": [
       "Ancient"
@@ -25691,7 +26010,9 @@ export default [
     "title": "SpaceChem",
     "year": 2011,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux"
     ],
     "dev": [
       "Zachtronics"
@@ -25852,7 +26173,8 @@ export default [
       "Windows",
       "Switch",
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Stadia"
     ],
     "dev": [
       "Thunder Lotus Games"
@@ -25952,7 +26274,8 @@ export default [
     "title": "Stacking",
     "year": 2011,
     "on": [
-      "PS3"
+      "PS3",
+      "Xbox 360"
     ],
     "dev": [
       "Double Fine Productions"
@@ -25994,7 +26317,8 @@ export default [
     "title": "Star Fox",
     "year": 1993,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Nintendo EAD",
@@ -26194,7 +26518,8 @@ export default [
     "title": "Star Wars: Knights of the Old Republic",
     "year": 2003,
     "on": [
-      "Xbox"
+      "Xbox",
+      "Windows"
     ],
     "dev": [
       "BioWare"
@@ -26233,7 +26558,11 @@ export default [
     "title": "Stardew Valley",
     "year": 2016,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux",
+      "Mac",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "ConcernedApe"
@@ -26277,7 +26606,8 @@ export default [
     "title": "State of Decay",
     "year": 2013,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Undead Labs"
@@ -26439,7 +26769,8 @@ export default [
       "PS4",
       "PS5",
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Arcade"
     ],
     "dev": [
       "Capcom"
@@ -26549,7 +26880,9 @@ export default [
       "Switch",
       "PS4",
       "Windows",
-      "Xbox One"
+      "Xbox One",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Dotemu",
@@ -26689,7 +27022,8 @@ export default [
     "title": "Super Bomberman",
     "year": 1993,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Produce!"
@@ -26732,7 +27066,8 @@ export default [
     "title": "Super Castlevania IV",
     "year": 1991,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Konami"
@@ -26771,7 +27106,9 @@ export default [
     "title": "Super Hexagon",
     "year": 2012,
     "on": [
-      "iOS"
+      "iOS",
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Terry Cavanagh"
@@ -26839,7 +27176,8 @@ export default [
     "title": "Super Mario Bros.",
     "year": 1985,
     "on": [
-      "Famicom"
+      "Famicom",
+      "NES"
     ],
     "dev": [
       "Nintendo R&D4"
@@ -26984,7 +27322,8 @@ export default [
     "title": "Super Mario Kart",
     "year": 1992,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Nintendo EAD"
@@ -27096,7 +27435,8 @@ export default [
     "title": "Super Mario RPG",
     "year": 1996,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Square"
@@ -27182,7 +27522,8 @@ export default [
     "title": "Super Mario World 2: Yoshi's Island",
     "year": 1995,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Nintendo EAD"
@@ -27207,7 +27548,8 @@ export default [
     "title": "Super Meat Boy",
     "year": 2010,
     "on": [
-      "Xbox 360"
+      "Xbox 360",
+      "Windows"
     ],
     "dev": [
       "Team Meat"
@@ -27227,7 +27569,8 @@ export default [
     "title": "Super Metroid",
     "year": 1994,
     "on": [
-      "Super Famicom"
+      "Super Famicom",
+      "SNES"
     ],
     "dev": [
       "Nintendo R&D1",
@@ -27518,7 +27861,8 @@ export default [
     "title": "System Shock",
     "year": 1994,
     "on": [
-      "MS-DOS"
+      "MS-DOS",
+      "Mac"
     ],
     "dev": [
       "Looking Glass Technologies"
@@ -27764,7 +28108,9 @@ export default [
     "title": "Tales of Zestiria",
     "year": 2015,
     "on": [
-      "PS3"
+      "PS3",
+      "PS4",
+      "Windows"
     ],
     "dev": [
       "Bandai Namco Studios"
@@ -27784,7 +28130,8 @@ export default [
     "title": "Tamarin",
     "year": 2020,
     "on": [
-      "Windows"
+      "Windows",
+      "PS4"
     ],
     "dev": [
       "Chameleon Games"
@@ -27803,7 +28150,8 @@ export default [
     "year": 2007,
     "on": [
       "Windows",
-      "Xbox 360"
+      "Xbox 360",
+      "PS3"
     ],
     "dev": [
       "Valve"
@@ -28100,7 +28448,8 @@ export default [
     "title": "Tengami",
     "year": 2014,
     "on": [
-      "iOS"
+      "iOS",
+      "Wii U"
     ],
     "dev": [
       "Nyamyam"
@@ -28141,7 +28490,10 @@ export default [
     "on": [
       "Android",
       "iOS",
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux",
+      "Switch"
     ],
     "dev": [
       "Free Lives"
@@ -28216,7 +28568,8 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Ouya"
+      "Ouya",
+      "iOS"
     ],
     "dev": [
       "Numinous Games"
@@ -28232,7 +28585,8 @@ export default [
     "title": "The 3-D Battles of WorldRunner",
     "year": 1987,
     "on": [
-      "Famicom Disk System"
+      "Famicom Disk System",
+      "NES"
     ],
     "dev": [
       "Square"
@@ -28276,7 +28630,8 @@ export default [
     "title": "The 7th Guest",
     "year": 1993,
     "on": [
-      "MS-DOS"
+      "MS-DOS",
+      "CD-i"
     ],
     "dev": [
       "Trilobyte"
@@ -28300,7 +28655,9 @@ export default [
     "year": 2014,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "Android",
+      "iOS"
     ],
     "dev": [
       "Stoic"
@@ -28320,7 +28677,11 @@ export default [
     "year": 2016,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "Android",
+      "iOS",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Stoic"
@@ -28405,7 +28766,8 @@ export default [
     "title": "The Case of the Golden Idol",
     "year": 2022,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Color Gray Games"
@@ -28446,7 +28808,13 @@ export default [
     "year": 2013,
     "on": [
       "PS3",
-      "Wii U"
+      "Wii U",
+      "Xbox 360",
+      "Windows",
+      "Mac",
+      "Linux",
+      "iOS",
+      "Android"
     ],
     "dev": [
       "Double Fine Productions"
@@ -28534,7 +28902,8 @@ export default [
     "year": 1984,
     "on": [
       "PC-88",
-      "PC-98"
+      "PC-98",
+      "FM-7"
     ],
     "dev": [
       "Square"
@@ -28589,7 +28958,8 @@ export default [
     "title": "The Elder Scrolls III: Morrowind",
     "year": 2002,
     "on": [
-      "Windows"
+      "Windows",
+      "Xbox"
     ],
     "dev": [
       "Bethesda Game Studios"
@@ -28659,7 +29029,10 @@ export default [
     "title": "The End Is Nigh",
     "year": 2017,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac",
+      "Linux",
+      "Switch"
     ],
     "dev": [
       "Edmund McMillen",
@@ -28750,7 +29123,8 @@ export default [
       "PS4",
       "PS5",
       "Xbox One",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Switch"
     ],
     "dev": [
       "Modern Storyteller"
@@ -28777,7 +29151,8 @@ export default [
       "Mac",
       "Linux",
       "Switch",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "The Voxel Agents"
@@ -28923,7 +29298,9 @@ export default [
     "title": "The King of Fighters '94",
     "year": 1994,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Neo Geo",
+      "Neo Geo CD"
     ],
     "dev": [
       "SNK"
@@ -29832,7 +30209,8 @@ export default [
     "title": "The Legend of Zelda: Twilight Princess",
     "year": 2006,
     "on": [
-      "Wii"
+      "Wii",
+      "GameCube"
     ],
     "dev": [
       "Nintendo"
@@ -29904,7 +30282,8 @@ export default [
     "original": "Majou Densetsu II: Gariusu no Meikyuu",
     "year": 1987,
     "on": [
-      "MSX"
+      "MSX",
+      "Famicom"
     ],
     "dev": [
       "Konami"
@@ -29921,7 +30300,8 @@ export default [
     "year": 2021,
     "on": [
       "Windows",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "PS5"
     ],
     "dev": [
       "Bloober Team"
@@ -30336,7 +30716,8 @@ export default [
     "title": "The Sims",
     "year": 2000,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Maxis"
@@ -30360,7 +30741,8 @@ export default [
     "title": "The Stanley Parable",
     "year": 2011,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Davey Wreden"
@@ -30379,7 +30761,8 @@ export default [
     "title": "The Stanley Parable",
     "year": 2013,
     "on": [
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "dev": [
       "Galactic Cafe"
@@ -30484,9 +30867,7 @@ export default [
     "title": "The Swapper",
     "year": 2013,
     "on": [
-      "Windows",
-      "Mac",
-      "Linux"
+      "Windows"
     ],
     "dev": [
       "Facepalm Games"
@@ -30554,7 +30935,9 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "PS3"
+      "PS3",
+      "iOS",
+      "Xbox 360"
     ],
     "dev": [
       "Telltale Games"
@@ -30644,7 +31027,8 @@ export default [
     "year": 2016,
     "on": [
       "Windows",
-      "PS4"
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Thekla"
@@ -30716,7 +31100,8 @@ export default [
     "title": "Theatrhythm Final Fantasy",
     "year": 2012,
     "on": [
-      "3DS"
+      "3DS",
+      "iOS"
     ],
     "dev": [
       "indieszero",
@@ -30779,7 +31164,12 @@ export default [
     "year": 2020,
     "on": [
       "Windows",
-      "Mac"
+      "Mac",
+      "Android",
+      "iOS",
+      "Xbox One",
+      "Switch",
+      "PS4"
     ],
     "dev": [
       "Paintbucket Games"
@@ -30901,7 +31291,10 @@ export default [
     "title": "TOHU",
     "year": 2021,
     "on": [
-      "Windows"
+      "Windows",
+      "Switch",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Fireart Games"
@@ -30943,7 +31336,11 @@ export default [
     "on": [
       "Windows",
       "PS2",
-      "Xbox"
+      "Xbox",
+      "mobile phones",
+      "N-Gage",
+      "GameCube",
+      "DS"
     ],
     "dev": [
       "Ubisoft Montreal",
@@ -30968,7 +31365,9 @@ export default [
     "title": "Tomb Raider",
     "year": 1996,
     "on": [
-      "Saturn"
+      "Saturn",
+      "MS-DOS",
+      "PlayStation"
     ],
     "dev": [
       "Core Design"
@@ -31012,7 +31411,10 @@ export default [
     "title": "Tonight We Riot",
     "year": 2020,
     "on": [
-      "Switch"
+      "Switch",
+      "Linux",
+      "Mac",
+      "Windows"
     ],
     "dev": [
       "Pixel Pushers Union 512"
@@ -31077,7 +31479,8 @@ export default [
     "year": 2021,
     "on": [
       "PS5",
-      "Windows"
+      "Windows",
+      "Xbox Series X/S"
     ],
     "dev": [
       "Dual Effect"
@@ -31197,7 +31600,9 @@ export default [
     "year": 2014,
     "on": [
       "Windows",
-      "PS4"
+      "PS4",
+      "Linux",
+      "Mac"
     ],
     "dev": [
       "Supergiant Games"
@@ -31268,7 +31673,9 @@ export default [
     "title": "Travis Strikes Again: No More Heroes",
     "year": 2019,
     "on": [
-      "Switch"
+      "Switch",
+      "PS4",
+      "Windows"
     ],
     "dev": [
       "Grasshopper Manufacture"
@@ -31326,7 +31733,10 @@ export default [
       "Windows",
       "Mac",
       "Xbox One",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Switch",
+      "PS4",
+      "PS5"
     ],
     "dev": [
       "Isometricorp Games"
@@ -31346,7 +31756,11 @@ export default [
     "title": "Turrican",
     "year": 1990,
     "on": [
-      "Commodore 64"
+      "Commodore 64",
+      "Amiga",
+      "Atari ST",
+      "Amstrad CPC",
+      "ZX Spectrum"
     ],
     "dev": [
       "Rainbow Arts"
@@ -31622,7 +32036,8 @@ export default [
     "title": "Unreal Tournament",
     "year": 1999,
     "on": [
-      "Windows"
+      "Windows",
+      "Linux"
     ],
     "dev": [
       "Epic Games",
@@ -31643,7 +32058,8 @@ export default [
     "title": "Unreal Tournament 3",
     "year": 2007,
     "on": [
-      "Windows"
+      "Windows",
+      "PS3"
     ],
     "dev": [
       "Epic Games"
@@ -31837,7 +32253,9 @@ export default [
       "PS4",
       "Windows",
       "Xbox 360",
-      "Xbox One"
+      "Xbox One",
+      "iOS",
+      "Android"
     ],
     "dev": [
       "Ubisoft Montpellier"
@@ -31862,7 +32280,8 @@ export default [
     "year": 2022,
     "on": [
       "PS4",
-      "PS5"
+      "PS5",
+      "Windows"
     ],
     "dev": [
       "Soleil"
@@ -31990,7 +32409,8 @@ export default [
     "title": "Very Little Nightmares",
     "year": 2019,
     "on": [
-      "iOS"
+      "iOS",
+      "Android"
     ],
     "dev": [
       "Alike Studio"
@@ -32043,7 +32463,8 @@ export default [
     "title": "Viewtiful Joe 2",
     "year": 2004,
     "on": [
-      "GameCube"
+      "GameCube",
+      "PS2"
     ],
     "dev": [
       "Clover Studio"
@@ -32461,7 +32882,9 @@ export default [
     "title": "Warhammer: Vermintide 2",
     "year": 2018,
     "on": [
-      "Windows"
+      "Windows",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Fatshark"
@@ -32513,7 +32936,10 @@ export default [
     "on": [
       "Windows",
       "Mac",
-      "Linux"
+      "Linux",
+      "Switch",
+      "PS4",
+      "Xbox One"
     ],
     "dev": [
       "Polyslash"
@@ -32531,7 +32957,8 @@ export default [
     "year": 2017,
     "on": [
       "PS4",
-      "Windows"
+      "Windows",
+      "Xbox One"
     ],
     "dev": [
       "Giant Sparrow"
@@ -32660,7 +33087,8 @@ export default [
     "title": "Windjammers",
     "year": 1994,
     "on": [
-      "Arcade"
+      "Arcade",
+      "Neo Geo"
     ],
     "dev": [
       "Data East"
@@ -32875,7 +33303,10 @@ export default [
     "title": "Xanadu",
     "year": 1985,
     "on": [
-      "PC-88"
+      "PC-88",
+      "Sharp X1",
+      "PC-8001",
+      "PC-98"
     ],
     "dev": [
       "Nihon Falcom"
@@ -32894,7 +33325,8 @@ export default [
     "title": "Xanadu Scenario II",
     "year": 1986,
     "on": [
-      "PC-88"
+      "PC-88",
+      "PC-8001"
     ],
     "dev": [
       "Nihon Falcom"
@@ -33124,7 +33556,8 @@ export default [
       "Mac",
       "Linux",
       "PS4",
-      "Xbox One"
+      "Xbox One",
+      "Switch"
     ],
     "dev": [
       "Playtonic Games"
@@ -33226,7 +33659,11 @@ export default [
     "original": "Ys",
     "year": 1987,
     "on": [
-      "PC-88"
+      "PC-88",
+      "Sharp X1",
+      "PC-98",
+      "FM-7",
+      "MSX2"
     ],
     "dev": [
       "Nihon Falcom"
@@ -33249,7 +33686,11 @@ export default [
     "title": "Ys II",
     "year": 1988,
     "on": [
-      "PC-88"
+      "PC-88",
+      "PC-98",
+      "FM-7",
+      "Sharp X1",
+      "MSX2"
     ],
     "dev": [
       "Nihon Falcom"
