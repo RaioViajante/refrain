@@ -5,7 +5,7 @@ here: Berserk e a FromSoftware
 trail: [collections, games]
 kind: conexão
 planted: 14 dez 2026
-tended: 14 dez 2026
+tended: 16 dez 2026
 growth: brotando
 creature: moth
 references:
@@ -14,9 +14,9 @@ references:
   - id: r2
     text: <a href="https://en.wikipedia.org/wiki/Kentaro_Miura">[ Kentaro Miura ]</a>, Wikipedia
   - id: r3
-    text: <a href="https://en.wikipedia.org/wiki/Dark_Souls_(video_game)">[ Dark Souls (video game) ]</a>, Wikipedia
+    text: '<a href="https://www.maniac.de/extended/im-gespraech-dark-souls-macher-hidetaka-miyazaki/3/">[ Im Gespräch: “Dark Souls”-Macher Hidetaka Miyazaki ]</a>, Colin Gäbel, M! Games, 18 April 2016 (em alemão)'
   - id: r4
-    text: <a href="https://darksouls.wiki.fextralife.com/Dark+Souls+1+-+Design+Works+Interview">[ Dark Souls 1 – Design Works Interview ]</a>, Fextralife wiki (um texto em inglês da entrevista de Kadoman Otsuka em <i>Dark Souls Design Works</i>, 2012)
+    text: <a href="https://www.barnardtranslations.com/post/dark-souls-design-works">[ Dark Souls Design Works Interview ]</a>, Peter Barnard, Barnard Translations, 2018 (uma tradução para o inglês da entrevista de Kadoman Otsuka em <i>Dark Souls Design Works</i>, 2012)
   - id: r5
     text: <a href="https://gamerant.com/berserk-dark-souls-bloodborne-sekiro-inspiration-influence/">[ How Berserk Inspired Dark Souls, Bloodborne, and Sekiro ]</a>, Jon Richter, Game Rant, 15 November 2021
   - id: r6
@@ -70,8 +70,8 @@ Miura dizia que a obra que mais marcou a dele foi *Fist of the North Star*, de B
 
 menos do que a internet dá a entender, e vale ser preciso.
 
-- numa entrevista de 2015 à revista alemã *PC Games*, [Hidetaka Miyazaki](/pt/collections/hidetaka-miyazaki/) disse que o mangá tinha influenciado *Dark Souls*, mas que a jogabilidade continuava sendo a prioridade dele no design.<sup><a href="#r3">3</a></sup>
-- na entrevista de *Dark Souls Design Works*, Miyazaki lembra que, num teste do começo, o artista Masanori Waragai desenhou armaduras de fantasia que incluíam “um personagem grande e gordo, como o Bazuso de Berserk”; Miyazaki gostou do elmo em forma de cebola, e ele virou a armadura usada por Siegmeyer.<sup><a href="#r4">4</a></sup>
+- numa entrevista publicada pela revista alemã *M! Games* em 2016, perguntaram a [Hidetaka Miyazaki](/pt/collections/hidetaka-miyazaki/) sobre as muitas referências ao mangá na série *Souls*. ele concordou que elas provavelmente estão lá, disse que é muito fã de *Berserk* e que o mangá de Miura inspira bastante o trabalho dele.<sup><a href="#r3">3</a></sup>
+- na entrevista de *Dark Souls Design Works*, Miyazaki lembra que, muito antes de o jogo começar a ser feito, pediu ao artista Masanori Waragai algumas armaduras de fantasia, como uma espécie de teste. entre os desenhos havia um personagem grande e pesado, muito parecido com o Bazuso de *Berserk*, com um elmo redondo em forma de cebola de que Miyazaki gostou na hora; virou a armadura usada por Siegmeyer.<sup><a href="#r4">4</a></sup>
 
 a mesma entrevista é um bom antídoto contra a teoria da fonte única: Miyazaki e os artistas também citam *Saint Seiya*, *JoJo’s Bizarre Adventure*, Lovecraft, *Record of Lodoss War* e um jogo de tabuleiro antigo, *Dragon Pass*.<sup><a href="#r4">4</a></sup> *Berserk* está na sala, mas a sala está cheia.
 
