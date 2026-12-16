@@ -160,7 +160,10 @@ export default [
       "pt": "Museu de Belas-Artes de Bordeaux"
     },
     "number": "Bx 2005.7.3",
-    "url": "https://pop.culture.gouv.fr/notice/joconde/00650012977"
+    "url": "https://pop.culture.gouv.fr/notice/joconde/00650012977",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "closed-eyes",
@@ -187,7 +190,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1927.306",
-    "url": "https://clevelandart.org/art/1927.306"
+    "url": "https://clevelandart.org/art/1927.306",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "apocalypse-of-saint-john",
@@ -214,7 +220,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1926.140",
-    "url": "https://clevelandart.org/art/1926.140"
+    "url": "https://clevelandart.org/art/1926.140",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "a-weavers-revolt",
@@ -226,7 +235,7 @@ export default [
       "original": "Ein Weberaufstand",
       "originalLang": "de",
       "en": "A Weavers’ Revolt",
-      "pt": "Uma revolta de tecelões"
+      "pt": "A revolta dos tecelões"
     },
     "date": {
       "en": "1893–1897",
@@ -240,7 +249,10 @@ export default [
       "en": "the Käthe Kollwitz Museum, Cologne",
       "pt": "Museu Käthe Kollwitz, Colônia"
     },
-    "url": "https://www.kollwitz.de/sammlung/weberaufstand"
+    "url": "https://www.kollwitz.de/sammlung/weberaufstand",
+    "translated": [
+      "en"
+    ]
   },
   {
     "id": "suzana-no-banho",
@@ -320,7 +332,8 @@ export default [
       "en": "wood engraving after Doré’s drawings",
       "pt": "gravura em madeira a partir de desenhos de Doré"
     },
-    "url": "https://www.musees.strasbourg.eu/documents/30424/645088/0/bd6b3a73-fe34-9bb3-ebd3-c042f9f408af"
+    "url": "https://www.musees.strasbourg.eu/documents/30424/645088/0/bd6b3a73-fe34-9bb3-ebd3-c042f9f408af",
+    "descriptive": true
   },
   {
     "id": "dore-don-quixote",
@@ -342,7 +355,8 @@ export default [
       "en": "wood engraving by H. Pisan after Doré’s drawings",
       "pt": "gravura em madeira de H. Pisan a partir de desenhos de Doré"
     },
-    "url": "https://www.musees.strasbourg.eu/documents/30424/645088/0/bd6b3a73-fe34-9bb3-ebd3-c042f9f408af"
+    "url": "https://www.musees.strasbourg.eu/documents/30424/645088/0/bd6b3a73-fe34-9bb3-ebd3-c042f9f408af",
+    "descriptive": true
   },
   {
     "id": "gaspar-de-guzman",
@@ -369,7 +383,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1924.546",
-    "url": "https://clevelandart.org/art/1924.546"
+    "url": "https://clevelandart.org/art/1924.546",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "the-garroted-man",
@@ -396,7 +413,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1963.470",
-    "url": "https://clevelandart.org/art/1963.470"
+    "url": "https://clevelandart.org/art/1963.470",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "caprichos-self-portrait",
@@ -423,7 +443,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1922.363",
-    "url": "https://clevelandart.org/art/1922.363"
+    "url": "https://clevelandart.org/art/1922.363",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "i-saw-it",
@@ -450,7 +473,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1922.560",
-    "url": "https://clevelandart.org/art/1922.560"
+    "url": "https://clevelandart.org/art/1922.560",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "a-way-of-flying",
@@ -477,7 +503,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1928.102.13",
-    "url": "https://clevelandart.org/art/1928.102.13"
+    "url": "https://clevelandart.org/art/1928.102.13",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "mariano-ceballos",
@@ -504,7 +533,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1949.2",
-    "url": "https://clevelandart.org/art/1949.2"
+    "url": "https://clevelandart.org/art/1949.2",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "homage-to-goya",
@@ -531,7 +563,10 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1927.344",
-    "url": "https://clevelandart.org/art/1927.344"
+    "url": "https://clevelandart.org/art/1927.344",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "the-haunted-house",
@@ -558,14 +593,17 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1966.413",
-    "url": "https://clevelandart.org/art/1966.413"
+    "url": "https://clevelandart.org/art/1966.413",
+    "translated": [
+      "pt"
+    ]
   },
   {
     "id": "orpheus",
     "by": [
       "odilon-redon"
     ],
-    "form": "print",
+    "form": "pastel",
     "title": {
       "original": "Orpheus",
       "originalLang": "en",
@@ -585,6 +623,9 @@ export default [
       "pt": "Museu de Arte de Cleveland"
     },
     "number": "1926.25",
-    "url": "https://clevelandart.org/art/1926.25"
+    "url": "https://clevelandart.org/art/1926.25",
+    "translated": [
+      "pt"
+    ]
   }
 ];

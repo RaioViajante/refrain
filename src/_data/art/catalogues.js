@@ -13,11 +13,11 @@ export default [
     "intro": {
       "en": [
         "born in Fuendetodos in 1746, the son of a gilder of altarpieces, Goya was made painter to the king in 1786. a serious illness in the early 1790s left him deaf. he became first court painter in 1799, left for France in 1824 and died in Bordeaux in 1828.<sup><a href=\"#r1\">1</a></sup>",
-        "one path through these prints: copying, then inventing, then witnessing, and, at the end, a new technique in another country. the note on Blasphemous, on <a href=\"/collections/games/dont-you-dare-go-hollow/\">don’t you dare go hollow</a>, also leads back to him."
+        "one path through these prints: copying, then inventing, then witnessing, and, at the end, lithography, in another country. the note on Blasphemous, on <a href=\"/collections/games/dont-you-dare-go-hollow/\">don’t you dare go hollow</a>, also leads back to him."
       ],
       "pt": [
         "nascido em Fuendetodos em 1746, filho de um dourador de retábulos, Goya foi nomeado pintor do rei em 1786. uma doença grave no começo da década de 1790 o deixou surdo. tornou-se primeiro pintor de câmara em 1799, foi para a França em 1824 e morreu em Bordeaux em 1828.<sup><a href=\"#r1\">1</a></sup>",
-        "um caminho por estas gravuras: copiar, depois inventar, depois testemunhar e, no fim, uma técnica nova em outro país. a nota sobre Blasphemous, em <a href=\"/pt/collections/games/dont-you-dare-go-hollow/\">não ouse se tornar vazio</a>, também leva a ele."
+        "um caminho por estas gravuras: copiar, depois inventar, depois testemunhar e, no fim, a litografia, em outro país. a nota sobre Blasphemous, em <a href=\"/pt/collections/games/dont-you-dare-go-hollow/\">não ouse se tornar vazio</a>, também leva a ele."
       ]
     },
     "sections": [
@@ -103,8 +103,8 @@ export default [
           {
             "id": "mariano-ceballos",
             "line": {
-              "en": "a lithograph made in exile and printed by Gaulon, in a hundred copies: the first of the five Bulls of Bordeaux.<sup><a href=\"#r9\">9</a></sup>",
-              "pt": "uma litografia feita no exílio e impressa por Gaulon, em cem exemplares: a primeira dos cinco Touros de Bordeaux.<sup><a href=\"#r9\">9</a></sup>"
+              "en": "a lithograph made in Bordeaux and printed by Gaulon, in a hundred copies: the first of the five <i lang=\"es\">Toros de Burdeos</i>.<sup><a href=\"#r9\">9</a></sup>",
+              "pt": "uma litografia feita em Bordeaux e impressa por Gaulon, em cem exemplares: a primeira dos cinco <i lang=\"es\">Toros de Burdeos</i>.<sup><a href=\"#r9\">9</a></sup>"
             }
           }
         ]
@@ -217,8 +217,8 @@ export default [
           {
             "id": "the-eye-like-a-strange-balloon",
             "line": {
-              "en": "one of the six lithographs of the album To Edgar Poe.<sup><a href=\"#r2\">2</a></sup>",
-              "pt": "uma das seis litografias do álbum A Edgar Poe.<sup><a href=\"#r2\">2</a></sup>"
+              "en": "one of the six lithographs of the album <i lang=\"fr\">À Edgar Poe</i>.<sup><a href=\"#r2\">2</a></sup>",
+              "pt": "uma das seis litografias do álbum <i lang=\"fr\">À Edgar Poe</i>.<sup><a href=\"#r2\">2</a></sup>"
             }
           },
           {
@@ -231,8 +231,8 @@ export default [
           {
             "id": "closed-eyes",
             "line": {
-              "en": "Cleveland identifies the face as Camille Falte, Redon’s wife, and reads the closed eyes as a withdrawal from modern society.<sup><a href=\"#r1\">1</a></sup>",
-              "pt": "o museu de Cleveland identifica o rosto como o de Camille Falte, mulher de Redon, e lê os olhos fechados como um recolhimento diante da sociedade moderna.<sup><a href=\"#r1\">1</a></sup>"
+              "en": "Cleveland notes that the figure has been identified as Camille Falte, Redon’s wife, and says Redon saw the closed eyes as a turn inward, away from the constraints of modern society.<sup><a href=\"#r1\">1</a></sup>",
+              "pt": "o museu de Cleveland registra que a figura foi identificada como Camille Falte, mulher de Redon, e diz que Redon via nos olhos fechados um voltar-se para dentro, longe das amarras da sociedade moderna.<sup><a href=\"#r1\">1</a></sup>"
             }
           },
           {

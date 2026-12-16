@@ -22,11 +22,11 @@ linksTo:
 ---
 <p class="note">uma história contada só com o tanto que a imagem pedia.</p>
 
-<i>Suzana no banho</i> é uma xilogravura de 1966 de Gilvan Samico, nascido no Recife em 1928. a imagem mede 50,9 × 34,8 cm, e o Museu de Arte Moderna (MoMA), em Nova York, tem um exemplar.<sup><a href="#r1">1</a></sup> o assunto é Suzana, do capítulo 13 do livro de Daniel.<sup><a href="#r3">3</a></sup>
+<i>Suzana no banho</i> é uma xilogravura de 1966 de Gilvan Samico, nascido no Recife em 1928.<sup><a href="#r4">4</a></sup> a composição mede 50,9 × 34,8 cm, e o Museu de Arte Moderna (MoMA), em Nova York, tem um exemplar.<sup><a href="#r1">1</a></sup> o assunto é Suzana, do livro de Daniel.<sup><a href="#r3">3</a></sup>
 
 ### o que Samico disse
 
-perguntado sobre ela em 2010, ele disse que o tema andava muito visível numa certa época, e que a leitura deu pouca coisa em que se apoiar: só o essencial para fazer a imagem.<sup><a href="#r3">3</a></sup>
+perguntado em 2010 sobre sua leitura da Bíblia, ele lembrou esta gravura: o tema andava muito visível numa certa época, disse, e a leitura deu pouca coisa em que se apoiar: só o essencial para fazer a imagem.<sup><a href="#r3">3</a></sup>
 
 também se atribui a ele a fala de que com esta gravura, com <i>Luzia entre feras</i> e com <i>A luta dos anjos</i> começou outro ciclo de trabalho, porque não queria ficar atrelado ao cordel para o resto da vida.<sup><a href="#r4">4</a></sup>
 
@@ -35,7 +35,3 @@ também se atribui a ele a fala de que com esta gravura, com <i>Luzia entre fera
 Ivo Mesquita escreve que críticos e admiradores veem começar aqui a última etapa da obra de Samico, e que a parábola se torna uma espécie de metáfora da própria arte, sobre olhar e desejo.<sup><a href="#r2">2</a></sup>
 
 Camille Morat descreve uma composição dividida em duas e em três partes, contrapondo simetria vertical e assimetria horizontal.<sup><a href="#r4">4</a></sup> ela lembra também o crítico Frederico Morais apontando uma novidade: o título é gravado na própria estampa, como parte dela.<sup><a href="#r4">4</a></sup>
-
-### o que fica de fora
-
-as fontes lidas para esta página não resolvem se esta gravura tem cor, nem de quanto foi a tiragem, então a página não diz.

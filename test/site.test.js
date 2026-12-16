@@ -880,6 +880,8 @@ test("the art data holds together: one entry per work, every reference resolves,
     assert.match(w.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, w.id);
     for (const id of w.by) assert.ok(art.map.artistById[id], `${w.id}: ${id}`);
     assert.ok(art.forms[w.form], `${w.id}: form ${w.form}`);
+    // what it is agrees with how it was made: a pastel is not a print
+    assert.equal(w.form === "pastel", /pastel/i.test(w.medium.en), `${w.id}: ${w.form}, ${w.medium.en}`);
     for (const [name, value] of [["title", w.title], ["date", w.date], ["medium", w.medium], ["holder", w.holder]]) if (value) assert.ok(value.en && value.pt, `${w.id}: ${name} in both languages`);
     assert.ok(w.title.original && w.title.originalLang, `${w.id}: original title and its language`);
     assert.equal(unsoundExternalLink(w.url), null, w.id);

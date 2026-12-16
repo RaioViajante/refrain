@@ -28,18 +28,18 @@ linksTo:
 
 ### ia ser a primeira página
 
-um desenho datado de 1797, <i lang="es">Sueño 1º</i>, foi a primeira ideia para a abertura da série, com uma anotação: o autor sonhando, querendo apenas banir vulgaridades prejudiciais.<sup><a href="#r2">2</a></sup> no livro publicado a primeira estampa é um autorretrato, e o sonho foi para o número 43.<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>
+um desenho datado de 1797, <i lang="es">Sueño 1º</i>, foi a primeira ideia para a abertura da série, com uma anotação: o autor sonhando, com a única intenção de banir vulgaridades prejudiciais e deixar um testemunho sólido da verdade.<sup><a href="#r2">2</a></sup> no livro publicado a primeira estampa é um autorretrato, e o sonho foi para o número 43.<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>
 
 ### à venda, e depois não
 
-a série foi anunciada no <i>Diario de Madrid</i> em 6 de fevereiro de 1799: 300 exemplares, vendidos numa loja de perfumes e licores.<sup><a href="#r2">2</a></sup> logo foi retirada por medo de represálias;<sup><a href="#r2">2</a></sup> a Real Academia de San Fernando, de Madri, diz que isso foi em 19 de fevereiro, provavelmente por medo da Inquisição.<sup><a href="#r3">3</a></sup> em 1803 Goya entregou ao rei as chapas de cobre e 240 exemplares, em troca de uma pensão para o filho.<sup><a href="#r3">3</a></sup>
+a venda foi anunciada no <i>Diario de Madrid</i> em 6 de fevereiro de 1799. a tiragem era de 300 exemplares, à venda numa loja de perfumes e licores.<sup><a href="#r2">2</a></sup> logo a série foi retirada por medo de represálias;<sup><a href="#r2">2</a></sup> a Real Academia de San Fernando, de Madri, diz que isso foi em 19 de fevereiro, provavelmente por medo da Inquisição.<sup><a href="#r3">3</a></sup> em 1803 Goya entregou ao rei as chapas de cobre e 240 exemplares, em troca de uma pensão para o filho.<sup><a href="#r3">3</a></sup>
 
 ### como foi lida
 
-um comentário manuscrito guardado no Prado, como relata a Fundación Goya, diz que a imaginação abandonada pela razão produz monstros impossíveis e que, unida a ela, é a mãe das artes.<sup><a href="#r1">1</a></sup> a Fundación lê dois sentidos na gravura: a razão contra o irracional, e o sono como aquilo que libera um mundo interior para o artista. aponta uma gravura de Salvator Rosa e um frontispício de Rousseau como fontes visuais possíveis, só possíveis.<sup><a href="#r1">1</a></sup>
+um comentário manuscrito guardado no Prado, como relata a Fundación Goya, diz que a imaginação abandonada pela razão produz monstros impossíveis e que, unida a ela, é a mãe das artes.<sup><a href="#r1">1</a></sup> a Fundación lê dois sentidos na gravura: a razão contra o irracional, e o sono como aquilo que libera um mundo interior para o artista. aponta <i>Demócrito em meditação</i>, de Salvator Rosa, e um frontispício de Rousseau como fontes visuais possíveis, só possíveis.<sup><a href="#r1">1</a></sup>
 
 o crítico Jorge Coli vira a questão: o monstruoso e o obscuro existem por direito próprio, antes da razão, e o esforço é ficar acordado.<sup><a href="#r4">4</a></sup>
 
 ### qual exemplar
 
-uma gravura não é um objeto só. a folha de Cleveland é da segunda edição, de cerca de 1855, muito depois da venda de 1799.<sup><a href="#r5">5</a></sup> a chapa de cobre está na Calcografía Nacional, em Madri, em mau estado.<sup><a href="#r1">1</a></sup>
+uma gravura não é um objeto só. a folha de Cleveland é da segunda edição, que o museu data de cerca de 1855, muito depois da venda de 1799.<sup><a href="#r5">5</a></sup> a chapa de cobre está na Calcografía Nacional, em Madri, em mau estado.<sup><a href="#r1">1</a></sup>

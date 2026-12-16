@@ -57,8 +57,8 @@ export default [
       {
         "id": "the-eye-like-a-strange-balloon",
         "line": {
-          "en": "from the album To Edgar Poe. the museum in Bordeaux notes that it does not illustrate Poe word for word.<sup><a href=\"#r7\">7</a></sup>",
-          "pt": "do álbum A Edgar Poe. o museu de Bordeaux observa que ele não ilustra Poe palavra por palavra.<sup><a href=\"#r7\">7</a></sup>"
+          "en": "from the album <i lang=\"fr\">À Edgar Poe</i>. the museum in Bordeaux notes that it does not illustrate Poe word for word.<sup><a href=\"#r7\">7</a></sup>",
+          "pt": "do álbum <i lang=\"fr\">À Edgar Poe</i>. o museu de Bordeaux observa que ele não ilustra Poe palavra por palavra.<sup><a href=\"#r7\">7</a></sup>"
         }
       },
       {
