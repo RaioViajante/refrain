@@ -1,0 +1,19 @@
+{%- set L = t.code -%}
+{%- from "macros.njk" import referenceList -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.artCatalogue }} · {{ t.works(art.map.sizeOf(c)) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ c.scope[L] | prose | safe }}</p>
+{%- for p in c.intro[L] %}
+<p>{{ p | safe }}</p>
+{%- endfor %}
+{%- for s in c.sections %}
+<h3>{{ s.title[L] }}</h3>
+<ul class="plain roomy">
+{%- for e in s.entries %}
+{% include "art/entry.njk" %}
+{%- endfor %}
+</ul>
+{%- endfor %}
+{{ referenceList(t, c.references[L]) }}
+<p class="onward"><a href="{{ t.artUrl }}">{{ t.back(t.art) }}</a></p>

@@ -1,0 +1,29 @@
+{%- set L = t.code -%}
+{%- set P = art.pages.index -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.collectionsCount(art.collections.length) }} · {{ t.cataloguesCount(art.catalogues.length) }} · {{ t.workPagesCount(art.pages.works.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p>{{ P.intro[L] | prose | safe }}</p>
+<h3>{{ P.collections[L] }}</h3>
+<div class="links">
+{%- for c in art.collections %}
+<a href="{{ art.map.collectionUrl(c.slug, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.entriesCount(c.entries.length) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.catalogues[L] }}</h3>
+<div class="links">
+{%- for c in art.catalogues %}
+<a href="{{ art.map.catalogueUrl(c.artist, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.works(art.map.sizeOf(c)) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.works[L] }}</h3>
+<div class="links">
+{%- for id in art.pages.works %}
+{%- set w = art.map.byId[id] %}
+<a href="{{ art.map.workUrl(id, lang) }}">[ {{ w.title[L] }} ]</a>
+<small>{{ art.map.authors(w) }}</small>
+{%- endfor %}
+</div>
+<p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.back(t.collections) }}</a></p>

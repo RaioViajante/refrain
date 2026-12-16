@@ -856,3 +856,100 @@ test("a comma stands only between citations with nothing between them, in both l
   }
   assert.ok(marks.en > 0 && marks.pt > 0, "no citations side by side were found");
 });
+
+// ---- art: every list, count and link comes from src/_data/art/
+
+const art = {
+  artists: (await import("../src/_data/art/artists.js")).default,
+  works: (await import("../src/_data/art/works.js")).default,
+  collections: (await import("../src/_data/art/collections.js")).default,
+  catalogues: (await import("../src/_data/art/catalogues.js")).default,
+  pages: (await import("../src/_data/art/pages.js")).default,
+  map: (await import("../src/_data/art/map.js")).default,
+  forms: (await import("../src/_data/i18n.js")).default.en.artForms,
+};
+const artPages = pages.map(urlOf).filter((u) => /^(\/pt)?\/collections\/art\//.test(u));
+const entriesIn = (list) => list.flatMap((x) => (x.sections ? x.sections.flatMap((s) => s.entries) : x.entries));
+const plainKey = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+test("the art data holds together: one entry per work, every reference resolves, both languages", () => {
+  for (const list of [art.works.map((w) => w.id), art.artists.map((a) => a.id), art.works.map((w) => `${w.by[0]} ${plainKey(w.title.original)}`), art.works.map((w) => `${w.by[0]} ${plainKey(w.title.en)}`), art.works.map((w) => `${w.by[0]} ${plainKey(w.title.pt)}`)]) {
+    assert.equal(new Set(list).size, list.length, "a duplicate work or artist");
+  }
+  for (const w of art.works) {
+    assert.match(w.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, w.id);
+    for (const id of w.by) assert.ok(art.map.artistById[id], `${w.id}: ${id}`);
+    assert.ok(art.forms[w.form], `${w.id}: form ${w.form}`);
+    // what it is agrees with how it was made: a pastel is not a print
+    assert.equal(w.form === "pastel", /pastel/i.test(w.medium.en), `${w.id}: ${w.form}, ${w.medium.en}`);
+    for (const [name, value] of [["title", w.title], ["date", w.date], ["medium", w.medium], ["holder", w.holder]]) if (value) assert.ok(value.en && value.pt, `${w.id}: ${name} in both languages`);
+    assert.ok(w.title.original && w.title.originalLang, `${w.id}: original title and its language`);
+    assert.equal(unsoundExternalLink(w.url), null, w.id);
+    // nothing personal: the owner has given no marks or lines for this area
+    for (const k of ["owner", "fav", "seen", "rating"]) assert.equal(w[k], undefined, `${w.id}: ${k}`);
+  }
+  for (const e of [...entriesIn(art.collections), ...entriesIn(art.catalogues)]) {
+    assert.ok(art.map.byId[e.id], e.id);
+    assert.ok(e.line.en && e.line.pt, `${e.id}: a line in both languages`);
+  }
+  const used = new Set([...entriesIn(art.collections), ...entriesIn(art.catalogues)].map((e) => e.id));
+  for (const w of art.works) assert.ok(used.has(w.id), `${w.id} is listed nowhere`);
+  for (const c of art.catalogues) for (const e of entriesIn([c])) assert.deepEqual(art.map.byId[e.id].by, [c.artist], `${c.artist}: ${e.id}`);
+});
+
+test("every art page is built in both languages, and counts what it holds", () => {
+  const expected = ["/collections/art/", ...art.collections.map((c) => `/collections/art/${c.slug}/`), ...art.catalogues.map((c) => `/collections/art/artists/${c.artist}/`), ...art.pages.works.map((id) => `/collections/art/works/${id}/`)];
+  for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
+    assert.deepEqual(artPages.filter((u) => isPt(u) === (code === "pt")).sort(), expected.map((u) => prefix + u).sort());
+    for (const c of art.collections) {
+      const html = page(`${prefix}/collections/art/${c.slug}/`);
+      assert.equal([...bodyOf(html).matchAll(/<li><a href=/g)].length, c.entries.length, `${prefix} ${c.slug}`);
+    }
+    for (const c of art.catalogues) {
+      const html = page(`${prefix}/collections/art/artists/${c.artist}/`);
+      assert.equal([...bodyOf(html).matchAll(/<li><a href=/g)].length, art.map.sizeOf(c), `${prefix} ${c.artist}`);
+    }
+    for (const id of art.pages.works) assert.ok(textOf(page(`${prefix}/collections/art/works/${id}/`)).includes(art.map.byId[id].title[code]), `${prefix} ${id}`);
+  }
+});
+
+// a citation leads to a reference on the same page, and no reference is left uncited
+test("the art pages' citations and references match", () => {
+  for (const url of artPages) {
+    const html = page(url);
+    const cited = new Set([...html.matchAll(/<sup(?: class="next")?><a href="#r(\d+)">/g)].map((m) => Number(m[1])));
+    const listed = [...html.matchAll(/<li id="r(\d+)">/g)].map((m) => Number(m[1]));
+    assert.deepEqual([...cited].sort((a, b) => a - b), listed, url);
+  }
+});
+
+test("the art pages show no images, keep to the weight in bytes, and mark nothing as the owner's", () => {
+  for (const url of artPages) {
+    const html = page(url);
+    assert.doesNotMatch(html, /<(img|picture|video|iframe|object|embed)\b/i, url);
+    const own = html.replace(/<svg class="band[\s\S]*?<\/svg>/g, "");
+    assert.ok(Buffer.byteLength(html) < 300_000, `${url} is ${Buffer.byteLength(html)} bytes`);
+    assert.ok(Buffer.byteLength(own) < 100_000, `${url} holds ${Buffer.byteLength(own)} bytes besides the branches`);
+    // a title may speak in the first person (“I saw it”); the garden may not speak for its owner
+    let text = textOf(bodyOf(html)).replace(/“(I saw it|eu vi)”/g, "");
+    for (const w of art.works) for (const title of Object.values(w.title)) text = text.replaceAll(title, "");
+    assert.doesNotMatch(text, /\b(favourite|favorito)\b|\b(I saw|I have seen|I visited|my favou?rite|eu vi|já vi|meu favorito|visitei)\b/i, url);
+  }
+});
+
+// a work page's way out says where it really goes
+test("a work page names the record it links to", () => {
+  for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
+    for (const id of art.pages.works) {
+      const w = art.map.byId[id];
+      const link = page(`${prefix}/collections/art/works/${id}/`).match(/<p class="links"><a href="([^"]+)">([\s\S]*?)<\/a><\/p>/);
+      assert.ok(link, `${prefix} ${id}: the record`);
+      assert.equal(link[1], w.url, `${prefix} ${id}`);
+      if (w.urlLabel) assert.equal(textOf(link[2]), w.urlLabel[code], `${prefix} ${id}`);
+    }
+  }
+});
+
+test("the collections page leads to the art area", () => {
+  for (const prefix of ["", "/pt"]) assert.ok(page(`${prefix}/collections/`).includes(`href="${prefix}/collections/art/"`), prefix);
+});
