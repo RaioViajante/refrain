@@ -36,6 +36,7 @@ Instructions for anyone, human or agent, changing this repository. Tool-specific
 - A link appears only once the page it leads to is published: no visible link leads to the 404 page, and an element with no real destination yet (a section, a list entry, the random link, rss, the web ring) stays hidden (the owner's decision, 2026-12-13; `pnpm check` enforces it). `lib/links.js` still sends a link to a missing page to the 404 page in the page's language, as a safety net. Portuguese pages link only to `/pt/` pages, except the language switch.
 - Links to other sites are welcome (a garden of discoveries and references), as long as they are sound and safe: absolute `https` URLs, with no credentials, and `rel="noopener"` if they open a new tab (`pnpm check` checks them). Only `<a>` may point elsewhere: pages load nothing from other origins. Authorship is credited as RaioViajante, linked to <https://raioviajante.com/>.
 - The branches are drawn once for desktop (1280 px wide) and once for phones (390 px). They are never scaled up on wide screens: mirrored copies continue them to either side.
+- A page weighs less than 300,000 bytes, and less than 100,000 without its branches (`pnpm check` enforces it for the games area). The branches alone take some 190–225 kB of every page: making them lighter is left for the final technical review (the owner's decision, 2026-12-15), and the design does not change before then.
 - Accessibility: keyboard focus visible, decorative branches hidden from assistive technology, `lang` set to the page's language.
 
 ## 6. Engineering
