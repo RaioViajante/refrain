@@ -53,7 +53,7 @@ const groupsIn = (code, keep = () => true) => {
   return groups;
 };
 
-// the a-to-z is cut in four pages by era (a page must stay small, ivy
+// the a-to-z is cut in four pages by era (a page must stay small, branches
 // included), each alphabetical in its own language: an era is the same in
 // both languages, so both versions of a page list the same works
 const ERAS = [

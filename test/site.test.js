@@ -742,3 +742,31 @@ test("made in brazil lists only games developed in Brazil", () => {
   assert.ok(c);
   for (const e of c.entries) if (e.id) assert.ok(games.map.byId[e.id].br, `${e.id}: not marked as developed in Brazil`);
 });
+
+// Refrain's own sentences carry no exclamation marks; an official title or a
+// studio's name keeps the one it has, and is never shortened to lose it.
+test("official names keep their punctuation, and only they carry exclamation marks", () => {
+  const TITLES = {
+    "brain-age-train-your-brain-in-minutes-a-day": "Brain Age: Train Your Brain in Minutes a Day!",
+    "commander-keen-in-goodbye-galaxy": "Commander Keen in Goodbye, Galaxy!",
+    "hyperspace-delivery-boy": "Hyperspace Delivery Boy!",
+    pitfall: "Pitfall!",
+    "punch-out": "Punch-Out!!",
+    "warioware-snapped": "WarioWare: Snapped!",
+  };
+  for (const [id, title] of Object.entries(TITLES)) assert.equal(games.map.byId[id]?.title, title, id);
+  assert.ok(games.map.byId["shining-the-holy-ark"].dev.includes("Sonic! Software Planning"));
+  // titles named in the texts that are not games of the collection: a new one is added here once its punctuation is checked
+  const ELSEWHERE = ["Blame!", "Destroy All Humans! 2", "Get a Horse!", "Let’s Go, Pikachu! and Let’s Go, Eevee!", "Panic at Multiverse High!", "Ryū ga Gotoku Kenzan!", "Swing You Sinners!", "The Cuphead Show!", "Tomba! 2"];
+  // somebody else's words, quoted
+  const QUOTED = ["no more zombies!", "chega de zumbis!", "not puzzles!", "não de quebra-cabeças!"];
+  const plain = (s) => textOf(s).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const official = [...new Set([...ELSEWHERE, ...QUOTED, ...games.games.flatMap((g) => [g.title, g.original, g.pt, ...g.dev, ...(g.pub || [])]), ...games.series.flatMap((s) => [s.title, s.original, s.pt])])]
+    .filter((n) => n?.includes("!")).sort((a, b) => b.length - a.length);
+  for (const url of [...gamesPages, ...games.pages.garden, ...games.pages.garden.map((u) => `/pt${u}`)]) {
+    // the references keep their sources' own titles
+    let text = plain(page(url).replace(/<ol class="refs">[\s\S]*?<\/ol>/g, ""));
+    for (const name of official) text = text.replaceAll(name, "");
+    assert.equal(text.match(/.{0,60}!.{0,20}/)?.[0], undefined, `${url}: an exclamation mark outside an official name`);
+  }
+});
