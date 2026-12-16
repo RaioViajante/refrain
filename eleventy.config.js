@@ -1,7 +1,7 @@
 import { hashSeed } from "./lib/seed.js";
 import { bands } from "./lib/twigs.js";
 import { wander } from "./lib/wander.js";
-import { plantLinks, unbracket, holdTail } from "./lib/links.js";
+import { plantLinks, unbracket, holdTail, markNextCitations } from "./lib/links.js";
 import { archiveGroups, gardenOfKind, recentlyTended, pagesAt, linkedFrom, releaseCounts, shortDate, ptDate, localUrl, growthClass, gardenToday, sectionOf, sections } from "./lib/garden.js";
 import { readFileSync } from "node:fs";
 import i18n from "./src/_data/i18n.js";
@@ -126,7 +126,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addTransform("plant-links", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return holdTail(unbracket(plantLinks(content, knownUrls, notFoundFor(this.page.url))));
+    return markNextCitations(holdTail(unbracket(plantLinks(content, knownUrls, notFoundFor(this.page.url)))));
   });
 
   // Small on purpose: no JavaScript ever reaches the browser.
