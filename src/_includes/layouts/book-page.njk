@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+trail: [collections, literature]
+---
+{#- A page about one book, named by `work` (its id in src/_data/literature/works.js).
+    The facts line, the box, "around here" and "elsewhere" come from the data;
+    the rest is the page's own text. -#}
+{%- set L = t.code -%}
+{%- set M = literature.map -%}
+{%- set w = M.byId[work] -%}
+{%- from "macros.njk" import connectedPages, contentsBox, referenceList -%}
+{%- set linksOut = linksTo | pagesAt(collections.all, lang) %}
+{%- set linksIn = collections.all | linkedFrom(page.url, lang) %}
+{%- set doc = content | sections %}
+{%- set toc = doc.toc %}
+{%- if references %}{% set toc = (toc.push({ id: "references", title: t.references }), toc) %}{% endif %}
+{%- set bullet = { seed: "○", bud: "■", ever: "●" }[growth | growthClass] %}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="from">{{ kind }} · {{ M.authorsOf(w, lang) }} · {{ w.date[L] }}</p>
+<hr style="margin-bottom: 14px">
+{{ doc.lead | safe }}
+<div class="infobox">
+<div class="cap">{{ M.titleOf(w, lang) }}</div>
+<table class="ib">
+<tbody>
+<tr><th scope="row">{{ t.box.kind }}</th><td>{{ kind }}</td></tr>
+<tr><th scope="row">{{ t.box.author }}</th><td>{{ M.authorsOf(w, lang) }}</td></tr>
+{%- if w.title.original != M.titleOf(w, lang) %}
+<tr><th scope="row">{{ t.box.original }}</th><td><i lang="{{ w.title.originalLang }}">{{ w.title.original }}</i>{% if w.title.originalLatn %}<br><i>{{ w.title.originalLatn }}</i>{% endif %}</td></tr>
+{%- endif %}
+<tr><th scope="row">{{ t.box.firstPublished }}</th><td>{{ w.date[L] }}</td></tr>
+<tr><th scope="row">{{ t.box.form }}</th><td>{{ t.litForms[w.form] }}</td></tr>
+<tr><th scope="row">{{ t.box.growth }}</th><td>{% if bullet %}{{ bullet }} {% endif %}{{ growth }}</td></tr>
+<tr><th scope="row">{{ t.box.planted }}</th><td>{{ planted | dateIn(lang) }}</td></tr>
+<tr><th scope="row">{{ t.box.tended }}</th><td>{{ tended | dateIn(lang) }}</td></tr>
+{%- if references %}
+<tr><th scope="row">{{ t.box.sources }}</th><td>{{ references.length }}</td></tr>
+{%- endif %}
+</tbody>
+</table>
+</div>
+<div class="prose">
+{%- if toc.length >= 3 and "<h3" in doc.html %}
+{{ doc.html | replace("<h3", contentsBox(t, toc) + "\n<h3", 1) | safe }}
+{%- else %}
+{{ doc.html | safe }}
+{%- endif %}
+</div>
+{{ referenceList(t, references) }}
+{%- set inColl = M.collectionsOf(w.id) %}
+{%- set inBib = M.bibliographiesOf(w.id) %}
+{%- if inColl.length or inBib.length %}
+<h3>{{ t.aroundHere }}</h3>
+<div class="links">
+{%- for c in inColl %}
+<a href="{{ M.collectionUrl(c.slug, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.litKinds.collection }}</small>
+{%- endfor %}
+{%- for b in inBib %}
+<a href="{{ M.bibliographyUrl(b.slug, lang) }}">[ {{ b.title[L] }} ]</a>
+<small>{{ t.litKinds.bibliography }}</small>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if w.fullText %}
+<h3>{{ t.elsewhere }}</h3>
+<p class="links"><a href="{{ w.fullText.url }}">[ {{ t.fullTextAt(w.fullText.site) }} ]</a></p>
+{%- endif %}
+{{ connectedPages(t, linksOut, linksIn) }}
+<p class="onward"><a href="{{ t.literatureUrl }}">{{ t.back(t.literature) }}</a></p>

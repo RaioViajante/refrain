@@ -1,0 +1,48 @@
+{%- from "macros.njk" import grown -%}
+{%- set L = t.code -%}
+{%- set P = literature.pages.index -%}
+{%- set M = literature.map -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.collectionsCount(literature.collections.length) }} · {{ t.works(M.counted()) }} · {{ t.bookPagesCount(literature.pages.works.length) }} · {{ t.bibliographiesCount(literature.bibliographies.length) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ P.note[L] }}</p>
+<p>{{ P.intro[L] | prose | safe }}</p>
+<h3>{{ P.headings.books[L] }}</h3>
+<div class="links">
+{%- for id in literature.pages.works %}
+{%- set w = M.byId[id] %}
+<a href="{{ M.workUrl(id, lang) }}">[ {{ M.titleOf(w, lang) }} ]</a>
+<small>{{ M.authorsOf(w, lang) }} · {{ w.date[L] }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.collections[L] }}</h3>
+<div class="links">
+{%- for c in literature.collections %}
+<a href="{{ M.collectionUrl(c.slug, lang) }}">[ {{ c.title[L] }} ]</a>
+<small>{{ t.works(M.sizeOf(c)) }}</small>
+{%- endfor %}
+</div>
+<h3>{{ P.headings.bibliographies[L] }}</h3>
+<div class="links">
+{%- for b in literature.bibliographies %}
+<a href="{{ M.bibliographyUrl(b.slug, lang) }}">[ {{ b.title[L] }} ]</a>
+<small>{{ t.works(M.sizeOf(b)) }}</small>
+{%- endfor %}
+</div>
+{%- if literature.pages.connections.length %}
+<h3>{{ P.headings.connections[L] }}</h3>
+<div class="links">
+{%- for p in literature.pages.connections | pagesAt(collections.all, lang) %}
+<a href="{{ p.url }}">[ {{ p.title }} ]</a>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if literature.pages.garden.length %}
+<h3>{{ P.headings.garden[L] }}</h3>
+<ul class="m">
+{%- for p in literature.pages.garden | pagesAt(collections.all, lang) %}
+{{ grown(p.url, p.title, p.mark) }}
+{%- endfor %}
+</ul>
+{%- endif %}
+<p class="onward"><a href="{{ t.collectionsUrl }}">{{ t.back(t.collections) }}</a></p>

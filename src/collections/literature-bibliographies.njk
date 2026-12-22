@@ -1,0 +1,18 @@
+---js
+{
+  pagination: { data: "literature.bibliographies", size: 1, alias: "b", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/${data?.b?.slug}/`,
+  trail: ["collections", "literature"],
+  planted: "21 dec 2026",
+  tended: "21 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.b?.title?.[data?.t?.code],
+    here: (data) => data?.b?.here?.[data?.t?.code] || data?.b?.title?.[data?.t?.code],
+    creature: (data) => data?.b?.creature || "bee",
+    kind: (data) => data?.t?.litKinds?.bibliography,
+    mark: (data) => data?.t?.works?.(data?.literature?.map?.sizeOf?.(data?.b)),
+  },
+}
+---
+{#- One page per selected bibliography in src/_data/literature/bibliographies.js. The same file lives in src/pt/. -#}
+{% include "literature/bibliography.njk" %}

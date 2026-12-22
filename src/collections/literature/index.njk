@@ -1,0 +1,17 @@
+---js
+{
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/literature/`,
+  trail: ["collections"],
+  creature: "snail",
+  planted: "21 dec 2026",
+  tended: "21 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.literature?.pages?.index?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.litKinds?.area,
+    mark: (data) => data?.t?.collectionsCount?.(data?.literature?.collections?.length),
+    linksTo: (data) => [...(data?.literature?.pages?.connections || []), ...(data?.literature?.pages?.garden || [])],
+  },
+}
+---
+{#- The literature page. The same file lives in src/pt/. -#}
+{% include "literature/index.njk" %}

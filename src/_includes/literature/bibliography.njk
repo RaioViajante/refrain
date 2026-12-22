@@ -1,0 +1,21 @@
+{%- set L = t.code -%}
+{%- from "macros.njk" import referenceList -%}
+{%- set R = literature.map.referencesOf(b, lang) -%}
+<h1 class="has-meta">{{ title }}</h1>
+<p class="meta meta-line">{{ t.litBibliography }} · {{ t.works(literature.map.sizeOf(b)) }} · {{ t.planted }} {{ planted | dateIn(lang) }} · {{ t.lastTended }} {{ tended | dateIn(lang) }}</p>
+<hr>
+<p class="note">{{ b.note[L] | prose | safe }}</p>
+{%- for p in b.intro[L] %}
+<p>{{ p | prose | safe }}</p>
+{%- endfor %}
+<p class="fine">{{ t.scopeLabel }} {{ b.scope[L] | prose | safe }}</p>
+{%- for s in b.sections %}
+<h3>{{ s.title[L] }}</h3>
+<ul class="plain roomy">
+{%- for e in s.entries %}
+{% include "literature/entry.njk" %}
+{%- endfor %}
+</ul>
+{%- endfor %}
+{{ referenceList(t, R.refs) }}
+<p class="onward"><a href="{{ t.literatureUrl }}">{{ t.back(t.literature) }}</a></p>

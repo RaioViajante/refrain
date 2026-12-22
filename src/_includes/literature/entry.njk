@@ -1,0 +1,6 @@
+{#- One work in a list: `e` is { id, line }, `R` the list's numbered references. The title leads to the work's page if it has one. The original title shows where it differs from the one shown. The entry carries the numbers of its work's sources, which hold its date, form and titles. -#}
+{%- set w = literature.map.byId[e.id] -%}
+{%- set shown = literature.map.titleOf(w, lang) -%}
+{%- set href = literature.map.hrefOf(w, lang) -%}
+<li>{% if href %}<a href="{{ href }}">[ {{ shown }} ]</a>{% else %}<i>{{ shown }}</i>{% endif %} <small>{{ literature.map.authorsOf(w, lang) }} · {{ w.date[L] }} · {{ t.litForms[w.form] }}{% if w.title.original != shown %} · <i lang="{{ w.title.originalLang }}">{{ w.title.original }}</i>{% if w.title.originalLatn %} (<i>{{ w.title.originalLatn }}</i>){% endif %}{% endif %}</small>
+{%- if e.line %}<br><small>{{ e.line[L] | prose | safe }}</small>{% endif %}{% for n in R.cite[e.id] %}<sup><a href="#r{{ n }}">{{ n }}</a></sup>{% endfor %}</li>
