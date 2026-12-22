@@ -1,0 +1,17 @@
+---js
+{
+  pagination: { data: "literature.collections", size: 1, alias: "c", addAllPagesToCollections: true },
+  permalink: (data) => `${data?.lang === "pt-BR" ? "/pt" : ""}/collections/literature/${data?.c?.slug}/`,
+  trail: ["collections", "literature"],
+  creature: "moth",
+  planted: "21 dec 2026",
+  tended: "21 dec 2026",
+  eleventyComputed: {
+    title: (data) => data?.c?.title?.[data?.t?.code],
+    kind: (data) => data?.t?.litKinds?.collection,
+    mark: (data) => data?.t?.works?.(data?.literature?.map?.sizeOf?.(data?.c)),
+  },
+}
+---
+{#- One page per literature collection in src/_data/literature/collections.js. The same file lives in src/pt/. -#}
+{% include "literature/collection.njk" %}

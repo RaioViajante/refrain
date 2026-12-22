@@ -177,7 +177,7 @@ for (const file of pages) {
     // is somewhere to go.
     const plain = url.replace(/^\/pt/, "");
     // and the one at the foot of every page
-    const allowed = 1 + (["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema|games)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0);
+    const allowed = 1 + (["/", "/garden/", "/404.html"].includes(plain) || /^\/(garden|collections\/(music|cinema|games|literature)\/connections)\/[^/]+\/$/.test(plain) ? 1 : 0);
     assert.ok(randoms.length <= allowed, `${url}: random links found`);
     assert.ok(randoms.length >= 1, `${url}: the random link at the foot`);
     for (const href of randoms) {
@@ -952,4 +952,130 @@ test("a work page names the record it links to", () => {
 
 test("the collections page leads to the art area", () => {
   for (const prefix of ["", "/pt"]) assert.ok(page(`${prefix}/collections/`).includes(`href="${prefix}/collections/art/"`), prefix);
+});
+
+// The literature area: its data is in src/_data/literature/; its pages are
+// under /collections/literature/, and its selected bibliographies at
+// /collections/<slug>/, like the filmographies.
+const lit = {
+  authors: (await import("../src/_data/literature/authors.js")).default,
+  works: (await import("../src/_data/literature/works.js")).default,
+  collections: (await import("../src/_data/literature/collections.js")).default,
+  bibliographies: (await import("../src/_data/literature/bibliographies.js")).default,
+  pages: (await import("../src/_data/literature/pages.js")).default,
+  map: (await import("../src/_data/literature/map.js")).default,
+  forms: (await import("../src/_data/i18n.js")).default.en.litForms,
+};
+const litLists = [...lit.collections, ...lit.bibliographies];
+const litBibliographyUrls = lit.bibliographies.map((b) => `/collections/${b.slug}/`);
+const litPages = pages.map(urlOf).filter((u) => /^(\/pt)?\/collections\/literature\//.test(u) || litBibliographyUrls.includes(u.replace(/^\/pt(?=\/)/, "")));
+const DISCOVERY_ONLY = /wikipedia\.org|wikidata\.org|openlibrary\.org|goodreads\.com|amazon\.|skoob\.com|estantevirtual\.com/i;
+
+test("the literature data holds together: one record per work and author, every reference resolves, both languages", () => {
+  for (const list of [lit.works.map((w) => w.id), lit.authors.map((a) => a.id), lit.works.map((w) => `${w.by.join("+")} ${plainKey(w.title.originalLatn || w.title.original)}`)]) {
+    assert.equal(new Set(list).size, list.length, "a duplicate work or author");
+  }
+  const sourceOk = (s, where) => {
+    assert.equal(unsoundExternalLink(s.url), null, `${where}: ${s.url}`);
+    assert.doesNotMatch(s.url, DISCOVERY_ONLY, `${where}: ${s.url} is for discovery, not a source`);
+    assert.ok(s.title && s.site?.en && s.site?.pt, `${where}: ${s.url} needs a title and its site in both languages`);
+  };
+  for (const a of lit.authors) {
+    assert.match(a.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, a.id);
+    if (a.born && a.died) assert.ok(a.born < a.died, a.id);
+  }
+  for (const w of lit.works) {
+    assert.match(w.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, w.id);
+    for (const id of w.by) assert.ok(lit.map.authorById[id], `${w.id}: ${id}`);
+    assert.ok(lit.forms[w.form], `${w.id}: form ${w.form}`);
+    assert.ok(w.title.original && w.title.originalLang && w.title.en, `${w.id}: original and English titles`);
+    assert.ok("pt" in w.title, `${w.id}: a Brazilian title, or null`);
+    assert.ok(Number.isInteger(w.year), `${w.id}: year`);
+    assert.ok(w.date.en && w.date.pt, `${w.id}: date in both languages`);
+    assert.ok(w.sources.length, `${w.id}: at least one source`);
+    for (const s of w.sources) sourceOk(s, w.id);
+    // a Brazilian title is a published Brazilian edition's, and says where it was read
+    if (w.title.pt && w.title.pt !== w.title.original) assert.ok(w.sources.some((s) => s.supports?.includes("pt")), `${w.id}: where the Brazilian title comes from`);
+    if (w.fullText) assert.equal(unsoundExternalLink(w.fullText.url), null, w.id);
+    // the dates agree with the authors' lives: nothing before they were children, nothing after they died unless marked posthumous
+    for (const id of w.by) {
+      const a = lit.map.authorById[id];
+      if (a.born && w.year > 0) assert.ok(w.year >= a.born + 8, `${w.id}: ${w.year}, ${a.name} born ${a.born}`);
+      if (a.died && w.year > a.died) assert.ok(w.posthumous, `${w.id}: ${w.year}, after ${a.name} died, and not marked posthumous`);
+    }
+    // nothing personal: no reading marks, ratings or favourites in the data
+    for (const k of ["owner", "fav", "seen", "read", "status", "rating"]) assert.equal(w[k], undefined, `${w.id}: ${k}`);
+  }
+  for (const l of litLists) {
+    for (const r of l.references || []) sourceOk(r, l.slug);
+    for (const e of lit.map.entriesOf(l)) {
+      assert.ok(lit.map.byId[e.id], `${l.slug}: ${e.id}`);
+      if (e.line) assert.ok(e.line.en && e.line.pt, `${l.slug}: ${e.id}: a line in both languages`);
+      for (const s of e.sources || []) sourceOk(s, `${l.slug}: ${e.id}`);
+    }
+  }
+  // a bibliography lists only its authors' works
+  for (const b of lit.bibliographies) for (const e of lit.map.entriesOf(b)) assert.ok(lit.map.byId[e.id].by.every((a) => b.authors.includes(a)), `${b.slug}: ${e.id}`);
+  // one home per work: no work is in two collections, and every work is listed somewhere
+  const homes = lit.collections.flatMap((c) => lit.map.entriesOf(c).map((e) => e.id));
+  assert.equal(new Set(homes).size, homes.length, "a work in two collections");
+  const listed = new Set(litLists.flatMap((l) => lit.map.entriesOf(l).map((e) => e.id)));
+  for (const w of lit.works) assert.ok(listed.has(w.id) || lit.pages.works.includes(w.id), `${w.id} is listed nowhere and has no page`);
+  for (const id of lit.pages.works) assert.ok(lit.map.byId[id], `book page ${id} has no record`);
+});
+
+test("every literature page is built in both languages, and counts what it holds", () => {
+  const expected = [
+    "/collections/literature/",
+    ...lit.collections.map((c) => `/collections/literature/${c.slug}/`),
+    ...lit.pages.works.map((id) => `/collections/literature/${id}/`),
+    ...lit.pages.connections,
+    ...litBibliographyUrls,
+  ];
+  for (const [prefix, code] of [["", "en"], ["/pt", "pt"]]) {
+    assert.deepEqual(litPages.filter((u) => isPt(u) === (code === "pt")).sort(), expected.map((u) => prefix + u).sort());
+    for (const l of litLists) {
+      const url = lit.collections.includes(l) ? `${prefix}/collections/literature/${l.slug}/` : `${prefix}/collections/${l.slug}/`;
+      const html = bodyOf(page(url));
+      assert.equal([...html.matchAll(/<li>(?:<a href=|<i>)/g)].length, lit.map.sizeOf(l), url);
+      assert.ok(textOf(html).includes(code === "en" ? `${lit.map.sizeOf(l)} works` : `${lit.map.sizeOf(l)} obras`), `${url} counts its works`);
+    }
+    for (const id of lit.pages.works) {
+      const w = lit.map.byId[id];
+      const html = page(`${prefix}/collections/literature/${id}/`);
+      assert.ok(textOf(html).includes(lit.map.titleOf(w, code === "en" ? "en" : "pt-BR")), `${prefix} ${id}: its title`);
+      assert.ok(textOf(html).includes(w.date[code]), `${prefix} ${id}: its date`);
+    }
+  }
+});
+
+test("the literature pages' citations and references match", () => {
+  for (const url of litPages) {
+    const html = page(url);
+    const cited = new Set([...html.matchAll(/<sup(?: class="next")?><a href="#r(\d+)">/g)].map((m) => Number(m[1])));
+    const listed = [...html.matchAll(/<li id="r(\d+)">/g)].map((m) => Number(m[1]));
+    assert.deepEqual([...cited].sort((a, b) => a - b), listed, url);
+  }
+});
+
+test("the literature pages show no images, keep to the weight in bytes, and speak for the owner only where the owner did", () => {
+  const favourite = /\/collections\/literature\/wuthering-heights\/$/;
+  for (const url of litPages) {
+    const html = page(url);
+    assert.doesNotMatch(html, /<(img|picture|video|iframe|object|embed)\b/i, url);
+    const own = html.replace(/<svg class="band[\s\S]*?<\/svg>/g, "");
+    assert.ok(Buffer.byteLength(html) < 300_000, `${url} is ${Buffer.byteLength(html)} bytes`);
+    assert.ok(Buffer.byteLength(own) < 100_000, `${url} holds ${Buffer.byteLength(own)} bytes besides the branches`);
+    // what others said, in quotation marks, is theirs: Guillermo del Toro may call Frankenstein his favourite
+    const text = textOf(bodyOf(html)).replace(/“[^”]*”/g, "“”");
+    // the owner said one thing: Wuthering Heights is the favourite book. nothing else is said in the owner's name
+    assert.doesNotMatch(text, /\b(I read|I've read|I have read|I reread|my favou?rite|eu li|já li|reli|meu (livro )?favorito)\b/i, url);
+    if (!favourite.test(url)) assert.doesNotMatch(text, /the person who keeps this garden|quem cuida deste jardim|\bfavou?rite book\b|livro favorito/i, url);
+  }
+  assert.match(textOf(page("/collections/literature/wuthering-heights/")), /it’s also the favourite book of the person who keeps this garden\./);
+  assert.match(textOf(page("/pt/collections/literature/wuthering-heights/")), /é também o livro favorito de quem cuida deste jardim\./);
+});
+
+test("the collections page leads to the literature area", () => {
+  for (const prefix of ["", "/pt"]) assert.ok(page(`${prefix}/collections/`).includes(`href="${prefix}/collections/literature/"`), prefix);
 });
